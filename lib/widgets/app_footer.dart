@@ -193,8 +193,8 @@ const _portfolioLinks = [
 ];
 
 const _associatedLinks = [
-  _Link('CLOTREE',  route: '/associated-companies'),
-  _Link('Assured',  route: '/associated-companies'),
+  _Link('CLOTREE',  route: '/associated-companies/clotree'),
+  _Link('Assured',  route: '/associated-companies/assured'),
 ];
 
 const _investLinks = [

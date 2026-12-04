@@ -1,15 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
-
-// ─── Official URLs ─────────────────────────────────────────────────────────────
-// CLOTREE is under development — no live public URL is available yet.
-const String? _kClotreeUrl = null; // TODO: replace with official URL
-
-// Assured — set to the official URL once confirmed.
-const String? _kAssuredUrl = null; // TODO: replace with official URL
-// ─────────────────────────────────────────────────────────────────────────────
 
 class AssociatedCompanies extends StatelessWidget {
   const AssociatedCompanies({super.key});
@@ -119,14 +110,12 @@ class _DesktopLayout extends StatelessWidget {
             Expanded(
               child: _CompanyCard(
                 company: _clotree,
-                url: _kClotreeUrl,
               ),
             ),
             const SizedBox(width: 20),
             Expanded(
               child: _CompanyCard(
                 company: _assured,
-                url: _kAssuredUrl,
               ),
             ),
           ],
@@ -195,9 +184,9 @@ class _MobileLayout extends StatelessWidget {
         const SizedBox(height: 20),
         const _ExploreAllButton(),
         const SizedBox(height: 24),
-        _CompanyCard(company: _clotree, url: _kClotreeUrl),
+        _CompanyCard(company: _clotree),
         const SizedBox(height: 16),
-        _CompanyCard(company: _assured, url: _kAssuredUrl),
+        _CompanyCard(company: _assured),
       ],
     );
   }
@@ -283,6 +272,7 @@ class _Company {
     required this.badgeTextColor,
     required this.description,
     required this.logoAsset,
+    required this.profileRoute,
     this.imageAsset,
   });
 
@@ -293,6 +283,7 @@ class _Company {
   final Color   badgeTextColor;
   final String  description;
   final String  logoAsset;
+  final String  profileRoute;
   final String? imageAsset;
 }
 
@@ -304,6 +295,7 @@ final _clotree = _Company(
   badgeTextColor: const Color(0xFF1A56DB),
   description:    'Fashion and lifestyle retail business.',
   logoAsset:      'assets/images/Clotree.png',
+  profileRoute:   '/associated-companies/clotree',
   imageAsset:     'assets/images/Golden Hour Shopping Bags.png',
 );
 
@@ -316,50 +308,16 @@ final _assured = _Company(
   description:    'Real estate business involved in property-related activities '
                   'and development of a digital real estate marketplace.',
   logoAsset:      'assets/images/Assured.png',
+  profileRoute:   '/associated-companies/assured',
   imageAsset:     'assets/images/Sunlit Modern Residential Boulevard.png',
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
-// URL launcher helper — opens in new tab, shows snackbar if unavailable
-// ─────────────────────────────────────────────────────────────────────────────
-Future<void> _openUrl(BuildContext context, String? rawUrl) async {
-  if (rawUrl == null || rawUrl.isEmpty) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Website URL is not yet configured.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-    }
-    return;
-  }
-
-  final uri = Uri.parse(rawUrl);
-  if (await canLaunchUrl(uri)) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  } else {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Could not open $rawUrl'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Company card — compact 3-column layout
-// Left: logo (48×48) + name (14px) + badge (inline)
-// Center: description (13px, vertically centred)
-// Right: removed for homepage
+// Company card — links to /associated-companies/<key> profile page
 // ─────────────────────────────────────────────────────────────────────────────
 class _CompanyCard extends StatefulWidget {
-  const _CompanyCard({required this.company, required this.url});
+  const _CompanyCard({required this.company});
   final _Company company;
-  final String?  url;
 
   @override
   State<_CompanyCard> createState() => _CompanyCardState();
@@ -381,7 +339,7 @@ class _CompanyCardState extends State<_CompanyCard> {
           onEnter: (_) => setState(() => _hov = true),
           onExit:  (_) => setState(() => _hov = false),
           child: GestureDetector(
-            onTap: () => _openUrl(context, widget.url),
+            onTap: () => context.go(c.profileRoute),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
               height: useStacked ? null : 190,
@@ -486,15 +444,42 @@ class _CompanyCardState extends State<_CompanyCard> {
                         const Divider(height: 1, color: Color(0xFFE2E8F0)),
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                          child: Text(
-                            c.description,
-                            style: const TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xFF5A6880),
-                              height: 1.55,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                c.description,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFF5A6880),
+                                  height: 1.55,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: const [
+                                  Text(
+                                    'View Profile',
+                                    style: TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppTheme.orange,
+                                    ),
+                                  ),
+                                  SizedBox(width: 5),
+                                  Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 14,
+                                    color: AppTheme.orange,
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -575,21 +560,49 @@ class _CompanyCardState extends State<_CompanyCard> {
                         // ── Divider ──────────────────────────────────────────────
                         Container(width: 1, height: 100, color: const Color(0xFFE2E8F0)),
 
-                        // ── Centre column: description (vertically centred) ──────
+                        // ── Centre column: description + View Profile CTA ──────
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-                            child: Center(
-                              child: Text(
-                                c.description,
-                                style: const TextStyle(
-                                  fontFamily: AppTheme.fontFamily,
-                                  fontSize: 13.5,
-                                  fontWeight: FontWeight.w400,
-                                  color: Color(0xFF5A6880),
-                                  height: 1.55,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  c.description,
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w400,
+                                    color: Color(0xFF5A6880),
+                                    height: 1.55,
+                                  ),
                                 ),
-                              ),
+                                const SizedBox(height: 10),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: const [
+                                    Text(
+                                      'View Profile',
+                                      style: TextStyle(
+                                        fontFamily: AppTheme.fontFamily,
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppTheme.orange,
+                                      ),
+                                    ),
+                                    SizedBox(width: 5),
+                                    Icon(
+                                      Icons.arrow_forward_rounded,
+                                      size: 14,
+                                      color: AppTheme.orange,
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
                         ),
