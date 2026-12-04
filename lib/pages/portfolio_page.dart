@@ -1,0 +1,1518 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../theme/app_theme.dart';
+import '../widgets/app_header.dart';
+import '../widgets/app_footer.dart';
+
+// ─── Assets ──────────────────────────────────────────────────────────────────
+const _kGlobeBg  = 'assets/images/Connected Earth Global Network.png';
+const _kAmberBg  = 'assets/images/Modern Glass Office with Metallic Emblem.png';
+
+// ─── Filter tabs ─────────────────────────────────────────────────────────────
+enum _Filter { all, underDev, upcoming, associated }
+
+// ─────────────────────────────────────────────────────────────────────────────
+/// Our Business Portfolio full page.
+// ─────────────────────────────────────────────────────────────────────────────
+class PortfolioPage extends StatefulWidget {
+  const PortfolioPage({super.key});
+
+  @override
+  State<PortfolioPage> createState() => _PortfolioPageState();
+}
+
+class _PortfolioPageState extends State<PortfolioPage> {
+  _Filter _activeFilter = _Filter.all;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppTheme.navyDark,
+      body: CustomScrollView(
+        slivers: [
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _HeaderDelegate(
+                child: const AppHeader(activePage: 'portfolio')),
+          ),
+          const SliverToBoxAdapter(child: _PortfolioHero()),
+          const SliverToBoxAdapter(child: _PortfolioOverview()),
+          SliverToBoxAdapter(
+            child: _PortfolioNav(
+              active: _activeFilter,
+              onChanged: (f) => setState(() => _activeFilter = f),
+            ),
+          ),
+          if (_activeFilter == _Filter.all ||
+              _activeFilter == _Filter.underDev)
+            const SliverToBoxAdapter(child: _UnderDevelopmentSection()),
+          if (_activeFilter == _Filter.all ||
+              _activeFilter == _Filter.upcoming)
+            const SliverToBoxAdapter(child: _UpcomingSection()),
+          if (_activeFilter == _Filter.all ||
+              _activeFilter == _Filter.associated)
+            const SliverToBoxAdapter(child: _AssociatedSection()),
+          const SliverToBoxAdapter(child: _PortfolioCTA()),
+          const SliverToBoxAdapter(child: AppFooter()),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeaderDelegate extends SliverPersistentHeaderDelegate {
+  const _HeaderDelegate({required this.child});
+  final Widget child;
+  @override double get minExtent => AppTheme.headerHeight;
+  @override double get maxExtent => AppTheme.headerHeight;
+  @override Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => child;
+  @override bool shouldRebuild(covariant _HeaderDelegate old) => old.child != child;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 1  HERO
+// ─────────────────────────────────────────────────────────────────────────────
+class _PortfolioHero extends StatelessWidget {
+  const _PortfolioHero();
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      final w        = constraints.maxWidth;
+      final isMobile = w < AppTheme.mobileBreakpoint;
+      final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
+      final height   = isMobile ? 320.0 : (w * 0.28).clamp(280.0, 380.0);
+
+      return SizedBox(
+        width: double.infinity,
+        height: height,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Opacity(
+              opacity: 0.85,
+              child: Image.asset(
+                _kGlobeBg,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: AppTheme.navyDark),
+              ),
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  stops: [0.0, 0.5, 1.0],
+                  colors: [
+                    Color(0xD9060F1E),
+                    Color(0x88060F1E),
+                    Color(0x1F0A1628),
+                  ],
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 24 : (isTablet ? 32 : 56),
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isMobile ? double.infinity : (w * 0.52).clamp(0, 580),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _Eyebrow('OUR BUSINESS PORTFOLIO'),
+                      const SizedBox(height: 14),
+                      Text(
+                        'Our Business\nPortfolio',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: isMobile ? 32 : (isTablet ? 42 : 50),
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.white,
+                          height: 1.1,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'A growing collection of digital products, technology-enabled '
+                        'business initiatives and strategic ventures across multiple industries.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFFB0BEC8),
+                          height: 1.65,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 2  PORTFOLIO OVERVIEW  — white bg, left orange-border heading, right pillars
+// ─────────────────────────────────────────────────────────────────────────────
+class _PortfolioOverview extends StatelessWidget {
+  const _PortfolioOverview();
+
+  static const _pillars = [
+    _Pillar(icon: Icons.inventory_2_outlined,  label: 'Proprietary\nProducts'),
+    _Pillar(icon: Icons.rocket_launch_outlined, label: 'Scalable\nInitiatives'),
+    _Pillar(icon: Icons.diversity_3_outlined,   label: 'Multi-Industry\nFocus'),
+    _Pillar(icon: Icons.emoji_events_outlined,  label: 'Long-Term\nValue'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: AppTheme.white,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 24 : (isTablet ? 32 : 56),
+        vertical:   isMobile ? 32 : 40,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: isMobile
+              ? _OverviewMobile(pillars: _pillars)
+              : _OverviewDesktop(pillars: _pillars, isTablet: isTablet),
+        ),
+      ),
+    );
+  }
+}
+
+class _OverviewDesktop extends StatelessWidget {
+  const _OverviewDesktop({required this.pillars, required this.isTablet});
+  final List<_Pillar> pillars;
+  final bool isTablet;
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // ── Left: orange left-border + large heading ────────────────
+          SizedBox(
+            width: isTablet ? 220 : 260,
+            child: Container(
+              decoration: const BoxDecoration(
+                border: Border(
+                  left: BorderSide(color: AppTheme.orange, width: 4),
+                ),
+              ),
+              padding: const EdgeInsets.only(left: 20),
+              child: const Text(
+                'Building\nPlatforms for\nReal-World\nOpportunities',
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF0A1628),
+                  height: 1.25,
+                  letterSpacing: -0.3,
+                ),
+              ),
+            ),
+          ),
+
+          SizedBox(width: isTablet ? 20 : 32),
+
+          // ── Centre: description ─────────────────────────────────────
+          Expanded(
+            flex: 32,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'We develop and operate a range of digital products and technology-enabled '
+                'business initiatives that address everyday needs, create efficiencies and '
+                'open new opportunities across key industries.',
+                style: const TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xFF4A5568),
+                  height: 1.7,
+                ),
+              ),
+            ),
+          ),
+
+          SizedBox(width: isTablet ? 16 : 32),
+
+          // ── Right: 4 pillars with vertical dividers ─────────────────
+          Expanded(
+            flex: 50,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: () {
+                final items = <Widget>[];
+                for (int i = 0; i < pillars.length; i++) {
+                  if (i > 0) {
+                    items.add(Container(
+                      width: 1,
+                      height: 48,
+                      color: const Color(0xFFE2E8F0),
+                      margin: EdgeInsets.symmetric(horizontal: isTablet ? 20 : 32),
+                    ));
+                  }
+                  items.add(_PillarItem(pillar: pillars[i]));
+                }
+                return items;
+              }(),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OverviewMobile extends StatelessWidget {
+  const _OverviewMobile({required this.pillars});
+  final List<_Pillar> pillars;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: const BoxDecoration(
+            border: Border(left: BorderSide(color: AppTheme.orange, width: 4)),
+          ),
+          padding: const EdgeInsets.only(left: 14),
+          child: const Text(
+            'Building Platforms for\nReal-World Opportunities',
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF0A1628), height: 1.25),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const Text(
+          'We develop and operate a range of digital products and technology-enabled '
+          'business initiatives that address everyday needs, create efficiencies and '
+          'open new opportunities across key industries.',
+          style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.65),
+        ),
+        const SizedBox(height: 20),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: () {
+              final items = <Widget>[];
+              for (int i = 0; i < pillars.length; i++) {
+                if (i > 0) items.add(Container(width: 1, height: 40, color: const Color(0xFFE2E8F0), margin: const EdgeInsets.symmetric(horizontal: 16)));
+                items.add(_PillarItem(pillar: pillars[i]));
+              }
+              return items;
+            }(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// Individual pillar: icon + label, centred, no box
+class _PillarItem extends StatelessWidget {
+  const _PillarItem({required this.pillar});
+  final _Pillar pillar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(pillar.icon, color: AppTheme.orange, size: 44),
+        const SizedBox(height: 10),
+        Text(
+          pillar.label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF0A1628),
+            height: 1.3,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Pillar {
+  const _Pillar({required this.icon, required this.label});
+  final IconData icon;
+  final String   label;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 3  PORTFOLIO NAVIGATION / FILTER
+// ─────────────────────────────────────────────────────────────────────────────
+class _PortfolioNav extends StatelessWidget {
+  const _PortfolioNav({required this.active, required this.onChanged});
+  final _Filter active;
+  final ValueChanged<_Filter> onChanged;
+
+  static const _tabs = [
+    (label: 'All Initiatives',      filter: _Filter.all),
+    (label: 'Under Development',    filter: _Filter.underDev),
+    (label: 'Upcoming Initiatives', filter: _Filter.upcoming),
+    (label: 'Associated Companies', filter: _Filter.associated),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
+    return Container(
+      color: AppTheme.navyDark,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 48,
+        vertical: 20,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: _tabs.map((t) => Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: _NavTab(
+                  label: t.label,
+                  isActive: active == t.filter,
+                  onTap: () => onChanged(t.filter),
+                ),
+              )).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavTab extends StatefulWidget {
+  const _NavTab({required this.label, required this.isActive, required this.onTap});
+  final String label;
+  final bool   isActive;
+  final VoidCallback onTap;
+
+  @override
+  State<_NavTab> createState() => _NavTabState();
+}
+
+class _NavTabState extends State<_NavTab> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final active = widget.isActive;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hov = true),
+      onExit:  (_) => setState(() => _hov = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          decoration: BoxDecoration(
+            color: active
+                ? AppTheme.orange
+                : (_hov ? AppTheme.orange.withValues(alpha: 0.08) : Colors.transparent),
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(
+              color: active
+                  ? AppTheme.orange
+                  : (_hov ? AppTheme.orange.withValues(alpha: 0.5) : const Color(0xFF3A5068)),
+              width: 1.5,
+            ),
+          ),
+          child: Text(
+            widget.label,
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: 14,
+              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              color: active ? AppTheme.white : const Color(0xFFB0BEC8),
+              letterSpacing: 0.1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 4  PRODUCTS UNDER DEVELOPMENT
+// ─────────────────────────────────────────────────────────────────────────────
+class _UnderDevelopmentSection extends StatelessWidget {
+  const _UnderDevelopmentSection();
+
+  static const _products = [
+    _Product(
+      slug: 'mck-pay',
+      title: 'MCK Pay',
+      icon: Icons.payment_outlined,
+      tag: 'FinTech',
+      image: 'assets/images/MCK Pay Product Visual.png',
+      desc: 'A digital payment platform. Further project information will be '
+            'published following corporate approval.',
+    ),
+    _Product(
+      slug: 'mavion',
+      title: 'MAVION',
+      icon: Icons.rocket_launch_outlined,
+      tag: 'Technology',
+      image: 'assets/images/MAVION Product Visual.png',
+      desc: 'Further project information will be published following corporate approval.',
+    ),
+    _Product(
+      slug: 'dtaxifi',
+      title: 'DTAXIFI',
+      icon: Icons.receipt_long_outlined,
+      tag: 'Tax & Finance',
+      image: 'assets/images/DTAXIFI Product Visual.png',
+      desc: 'A tax and finance-focused digital platform. Its services and capabilities '
+            'will be communicated as they are confirmed.',
+    ),
+    _Product(
+      slug: 'travel-tourism',
+      title: 'Travel & Tourism Ecosystem',
+      icon: Icons.travel_explore_outlined,
+      tag: 'Travel',
+      image: 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.png',
+      desc: 'A digital ecosystem initiative within the travel and tourism sector, '
+            'currently under development.',
+    ),
+    _Product(
+      slug: 'ngo-ecosystem',
+      title: 'NGO Digital Ecosystem',
+      icon: Icons.volunteer_activism_outlined,
+      tag: 'Social Impact',
+      image: 'assets/images/Nurturing a Greener Future.png',
+      desc: 'A digital ecosystem initiative focused on the NGO and social-impact '
+            'sector, currently under development.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: AppTheme.white,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 24 : (isTablet ? 32 : 56),
+        vertical:   isMobile ? 40 : 56,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SectionHeader(
+                eyebrow: 'PRODUCTS UNDER DEVELOPMENT',
+                title: 'Products Under Development',
+                desc: 'Our current portfolio of digital products and technology '
+                      'initiatives at various stages of active development.',
+                badge: 'Under Development',
+                badgeColor: const Color(0xFF1A56DB),
+                dark: false,
+              ),
+              const SizedBox(height: 32),
+              _ProductGrid(products: _products, isMobile: isMobile, isTablet: isTablet),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 5  UPCOMING INITIATIVES
+// ─────────────────────────────────────────────────────────────────────────────
+class _UpcomingSection extends StatelessWidget {
+  const _UpcomingSection();
+
+  static const _products = [
+    _Product(
+      slug: 'nevilo',
+      title: 'NEVILO',
+      icon: Icons.electric_bolt_outlined,
+      tag: 'Technology',
+      image: 'assets/images/Futuristic Nevilo Neon Tech Logo.png',
+      desc: 'An upcoming product initiative. Further information will be published '
+            'following corporate approval.',
+    ),
+    _Product(
+      slug: 'food-restaurant',
+      title: 'Food & Restaurant Ecosystem',
+      icon: Icons.restaurant_outlined,
+      tag: 'Food & Beverage',
+      image: 'assets/images/Amberlit Cityscape Dining Room.png',
+      desc: 'A digital ecosystem initiative targeting the food and restaurant industry.',
+    ),
+    _Product(
+      slug: 'mobility-logistics',
+      title: 'Mobility & Logistics Ecosystem',
+      icon: Icons.local_shipping_outlined,
+      tag: 'Logistics',
+      image: 'assets/images/Futuristic Truck at Golden Highway Dawn.png',
+      desc: 'A digital ecosystem initiative within the mobility and logistics sector.',
+    ),
+    _Product(
+      slug: 'agriculture',
+      title: 'Agriculture Digital Ecosystem',
+      icon: Icons.agriculture_outlined,
+      tag: 'Agriculture',
+      image: 'assets/images/Golden Sunrise Over Crop Rows.png',
+      desc: 'A digital ecosystem initiative focused on agricultural operations and supply chains.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: AppTheme.navyDark,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 24 : (isTablet ? 32 : 56),
+        vertical:   isMobile ? 40 : 56,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SectionHeader(
+                eyebrow: 'UPCOMING INITIATIVES',
+                title: 'Upcoming Initiatives',
+                desc: 'Business and technology initiatives that are planned or in '
+                      'early-stage exploration.',
+                badge: 'Upcoming',
+                badgeColor: const Color(0xFF7C3AED),
+                dark: true,
+              ),
+              const SizedBox(height: 32),
+              _ProductGrid(products: _products, isMobile: isMobile, isTablet: isTablet),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 6  ASSOCIATED COMPANIES
+// ─────────────────────────────────────────────────────────────────────────────
+class _AssociatedSection extends StatelessWidget {
+  const _AssociatedSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: AppTheme.white,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 24 : (isTablet ? 32 : 56),
+        vertical:   isMobile ? 40 : 56,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SectionHeader(
+                eyebrow: 'ASSOCIATED COMPANIES',
+                title: 'Associated Companies',
+                desc: 'Strategic businesses within the MCKTECHNICA ecosystem.',
+                badge: null,
+                badgeColor: null,
+                dark: false,
+              ),
+              const SizedBox(height: 32),
+              isMobile
+                  ? Column(
+                      children: [
+                        _AssocCard(
+                          name: 'CLOTREE',
+                          trademark: true,
+                          badge: 'Under Development',
+                          badgeColor: const Color(0xFF1A56DB),
+                          desc: 'Fashion and lifestyle retail business.',
+                          icon: Icons.checkroom_outlined,
+                          logoAsset: 'assets/images/Clotree.png',
+                          imageAsset: 'assets/images/Golden Hour Shopping Bags.png',
+                        ),
+                        const SizedBox(height: 16),
+                        _AssocCard(
+                          name: 'Assured',
+                          trademark: true,
+                          badge: 'Operating Business',
+                          badgeColor: const Color(0xFF1E7E34),
+                          desc: 'Real estate business involved in property-related activities '
+                                'and development of a digital real estate marketplace.',
+                          icon: Icons.home_work_outlined,
+                          logoAsset: 'assets/images/Assured.png',
+                          imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.png',
+                        ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Expanded(
+                          child: _AssocCard(
+                            name: 'CLOTREE',
+                            trademark: true,
+                            badge: 'Under Development',
+                            badgeColor: const Color(0xFF1A56DB),
+                            desc: 'Fashion and lifestyle retail business.',
+                            icon: Icons.checkroom_outlined,
+                            logoAsset: 'assets/images/Clotree.png',
+                            imageAsset: 'assets/images/Golden Hour Shopping Bags.png',
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: _AssocCard(
+                            name: 'Assured',
+                            trademark: true,
+                            badge: 'Operating Business',
+                            badgeColor: const Color(0xFF1E7E34),
+                            desc: 'Real estate business involved in property-related activities '
+                                  'and development of a digital real estate marketplace.',
+                            icon: Icons.home_work_outlined,
+                            logoAsset: 'assets/images/Assured.png',
+                            imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.png',
+                          ),
+                        ),
+                      ],
+                    ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AssocCard extends StatefulWidget {
+  const _AssocCard({
+    required this.name,
+    required this.trademark,
+    required this.badge,
+    required this.badgeColor,
+    required this.desc,
+    required this.icon,
+    this.logoAsset,
+    this.imageAsset,
+  });
+  final String   name;
+  final bool     trademark;
+  final String   badge;
+  final Color    badgeColor;
+  final String   desc;
+  final IconData icon;
+  final String?  logoAsset;
+  final String?  imageAsset;
+
+  @override
+  State<_AssocCard> createState() => _AssocCardState();
+}
+
+class _AssocCardState extends State<_AssocCard> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useStacked = constraints.maxWidth < 460;
+        final showRightImage = constraints.maxWidth >= 560 && widget.imageAsset != null;
+
+        return MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => setState(() => _hov = true),
+          onExit:  (_) => setState(() => _hov = false),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: useStacked ? null : 190,
+            decoration: BoxDecoration(
+              color: AppTheme.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: _hov
+                    ? AppTheme.orange.withValues(alpha: 0.5)
+                    : const Color(0xFFE2E8F0),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: _hov ? 0.10 : 0.06),
+                  blurRadius: _hov ? 24 : 14,
+                  offset: Offset(0, _hov ? 8 : 3),
+                ),
+                if (_hov)
+                  BoxShadow(
+                    color: AppTheme.orange.withValues(alpha: 0.10),
+                    blurRadius: 22,
+                    offset: const Offset(0, 6),
+                  ),
+              ],
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: useStacked
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Container(
+                            width: 72,
+                            height: 84,
+                            color: const Color(0xFFF9FAFB),
+                            child: widget.logoAsset != null
+                                ? Image.asset(
+                                    widget.logoAsset!,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (ctx, err, stack) => Container(
+                                      color: AppTheme.orange.withValues(alpha: 0.12),
+                                      child: Icon(widget.icon, color: AppTheme.orange, size: 30),
+                                    ),
+                                  )
+                                : Container(
+                                    color: AppTheme.orange.withValues(alpha: 0.12),
+                                    child: Icon(widget.icon, color: AppTheme.orange, size: 30),
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      widget.name,
+                                      style: const TextStyle(
+                                        fontFamily: AppTheme.fontFamily,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w800,
+                                        color: Color(0xFF0A1628),
+                                        letterSpacing: 0.2,
+                                      ),
+                                    ),
+                                  ),
+                                  if (widget.trademark)
+                                    const Padding(
+                                      padding: EdgeInsets.only(left: 1, bottom: 3),
+                                      child: Text(
+                                        '®',
+                                        style: TextStyle(
+                                          fontFamily: AppTheme.fontFamily,
+                                          fontSize: 8,
+                                          color: Color(0xFF8898B2),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: widget.badgeColor.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: widget.badgeColor.withValues(alpha: 0.4),
+                                    width: 0.8,
+                                  ),
+                                ),
+                                child: Text(
+                                  widget.badge,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: widget.badgeColor,
+                                    letterSpacing: 0.2,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                    child: Text(
+                      widget.desc,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xFF5A6880),
+                        height: 1.55,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // ── Left section: logo + name + badge (horizontal) ───────
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          // Logo — 86×108
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Container(
+                              width: 86,
+                              height: 108,
+                              color: const Color(0xFFF9FAFB),
+                              child: widget.logoAsset != null
+                                  ? Image.asset(
+                                      widget.logoAsset!,
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (ctx, err, stack) => Container(
+                                        color: AppTheme.orange.withValues(alpha: 0.12),
+                                        child: Icon(widget.icon, color: AppTheme.orange, size: 32),
+                                      ),
+                                    )
+                                  : Container(
+                                      color: AppTheme.orange.withValues(alpha: 0.12),
+                                      child: Icon(widget.icon, color: AppTheme.orange, size: 32),
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          // Name + trademark + badge (vertical)
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    widget.name,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w800,
+                                      color: Color(0xFF0A1628),
+                                      letterSpacing: 0.2,
+                                    ),
+                                  ),
+                                  if (widget.trademark)
+                                    const Padding(
+                                      padding: EdgeInsets.only(left: 1, bottom: 3),
+                                      child: Text(
+                                        '®',
+                                        style: TextStyle(
+                                          fontFamily: AppTheme.fontFamily,
+                                          fontSize: 8,
+                                          color: Color(0xFF8898B2),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: widget.badgeColor.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: widget.badgeColor.withValues(alpha: 0.4),
+                                    width: 0.8,
+                                  ),
+                                ),
+                                child: Text(
+                                  widget.badge,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: widget.badgeColor,
+                                    letterSpacing: 0.2,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // ── Divider ──────────────────────────────────────────────
+                    Container(width: 1, color: const Color(0xFFE2E8F0)),
+
+                    // ── Centre column: description (vertically centred) ──────
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+                        child: Center(
+                          child: Text(
+                            widget.desc,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFF5A6880),
+                              height: 1.55,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // ── Right: image panel (wide desktop cards only) ──────────
+                    if (showRightImage)
+                      ClipRRect(
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(15),
+                          bottomRight: Radius.circular(15),
+                        ),
+                        child: SizedBox(
+                          width: 200,
+                          child: Image.asset(
+                            widget.imageAsset!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (ctx, err, stack) =>
+                                Container(color: const Color(0xFFF1F3F5)),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 7  CLOSING CTA
+// ─────────────────────────────────────────────────────────────────────────────
+class _PortfolioCTA extends StatelessWidget {
+  const _PortfolioCTA();
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
+    return SizedBox(
+      width: double.infinity,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.35,
+              child: Image.asset(
+                _kAmberBg,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF060D1A)),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  stops: [0.0, 0.5, 1.0],
+                  colors: [Color(0xAA060D1A), Color(0x88060D1A), Color(0x99060D1A)],
+                ),
+              ),
+            ),
+          ),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 24 : 56,
+                  vertical:   isMobile ? 48 : 56,
+                ),
+                child: isMobile
+                    ? _CTAMobile()
+                    : const _CTADesktop(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CTADesktop extends StatelessWidget {
+  const _CTADesktop();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        const Expanded(
+          flex: 40,
+          child: Text(
+            'Interested in Our\nBusiness Portfolio?',
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 28, fontWeight: FontWeight.w800, color: AppTheme.white, height: 1.2, letterSpacing: -0.3),
+          ),
+        ),
+        const SizedBox(width: 40),
+        const Expanded(
+          flex: 36,
+          child: Text(
+            'Explore our portfolio of digital products, upcoming initiatives and '
+            'technology-led business ventures across industries.',
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14.5, fontWeight: FontWeight.w400, color: Color(0xFF8898B2), height: 1.65),
+          ),
+        ),
+        const SizedBox(width: 32),
+        _GetInTouchButton(),
+      ],
+    );
+  }
+}
+
+class _CTAMobile extends StatelessWidget {
+  const _CTAMobile();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Interested in Our\nBusiness Portfolio?',
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 24, fontWeight: FontWeight.w800, color: AppTheme.white, height: 1.2)),
+        const SizedBox(height: 16),
+        const Text('Explore our portfolio of digital products, upcoming initiatives and technology-led business ventures.',
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w400, color: Color(0xFF8898B2), height: 1.65)),
+        const SizedBox(height: 24),
+        SizedBox(width: double.infinity, child: _GetInTouchButton(fullWidth: true)),
+      ],
+    );
+  }
+}
+
+class _GetInTouchButton extends StatefulWidget {
+  const _GetInTouchButton({this.fullWidth = false});
+  final bool fullWidth;
+
+  @override
+  State<_GetInTouchButton> createState() => _GetInTouchButtonState();
+}
+
+class _GetInTouchButtonState extends State<_GetInTouchButton> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hov = true),
+      onExit:  (_) => setState(() => _hov = false),
+      child: GestureDetector(
+        onTap: () => context.go('/contact'),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          width: widget.fullWidth ? double.infinity : null,
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 15),
+          decoration: BoxDecoration(
+            color: _hov ? AppTheme.orangeLight : AppTheme.orange,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: _hov
+                ? [BoxShadow(color: AppTheme.orange.withValues(alpha: 0.45), blurRadius: 20, offset: const Offset(0, 6))]
+                : [],
+          ),
+          child: Row(
+            mainAxisSize: widget.fullWidth ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: widget.fullWidth ? MainAxisAlignment.center : MainAxisAlignment.start,
+            children: const [
+              Text('Get in Touch',
+                style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13.5, fontWeight: FontWeight.w700, color: AppTheme.white, letterSpacing: 0.3),
+              ),
+              SizedBox(width: 10),
+              Icon(Icons.arrow_forward_rounded, color: AppTheme.white, size: 16),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared: Product card grid
+// ─────────────────────────────────────────────────────────────────────────────
+class _ProductGrid extends StatelessWidget {
+  const _ProductGrid({required this.products, required this.isMobile, required this.isTablet});
+  final List<_Product> products;
+  final bool isMobile;
+  final bool isTablet;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isMobile && !isTablet) {
+      // Desktop — row of equal cards with uniform height
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: products.map((p) => Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: _ProductCard(product: p),
+            ),
+          )).toList(),
+        ),
+      );
+    }
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: products.asMap().entries.map((e) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: e.key == products.length - 1 ? 0 : 16),
+            child: _ProductCard(product: e.value, flexibleHeight: true),
+          );
+        }).toList(),
+      );
+    }
+
+    // Tablet — paired rows of 2 equal-height cards without GridView aspect-ratio clipping
+    final rows = <Widget>[];
+    for (int i = 0; i < products.length; i += 2) {
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _ProductCard(product: products[i], flexibleHeight: true),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: i + 1 < products.length
+                    ? _ProductCard(product: products[i + 1], flexibleHeight: true)
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (i + 2 < products.length) {
+        rows.add(const SizedBox(height: 12));
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: rows,
+    );
+  }
+}
+
+class _ProductCard extends StatefulWidget {
+  const _ProductCard({required this.product, this.flexibleHeight = false});
+  final _Product product;
+  final bool flexibleHeight;
+
+  @override
+  State<_ProductCard> createState() => _ProductCardState();
+}
+
+class _ProductCardState extends State<_ProductCard> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = widget.product.image != null;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hov = true),
+      onExit:  (_) => setState(() => _hov = false),
+      child: GestureDetector(
+        onTap: () {
+          context.go('/portfolio/${widget.product.slug}');
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          decoration: BoxDecoration(
+            color: _hov ? const Color(0xFFF0F4FF) : const Color(0xFFF8F9FB),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: _hov ? AppTheme.orange.withValues(alpha: 0.4) : const Color(0xFFE2E8F0),
+              width: 1.5,
+            ),
+            boxShadow: _hov
+                ? [BoxShadow(color: AppTheme.orange.withValues(alpha: 0.10), blurRadius: 24, offset: const Offset(0, 6))]
+                : [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 12, offset: const Offset(0, 3))],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Image thumbnail with strict uniform height
+              if (hasImage)
+                SizedBox(
+                  height: 140,
+                  width: double.infinity,
+                  child: Image.asset(
+                    widget.product.image!,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (ctx, err, stack) => Container(
+                      color: const Color(0xFFE8ECF0),
+                      child: Icon(widget.product.icon, color: AppTheme.orange, size: 32),
+                    ),
+                  ),
+                ),
+
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 24),
+                      child: Row(
+                        children: [
+                          if (!hasImage)
+                            Container(
+                              width: 24, height: 24,
+                              margin: const EdgeInsets.only(right: 8),
+                              decoration: BoxDecoration(
+                                color: AppTheme.orange.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Icon(widget.product.icon, color: AppTheme.orange, size: 14),
+                            ),
+                          Expanded(
+                            child: Text(widget.product.title,
+                              style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF0A1628), height: 1.2),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppTheme.orange.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(4),
+                              border: Border.all(color: AppTheme.orange.withValues(alpha: 0.3), width: 1),
+                            ),
+                            child: Text(widget.product.tag,
+                              style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 9.5, fontWeight: FontWeight.w700, color: AppTheme.orange, letterSpacing: 0.3),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    if (widget.flexibleHeight)
+                      Text(widget.product.desc,
+                        style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 12.5, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.5),
+                      )
+                    else
+                      SizedBox(
+                        height: 54,
+                        child: Text(widget.product.desc,
+                          style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 12, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.5),
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Text(
+                          'Explore Details',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: _hov ? AppTheme.orange : const Color(0xFF5A6880),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          color: _hov ? AppTheme.orange : const Color(0xFF5A6880),
+                          size: 13,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Product {
+  const _Product({
+    required this.slug,
+    required this.title,
+    required this.icon,
+    required this.tag,
+    required this.desc,
+    this.image,
+  });
+  final String   slug;
+  final String   title;
+  final IconData icon;
+  final String   tag;
+  final String   desc;
+  final String?  image;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared: Section header with eyebrow, title, desc and optional badge
+// ─────────────────────────────────────────────────────────────────────────────
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.eyebrow,
+    required this.title,
+    required this.desc,
+    required this.badge,
+    required this.badgeColor,
+    this.dark = true,
+  });
+  final String  eyebrow;
+  final String  title;
+  final String  desc;
+  final String? badge;
+  final Color?  badgeColor;
+  final bool    dark;
+
+  @override
+  Widget build(BuildContext context) {
+    final titleColor = dark ? AppTheme.white : const Color(0xFF0A1628);
+    final descColor  = dark ? const Color(0xFFB0BEC8) : const Color(0xFF4A5568);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            _Eyebrow(eyebrow),
+            if (badge != null)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: badgeColor!.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: badgeColor!.withValues(alpha: 0.4), width: 1),
+                ),
+                child: Text(badge!, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 11, fontWeight: FontWeight.w700, color: badgeColor!)),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text(title, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 28, fontWeight: FontWeight.w800, color: titleColor, height: 1.2, letterSpacing: -0.3)),
+        const SizedBox(height: 8),
+        Text(desc, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w400, color: descColor, height: 1.65)),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared: Eyebrow label
+// ─────────────────────────────────────────────────────────────────────────────
+class _Eyebrow extends StatelessWidget {
+  const _Eyebrow(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(width: 24, height: 3, decoration: BoxDecoration(color: AppTheme.orange, borderRadius: BorderRadius.circular(2))),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(text, style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 11, fontWeight: FontWeight.w700, color: AppTheme.orange, letterSpacing: 2.0)),
+        ),
+      ],
+    );
+  }
+}

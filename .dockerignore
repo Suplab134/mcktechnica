@@ -1,0 +1,17 @@
+.dart_tool/
+.git/
+.gitignore
+.idea/
+.vscode/
+build/
+coverage/
+docs/
+scratch/
+test/
+*.iml
+*.log
+*.zip
+*.docx
+*.ps1
+extract_and_save.js
+test_docx.js

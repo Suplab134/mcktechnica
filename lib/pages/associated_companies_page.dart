@@ -1,0 +1,1478 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../theme/app_theme.dart';
+import '../widgets/app_header.dart';
+import '../widgets/app_footer.dart';
+
+// ─── Image assets ─────────────────────────────────────────────────────────────
+const _kHeroBg       = 'assets/images/Modern Office at Sunset.png';
+const _kClotreeLogo  = 'assets/images/Clotree.png';
+const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.png';
+const _kAssuredLogo  = 'assets/images/Assured.png';
+const _kAssuredReal  = 'assets/images/Sunlit Modern Residential Boulevard.png';
+const _kEcosystemBg  = 'assets/images/Futuristic Amber Lightwave Horizon.png';
+
+// ─── External URLs ────────────────────────────────────────────────────────────
+// TODO: Replace with live production URLs once published.
+const String? _kClotreeUrl = null;
+const String? _kAssuredUrl = null;
+
+// GlobalKey to scroll to showcase section
+final _showcaseKey = GlobalKey();
+
+// ─────────────────────────────────────────────────────────────────────────────
+/// Associated Companies full dedicated page.
+/// Matches the official design reference mockup:
+///  1. Pinned navigation header
+///  2. Hero with breadcrumb and glass corporate building facade
+///  3. "Independent Businesses, Shared Vision" strategic overview
+///  4. Split showcase cards (CLOTREE & ADISHESHA / Assured)
+///  5. "Building Greater Value Together" ecosystem banner
+///  6. "Explore Our Businesses" bottom action strip
+///  7. Corporate footer
+// ─────────────────────────────────────────────────────────────────────────────
+class AssociatedCompaniesPage extends StatelessWidget {
+  const AssociatedCompaniesPage({super.key});
+
+  static void _scrollToShowcase() {
+    final ctx = _showcaseKey.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(
+        ctx,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppTheme.white,
+      body: CustomScrollView(
+        slivers: [
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _HeaderDelegate(
+              child: const AppHeader(activePage: 'associated'),
+            ),
+          ),
+          const SliverToBoxAdapter(child: _AssociatedHero()),
+          const SliverToBoxAdapter(child: _AssociatedOverview()),
+          SliverToBoxAdapter(
+            child: _ShowcaseSection(key: _showcaseKey),
+          ),
+          const SliverToBoxAdapter(child: _EcosystemSection()),
+          SliverToBoxAdapter(
+            child: _ExploreBanner(onExploreTap: _scrollToShowcase),
+          ),
+          const SliverToBoxAdapter(child: AppFooter()),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Pinned header delegate ──────────────────────────────────────────────────
+class _HeaderDelegate extends SliverPersistentHeaderDelegate {
+  const _HeaderDelegate({required this.child});
+  final Widget child;
+
+  @override
+  double get minExtent => AppTheme.headerHeight;
+
+  @override
+  double get maxExtent => AppTheme.headerHeight;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => child;
+
+  @override
+  bool shouldRebuild(covariant _HeaderDelegate oldDelegate) => oldDelegate.child != child;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 1  HERO SECTION (Breadcrumb + Headline + Building Visual)
+// ─────────────────────────────────────────────────────────────────────────────
+class _AssociatedHero extends StatelessWidget {
+  const _AssociatedHero();
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final isMobile = w < AppTheme.mobileBreakpoint;
+        if (isMobile) {
+          return ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 300),
+            child: SizedBox(
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.loose,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      _kHeroBg,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.centerRight,
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: const Color(0xFF060F1E)),
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          stops: [0.0, 0.75, 1.0],
+                          colors: [
+                            Color(0xF6060F1E),
+                            Color(0xCC060F1E),
+                            Color(0x66060F1E),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 48,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 28,
+                              height: 3,
+                              decoration: BoxDecoration(
+                                color: AppTheme.orange,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            const Text(
+                              'ASSOCIATED COMPANIES',
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.orange,
+                                letterSpacing: 1.8,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        const Text(
+                          'Associated\nCompanies',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 32,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.12,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        const Text(
+                          'Strategic businesses within the MCKTECHNICA ecosystem, '
+                          'each with a distinct market focus and brand identity.',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 13.5,
+                            color: Color(0xFFBAC7D5),
+                            height: 1.55,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        final height = (w * 0.28).clamp(280.0, 380.0);
+
+        return SizedBox(
+          width: double.infinity,
+          height: height,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Background image
+              Image.asset(
+                _kHeroBg,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF060F1E)),
+              ),
+
+              // Gradient overlay: dark left (for text contrast) to transparent right
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    stops: [0.0, 0.45, 0.85, 1.0],
+                    colors: [
+                      Color(0xF6060F1E),
+                      Color(0xDE060F1E),
+                      Color(0x55060F1E),
+                      Color(0x20060F1E),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Content
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 56,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 620),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Orange dash line + text
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 28,
+                              height: 3,
+                              decoration: BoxDecoration(
+                                color: AppTheme.orange,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            const Text(
+                              'ASSOCIATED COMPANIES',
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.orange,
+                                letterSpacing: 1.8,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        // Main Headline
+                        const Text(
+                          'Associated\nCompanies',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 44,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.12,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+
+                        const SizedBox(height: 14),
+
+                        // Subtitle
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 520),
+                          child: const Text(
+                            'Strategic businesses within the MCKTECHNICA ecosystem, '
+                            'each with a distinct market focus and brand identity.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 15,
+                              color: Color(0xFFBAC7D5),
+                              height: 1.55,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 2  OVERVIEW STRIP ("Independent Businesses, Shared Vision")
+// ─────────────────────────────────────────────────────────────────────────────
+class _AssociatedOverview extends StatelessWidget {
+  const _AssociatedOverview();
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: AppTheme.white,
+      width: double.infinity,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
+              vertical: isMobile ? 40 : 64,
+            ),
+            child: isMobile
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      _OverviewHeader(),
+                      SizedBox(height: 32),
+                      _PillarsRow(isMobile: true),
+                    ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      Expanded(flex: 44, child: _OverviewHeader()),
+                      SizedBox(width: 48),
+                      Expanded(flex: 56, child: _PillarsRow(isMobile: false)),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OverviewHeader extends StatelessWidget {
+  const _OverviewHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Eyebrow
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 24,
+              height: 3,
+              decoration: BoxDecoration(
+                color: AppTheme.orange,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text(
+              'OUR ASSOCIATED BUSINESSES',
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.orange,
+                letterSpacing: 1.8,
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 12),
+
+        const Text(
+          'Independent Businesses,\nShared Vision',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            color: Color(0xFF0A1628),
+            height: 1.2,
+            letterSpacing: -0.3,
+          ),
+        ),
+
+        const SizedBox(height: 14),
+
+        const Text(
+          'MCKTECHNICA works with select businesses that complement its long-term '
+          'technology and enterprise strategy. These associated companies operate under '
+          'their own brand identities and business leadership, while being part of a '
+          'broader collaborative ecosystem.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 14,
+            color: Color(0xFF5A6880),
+            height: 1.65,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PillarsRow extends StatelessWidget {
+  const _PillarsRow({required this.isMobile});
+  final bool isMobile;
+
+  @override
+  Widget build(BuildContext context) {
+    const pillars = [
+      _PillarData(
+        icon: Icons.layers_outlined,
+        title: 'Diverse Industries',
+        desc: 'Businesses across retail, real estate and emerging sectors.',
+      ),
+      _PillarData(
+        icon: Icons.handshake_outlined,
+        title: 'Strategic Alignment',
+        desc: 'Complementary to MCKTECHNICA\'s long-term vision.',
+      ),
+      _PillarData(
+        icon: Icons.trending_up_rounded,
+        title: 'Mutual Growth',
+        desc: 'Collaboration, technology and business synergies where relevant.',
+      ),
+    ];
+
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: pillars
+            .map((p) => Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: _PillarCard(data: p),
+                  ),
+                ))
+            .toList(),
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: pillars.asMap().entries.map((e) {
+        return Expanded(
+          child: Padding(
+            padding: EdgeInsets.only(right: e.key < 2 ? 20 : 0),
+            child: _PillarCard(data: e.value),
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _PillarData {
+  const _PillarData({
+    required this.icon,
+    required this.title,
+    required this.desc,
+  });
+  final IconData icon;
+  final String title;
+  final String desc;
+}
+
+class _PillarCard extends StatelessWidget {
+  const _PillarCard({required this.data});
+  final _PillarData data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(data.icon, color: AppTheme.orange, size: 36),
+        const SizedBox(height: 14),
+        Text(
+          data.title,
+          style: const TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF0A1628),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          data.desc,
+          style: const TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 13,
+            color: Color(0xFF5A6880),
+            height: 1.5,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 3  SHOWCASE SECTION (The Two Large 3-Part Split Cards)
+// ─────────────────────────────────────────────────────────────────────────────
+class _ShowcaseSection extends StatelessWidget {
+  const _ShowcaseSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: const Color(0xFFF8F9FA),
+      width: double.infinity,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
+              vertical: isMobile ? 36 : 56,
+            ),
+            child: Column(
+              children: [
+                // ── Card 1: CLOTREE ──────────────────────────────────────────
+                _CompanySplitCard(
+                  profileRoute: '/associated-companies/clotree',
+                  logoAsset: _kClotreeLogo,
+                  logoTitle: 'CLOTREE',
+                  logoTagline: 'PREMIUM FASHION. TIMELESS YOU.',
+                  badgeText: 'Lifestyle & Retail',
+                  badgeColor: const Color(0xFFFFE8D6),
+                  badgeTextColor: AppTheme.orange,
+                  companyName: 'CLOTREE Private Limited',
+                  companySub: null,
+                  description:
+                      'A digital commerce platform for modern lifestyles, offering '
+                      'fashion, apparel and everyday lifestyle products through a '
+                      'seamless and customer-focused experience.',
+                  buttonLabel: 'Visit Website',
+                  url: _kClotreeUrl,
+                  imageAsset: _kClotreeStore,
+                  imageAlt: 'Luxury boutique store interior with clothing racks',
+                ),
+
+                const SizedBox(height: 36),
+
+                // ── Card 2: ADI SESHA (Assured) ──────────────────────────────
+                _CompanySplitCard(
+                  profileRoute: '/associated-companies/assured',
+                  logoAsset: _kAssuredLogo,
+                  logoTitle: 'ADISHESHA',
+                  logoTagline: null,
+                  badgeText: 'Real Estate',
+                  badgeColor: const Color(0xFFFFE8D6),
+                  badgeTextColor: AppTheme.orange,
+                  companyName:
+                      'ADI SESHA UNIFIED REAL ESTATE DEVELOPERS PRIVATE LIMITED',
+                  companySub: '(Trading as Assured)',
+                  description:
+                      'A real estate business focused on developing and delivering '
+                      'property solutions, including residential, commercial and '
+                      'mixed-use projects with a focus on quality, value and long-term growth.',
+                  buttonLabel: 'Visit Website',
+                  url: _kAssuredUrl,
+                  imageAsset: _kAssuredReal,
+                  imageAlt: 'Sunlit modern residential boulevard',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CompanySplitCard extends StatefulWidget {
+  const _CompanySplitCard({
+    required this.profileRoute,
+    required this.logoAsset,
+    required this.logoTitle,
+    this.logoTagline,
+    required this.badgeText,
+    required this.badgeColor,
+    required this.badgeTextColor,
+    required this.companyName,
+    this.companySub,
+    required this.description,
+    required this.buttonLabel,
+    required this.url,
+    required this.imageAsset,
+    required this.imageAlt,
+  });
+
+  final String profileRoute;
+  final String logoAsset;
+  final String logoTitle;
+  final String? logoTagline;
+  final String badgeText;
+  final Color badgeColor;
+  final Color badgeTextColor;
+  final String companyName;
+  final String? companySub;
+  final String description;
+  final String buttonLabel;
+  final String? url;
+  final String imageAsset;
+  final String imageAlt;
+
+  @override
+  State<_CompanySplitCard> createState() => _CompanySplitCardState();
+}
+
+class _CompanySplitCardState extends State<_CompanySplitCard> {
+  bool _hov = false;
+
+  Future<void> _handleUrl(BuildContext ctx) async {
+    final rawUrl = widget.url;
+    if (rawUrl == null || rawUrl.isEmpty) {
+      ScaffoldMessenger.of(ctx).showSnackBar(
+        SnackBar(
+          content: Text('${widget.companyName} website will be launched soon.'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+    final uri = Uri.parse(rawUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
+    final isDesktop = w >= AppTheme.tabletBreakpoint;
+    final isMobile = w < AppTheme.mobileBreakpoint;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hov = true),
+      onExit: (_) => setState(() => _hov = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          color: AppTheme.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: _hov
+                ? AppTheme.orange.withValues(alpha: 0.5)
+                : const Color(0xFFE2E8F0),
+            width: 1.5,
+          ),
+          boxShadow: _hov
+              ? [
+                  BoxShadow(
+                    color: AppTheme.orange.withValues(alpha: 0.08),
+                    blurRadius: 24,
+                    offset: const Offset(0, 8),
+                  ),
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 14,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: isDesktop
+            ? IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // ── 1. Left Logo Box (Fixed 240 px) ───────────────────
+                    Container(
+                      width: 240,
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          right: BorderSide(color: Color(0xFFEDF2F7), width: 1.5),
+                        ),
+                      ),
+                      padding: const EdgeInsets.all(28),
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: 130,
+                              height: 130,
+                              child: Image.asset(
+                                widget.logoAsset,
+                                fit: BoxFit.contain,
+                                errorBuilder: (ctx, err, stack) => Icon(
+                                  Icons.business_rounded,
+                                  size: 64,
+                                  color: AppTheme.orange.withValues(alpha: 0.4),
+                                ),
+                              ),
+                            ),
+                            if (widget.logoTagline != null) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                widget.logoTagline!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 8.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.2,
+                                  color: Color(0xFF718096),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // ── 2. Middle Content Box (Flexible) ──────────────────
+                    Expanded(
+                      flex: 5,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 36, vertical: 32),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            // Badge pill
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: widget.badgeColor,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                widget.badgeText,
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: widget.badgeTextColor,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 14),
+
+                            // Company Name
+                            Text(
+                              widget.companyName,
+                              style: const TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF0A1628),
+                                height: 1.25,
+                                letterSpacing: -0.2,
+                              ),
+                            ),
+
+                            if (widget.companySub != null) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                widget.companySub!,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF4A5568),
+                                ),
+                              ),
+                            ],
+
+                            const SizedBox(height: 12),
+
+                            // Description
+                            Text(
+                              widget.description,
+                              style: const TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 13.5,
+                                color: Color(0xFF5A6880),
+                                height: 1.6,
+                              ),
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            // CTA Buttons
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                _VisitButton(
+                                  label: 'Explore Profile',
+                                  primary: true,
+                                  onTap: () => context.go(widget.profileRoute),
+                                ),
+                                _VisitButton(
+                                  label: widget.buttonLabel,
+                                  primary: false,
+                                  onTap: () => _handleUrl(context),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // ── 3. Right Curved Showcase Image (Fixed ~360 px) ────
+                    SizedBox(
+                      width: 360,
+                      child: ClipPath(
+                        clipper: const _AngledImageClipper(),
+                        child: Image.asset(
+                          widget.imageAsset,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.center,
+                          errorBuilder: (ctx, err, stack) => Container(
+                            color: const Color(0xFF1A2634),
+                            child: const Center(
+                              child: Icon(
+                                Icons.image_outlined,
+                                color: Color(0xFF4A5568),
+                                size: 48,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : Column(
+                // Tablet & Mobile: Stacked layout
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Top Image
+                  SizedBox(
+                    height: isMobile ? 180 : 240,
+                    width: double.infinity,
+                    child: Image.asset(
+                      widget.imageAsset,
+                      fit: BoxFit.cover,
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: const Color(0xFF1A2634)),
+                    ),
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 56,
+                              height: 56,
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF8F9FA),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                    color: const Color(0xFFE2E8F0), width: 1),
+                              ),
+                              child: Image.asset(
+                                widget.logoAsset,
+                                fit: BoxFit.contain,
+                                errorBuilder: (ctx, err, stack) => const Icon(
+                                    Icons.business_rounded,
+                                    color: AppTheme.orange),
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: widget.badgeColor,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Text(
+                                      widget.badgeText,
+                                      style: TextStyle(
+                                        fontFamily: AppTheme.fontFamily,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: widget.badgeTextColor,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    widget.companyName,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 16.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: Color(0xFF0A1628),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        if (widget.companySub != null) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            widget.companySub!,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF4A5568),
+                            ),
+                          ),
+                        ],
+
+                        const SizedBox(height: 12),
+
+                        Text(
+                          widget.description,
+                          style: const TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 13,
+                            color: Color(0xFF5A6880),
+                            height: 1.55,
+                          ),
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            _VisitButton(
+                              label: 'Explore Profile',
+                              primary: true,
+                              onTap: () => context.go(widget.profileRoute),
+                            ),
+                            _VisitButton(
+                              label: widget.buttonLabel,
+                              primary: false,
+                              onTap: () => _handleUrl(context),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _VisitButton extends StatelessWidget {
+  const _VisitButton({
+    required this.label,
+    required this.onTap,
+    this.primary = true,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          decoration: BoxDecoration(
+            color: primary ? AppTheme.orange : const Color(0xFFF1F5F9),
+            borderRadius: BorderRadius.circular(24),
+            border: primary
+                ? null
+                : Border.all(color: const Color(0xFFCBD5E1), width: 1.2),
+            boxShadow: primary
+                ? [
+                    BoxShadow(
+                      color: AppTheme.orange.withValues(alpha: 0.28),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: primary ? AppTheme.white : const Color(0xFF1E293B),
+                  letterSpacing: 0.3,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                primary ? Icons.arrow_forward_rounded : Icons.north_east_rounded,
+                color: primary ? AppTheme.white : const Color(0xFF64748B),
+                size: 14,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Angled clipper for right showcase image ─────────────────────────────────
+class _AngledImageClipper extends CustomClipper<Path> {
+  const _AngledImageClipper();
+
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+    // Inward subtle curve/angle matching reference
+    path.moveTo(34, 0);
+    path.lineTo(size.width, 0);
+    path.lineTo(size.width, size.height);
+    path.lineTo(0, size.height);
+    path.quadraticBezierTo(14, size.height * 0.5, 34, 0);
+    path.close();
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 4  ECOSYSTEM SECTION ("Building Greater Value Together")
+// ─────────────────────────────────────────────────────────────────────────────
+class _EcosystemSection extends StatelessWidget {
+  const _EcosystemSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return SizedBox(
+      width: double.infinity,
+      child: Stack(
+        children: [
+          // Background wave
+          Positioned.fill(
+            child: Image.asset(
+              _kEcosystemBg,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              errorBuilder: (ctx, err, stack) =>
+                  Container(color: const Color(0xFF060F1E)),
+            ),
+          ),
+
+          // Deep dark gradient overlay keeping text readable
+          Positioned.fill(
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  stops: [0.0, 0.45, 1.0],
+                  colors: [
+                    Color(0xF2060F1E),
+                    Color(0xDD060F1E),
+                    Color(0xAA060F1E),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Content
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
+                  vertical: isMobile ? 48 : 64,
+                ),
+                child: isMobile
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: const [
+                          _EcosystemHeader(),
+                          SizedBox(height: 36),
+                          _EcosystemGridMobile(),
+                        ],
+                      )
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: const [
+                          Expanded(flex: 48, child: _EcosystemHeader()),
+                          SizedBox(width: 48),
+                          Expanded(flex: 52, child: _EcosystemGridDesktop()),
+                        ],
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EcosystemHeader extends StatelessWidget {
+  const _EcosystemHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 24,
+              height: 3,
+              decoration: BoxDecoration(
+                color: AppTheme.orange,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text(
+              'A COLLABORATIVE ECOSYSTEM',
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.orange,
+                letterSpacing: 1.8,
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 12),
+
+        const Text(
+          'Building Greater Value Together',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.white,
+            height: 1.2,
+            letterSpacing: -0.3,
+          ),
+        ),
+
+        const SizedBox(height: 14),
+
+        const Text(
+          'Associated companies contribute to a broader ecosystem of businesses, '
+          'technology and market opportunities, creating long-term value for customers, '
+          'partners and stakeholders.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 14,
+            color: Color(0xFFBAC7D5),
+            height: 1.6,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _EcosystemGridDesktop extends StatelessWidget {
+  const _EcosystemGridDesktop();
+
+  @override
+  Widget build(BuildContext context) {
+    const items = [
+      _EcosystemPillar(icon: Icons.settings_outlined, label: 'Business\nSynergy'),
+      _EcosystemPillar(icon: Icons.memory_outlined, label: 'Technology\nEnablement'),
+      _EcosystemPillar(icon: Icons.groups_outlined, label: 'Market\nExpansion'),
+      _EcosystemPillar(icon: Icons.eco_outlined, label: 'Sustainable\nGrowth'),
+    ];
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: items.asMap().entries.map((e) {
+        return Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(
+                left: BorderSide(
+                  color: e.key == 0
+                      ? Colors.transparent
+                      : const Color(0xFF1E2D45),
+                  width: 1,
+                ),
+              ),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(e.value.icon, color: AppTheme.white, size: 30),
+                const SizedBox(height: 12),
+                Text(
+                  e.value.label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _EcosystemGridMobile extends StatelessWidget {
+  const _EcosystemGridMobile();
+
+  @override
+  Widget build(BuildContext context) {
+    const items = [
+      _EcosystemPillar(icon: Icons.settings_outlined, label: 'Business Synergy'),
+      _EcosystemPillar(icon: Icons.memory_outlined, label: 'Technology Enablement'),
+      _EcosystemPillar(icon: Icons.groups_outlined, label: 'Market Expansion'),
+      _EcosystemPillar(icon: Icons.eco_outlined, label: 'Sustainable Growth'),
+    ];
+
+    return Wrap(
+      spacing: 16,
+      runSpacing: 16,
+      children: items.map((item) {
+        return SizedBox(
+          width: 150,
+          child: Row(
+            children: [
+              Icon(item.icon, color: AppTheme.white, size: 22),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  item.label,
+                  style: const TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _EcosystemPillar {
+  const _EcosystemPillar({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 5  EXPLORE ACTION BANNER ("Explore Our Businesses")
+// ─────────────────────────────────────────────────────────────────────────────
+class _ExploreBanner extends StatelessWidget {
+  const _ExploreBanner({required this.onExploreTap});
+  final VoidCallback onExploreTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
+
+    return Container(
+      color: AppTheme.white,
+      width: double.infinity,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
+              vertical: 28,
+            ),
+            child: isMobile
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Explore Our Businesses',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF0A1628),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Learn more about our associated companies and their business offerings.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 13,
+                          color: Color(0xFF5A6880),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _ActionCtaButton(onTap: onExploreTap),
+                    ],
+                  )
+                : Row(
+                    children: [
+                      const Text(
+                        'Explore Our Businesses',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF0A1628),
+                        ),
+                      ),
+                      Container(
+                        height: 28,
+                        width: 1,
+                        color: const Color(0xFFD2D6DC),
+                        margin: const EdgeInsets.symmetric(horizontal: 24),
+                      ),
+                      const Expanded(
+                        child: Text(
+                          'Learn more about our associated companies and their business offerings.',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 13.5,
+                            color: Color(0xFF5A6880),
+                          ),
+                        ),
+                      ),
+                      _ActionCtaButton(onTap: onExploreTap),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ActionCtaButton extends StatelessWidget {
+  const _ActionCtaButton({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          decoration: BoxDecoration(
+            color: AppTheme.orange,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.orange.withValues(alpha: 0.28),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Text(
+                'View All Associated Companies',
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.white,
+                  letterSpacing: 0.2,
+                ),
+              ),
+              SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: AppTheme.white,
+                size: 15,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
