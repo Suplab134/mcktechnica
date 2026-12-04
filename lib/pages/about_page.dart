@@ -5,9 +5,9 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Confirmed assets ─────────────────────────────────────────────────────────
-const _kOfficeBg      = 'assets/images/Modern Office at Sunset.png';
-const _kBlueWaveBg    = 'assets/images/Futuristic Amber Lightwave Horizon.png';
-const _kLogoCityBg    = 'assets/images/Futuristic Metallic Logo Cityscape.png';
+const _kOfficeBg      = 'assets/images/Modern Office at Sunset.webp';
+const _kBlueWaveBg    = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kLogoCityBg    = 'assets/images/Futuristic Metallic Logo Cityscape.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// About Us full page — assembled inside a [CustomScrollView] matching the
@@ -1001,11 +1001,11 @@ class _TechnologyInterests extends StatelessWidget {
   const _TechnologyInterests();
 
   static const _techs = [
-    _TechInterest(image: 'assets/images/Futuristic AI Microchip on Circuit Board.png',  name: 'Artificial\nIntelligence'),
-    _TechInterest(image: 'assets/images/Glowing Blockchain Network Cubes.png',           name: 'Blockchain'),
-    _TechInterest(image: 'assets/images/Futuristic Quantum Computer Chamber.png',        name: 'Quantum\nComputing'),
-    _TechInterest(image: 'assets/images/Neon Cybersecurity Shield and Lock.png',         name: 'Cybersecurity'),
-    _TechInterest(image: 'assets/images/Neon Contactless FinTech Smartphone.png',        name: 'Financial\nTechnology'),
+    _TechInterest(image: 'assets/images/Futuristic AI Microchip on Circuit Board.webp',  name: 'Artificial\nIntelligence'),
+    _TechInterest(image: 'assets/images/Glowing Blockchain Network Cubes.webp',           name: 'Blockchain'),
+    _TechInterest(image: 'assets/images/Futuristic Quantum Computer Chamber.webp',        name: 'Quantum\nComputing'),
+    _TechInterest(image: 'assets/images/Neon Cybersecurity Shield and Lock.webp',         name: 'Cybersecurity'),
+    _TechInterest(image: 'assets/images/Neon Contactless FinTech Smartphone.webp',        name: 'Financial\nTechnology'),
   ];
 
   @override
@@ -1214,7 +1214,7 @@ class _GeographicStrategy extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: Image.asset(
-                    "assets/images/India Futuristic Skyline at Sunset.png",
+                    "assets/images/India Futuristic Skyline at Sunset.webp",
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     errorBuilder: (ctx, err, stack) =>
@@ -1257,7 +1257,7 @@ class _GeographicStrategy extends StatelessWidget {
           children: [
             // ── Full-bleed background: India skyline ──────────────────
             Image.asset(
-              "assets/images/India Futuristic Skyline at Sunset.png",
+              "assets/images/India Futuristic Skyline at Sunset.webp",
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (ctx, err, stack) =>

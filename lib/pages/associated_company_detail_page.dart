@@ -76,8 +76,8 @@ const Map<String, AssociatedCompanyProfile> kAssociatedCompanyRegistry = {
     badge: 'Under Development',
     badgeColor: Color(0xFF1A56DB),
     tagline: 'PREMIUM FASHION. TIMELESS YOU.',
-    logoAsset: 'assets/images/Clotree.png',
-    heroImageAsset: 'assets/images/Golden Hour Shopping Bags.png',
+    logoAsset: 'assets/images/Clotree.webp',
+    heroImageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
     icon: Icons.checkroom_outlined,
     overview:
         'CLOTREE Private Limited is an independent associated commercial retail business specializing in contemporary fashion, lifestyle apparel, and premium personal accessories. Built with a commitment to design excellence, customer trust, and seamless digital commerce, CLOTREE delivers carefully curated wardrobe collections tailored for the modern consumer.',
@@ -129,8 +129,8 @@ const Map<String, AssociatedCompanyProfile> kAssociatedCompanyRegistry = {
     badge: 'Operating Business',
     badgeColor: Color(0xFF1E7E34),
     tagline: 'Building Trust, Delivering Excellence in Real Estate',
-    logoAsset: 'assets/images/Assured.png',
-    heroImageAsset: 'assets/images/Sunlit Modern Residential Boulevard.png',
+    logoAsset: 'assets/images/Assured.webp',
+    heroImageAsset: 'assets/images/Sunlit Modern Residential Boulevard.webp',
     icon: Icons.home_work_outlined,
     overview:
         'ADI SESHA UNIFIED REAL ESTATE DEVELOPERS PRIVATE LIMITED (operating under the brand Assured / Assured Properties) is a real estate enterprise engaged in property development, commercial and residential land aggregation, project execution, and specialized property advisory services. With an emphasis on legal title purity, sustainable urban planning, and client-centric integrity, Assured develops enduring real estate assets.',

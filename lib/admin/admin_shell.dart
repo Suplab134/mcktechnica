@@ -10,7 +10,7 @@ import 'admin_crm_view.dart';
 import 'admin_recruitment_view.dart';
 import 'admin_governance_view.dart';
 
-const _kLogoAsset = 'assets/logos/mcktechnica_logo_4k.png';
+const _kLogoAsset = 'assets/logos/mcktechnica_logo_4k.webp';
 
 enum AdminModule {
   overview(

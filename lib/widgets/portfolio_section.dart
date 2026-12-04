@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
 const _kPortfolioBg =
-    'assets/images/Neon Earth Horizon with Orbital Arcs.png';
+    'assets/images/Neon Earth Horizon with Orbital Arcs.webp';
 
 // ─── Card geometry ─────────────────────────────────────────────────────────
 const double _kCardPad    = 16.0;

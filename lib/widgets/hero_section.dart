@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
-const _kHeroBg = 'assets/images/Neon Ribbon Skyline at Night.png';
+const _kHeroBg = 'assets/images/Neon Ribbon Skyline at Night.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Full-width hero banner.

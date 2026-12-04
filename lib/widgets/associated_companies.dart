@@ -294,9 +294,9 @@ final _clotree = _Company(
   badgeColor:     const Color(0xFFE8F0FE),
   badgeTextColor: const Color(0xFF1A56DB),
   description:    'Fashion and lifestyle retail business.',
-  logoAsset:      'assets/images/Clotree.png',
+  logoAsset:      'assets/images/Clotree.webp',
   profileRoute:   '/associated-companies/clotree',
-  imageAsset:     'assets/images/Golden Hour Shopping Bags.png',
+  imageAsset:     'assets/images/Golden Hour Shopping Bags.webp',
 );
 
 final _assured = _Company(
@@ -307,9 +307,9 @@ final _assured = _Company(
   badgeTextColor: const Color(0xFF1E7E34),
   description:    'Real estate business involved in property-related activities '
                   'and development of a digital real estate marketplace.',
-  logoAsset:      'assets/images/Assured.png',
+  logoAsset:      'assets/images/Assured.webp',
   profileRoute:   '/associated-companies/assured',
-  imageAsset:     'assets/images/Sunlit Modern Residential Boulevard.png',
+  imageAsset:     'assets/images/Sunlit Modern Residential Boulevard.webp',
 );
 
 // ─────────────────────────────────────────────────────────────────────────────

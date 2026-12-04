@@ -6,15 +6,15 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Asset Constants ─────────────────────────────────────────────────────────
-const _kHeroBg = 'assets/images/Connected Earth Global Network.png';
-const _kAiChipBg = 'assets/images/Futuristic AI Microchip on Circuit Board.png';
-const _kFintechBg = 'assets/images/Neon Contactless FinTech Smartphone.png';
-const _kBlockchainBg = 'assets/images/Glowing Blockchain Network Cubes.png';
-const _kCyberBg = 'assets/images/Neon Cybersecurity Shield and Lock.png';
-const _kQuantumBg = 'assets/images/Futuristic Quantum Computer Chamber.png';
-const _kEcosystemGlobeBg = 'assets/images/Connected Earth Global Network.png';
-const _kSkylineVisionBg = 'assets/images/India Futuristic Skyline at Sunset.png';
-const _kLightwaveCtaBg = 'assets/images/Futuristic Amber Lightwave Horizon.png';
+const _kHeroBg = 'assets/images/Connected Earth Global Network.webp';
+const _kAiChipBg = 'assets/images/Futuristic AI Microchip on Circuit Board.webp';
+const _kFintechBg = 'assets/images/Neon Contactless FinTech Smartphone.webp';
+const _kBlockchainBg = 'assets/images/Glowing Blockchain Network Cubes.webp';
+const _kCyberBg = 'assets/images/Neon Cybersecurity Shield and Lock.webp';
+const _kQuantumBg = 'assets/images/Futuristic Quantum Computer Chamber.webp';
+const _kEcosystemGlobeBg = 'assets/images/Connected Earth Global Network.webp';
+const _kSkylineVisionBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kLightwaveCtaBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation Page for MCKTECHNICA.

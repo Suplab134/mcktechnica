@@ -4,7 +4,7 @@ import '../admin/admin_models.dart';
 import '../admin/admin_widgets.dart';
 import '../theme/app_theme.dart';
 
-const _kLogoAsset = 'assets/logos/mcktechnica_logo_4k.png';
+const _kLogoAsset = 'assets/logos/mcktechnica_logo_4k.webp';
 
 /// Private Admin Authentication Portal (/admin/login).
 /// Uses corporate Navy/Orange/Slate tokens without purple gradients or emojis.

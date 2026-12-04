@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
-const _kTechBg = 'assets/images/Futuristic AI Microchip Circuitboard.png';
+const _kTechBg = 'assets/images/Futuristic AI Microchip Circuitboard.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation section.

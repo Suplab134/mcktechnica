@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
-const _kLogoAsset = 'assets/logos/mcktechnica_logo_4k.png';
+const _kLogoAsset = 'assets/logos/mcktechnica_logo_4k.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Corporate footer.

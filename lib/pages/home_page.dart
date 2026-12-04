@@ -14,8 +14,33 @@ import '../theme/app_theme.dart';
 /// Main homepage — assembles all section widgets in order inside a
 /// [CustomScrollView]. The [AppHeader] is pinned via [SliverPersistentHeader]
 /// so it stays fixed while the page scrolls.
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  bool _precached = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_precached) return;
+    _precached = true;
+    const criticalAssets = [
+      'assets/logos/mcktechnica_logo_4k.webp',
+      'assets/images/Neon Ribbon Skyline at Night.webp',
+      'assets/images/Modern Office at Sunset.webp',
+      'assets/images/Neon Earth Horizon with Orbital Arcs.webp',
+      'assets/images/Clotree.webp',
+      'assets/images/Assured.webp',
+    ];
+    for (final path in criticalAssets) {
+      precacheImage(AssetImage(path), context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

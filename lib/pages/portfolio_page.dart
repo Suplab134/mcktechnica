@@ -5,8 +5,8 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Assets ──────────────────────────────────────────────────────────────────
-const _kGlobeBg  = 'assets/images/Connected Earth Global Network.png';
-const _kAmberBg  = 'assets/images/Modern Glass Office with Metallic Emblem.png';
+const _kGlobeBg  = 'assets/images/Connected Earth Global Network.webp';
+const _kAmberBg  = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
 
 // ─── Filter tabs ─────────────────────────────────────────────────────────────
 enum _Filter { all, underDev, upcoming, associated }
@@ -478,7 +478,7 @@ class _UnderDevelopmentSection extends StatelessWidget {
       title: 'MCK Pay',
       icon: Icons.payment_outlined,
       tag: 'FinTech',
-      image: 'assets/images/MCK Pay Product Visual.png',
+      image: 'assets/images/MCK Pay Product Visual.webp',
       desc: 'A digital payment platform. Further project information will be '
             'published following corporate approval.',
     ),
@@ -487,7 +487,7 @@ class _UnderDevelopmentSection extends StatelessWidget {
       title: 'MAVION',
       icon: Icons.rocket_launch_outlined,
       tag: 'Technology',
-      image: 'assets/images/MAVION Product Visual.png',
+      image: 'assets/images/MAVION Product Visual.webp',
       desc: 'Further project information will be published following corporate approval.',
     ),
     _Product(
@@ -495,7 +495,7 @@ class _UnderDevelopmentSection extends StatelessWidget {
       title: 'DTAXIFI',
       icon: Icons.receipt_long_outlined,
       tag: 'Tax & Finance',
-      image: 'assets/images/DTAXIFI Product Visual.png',
+      image: 'assets/images/DTAXIFI Product Visual.webp',
       desc: 'A tax and finance-focused digital platform. Its services and capabilities '
             'will be communicated as they are confirmed.',
     ),
@@ -504,7 +504,7 @@ class _UnderDevelopmentSection extends StatelessWidget {
       title: 'Travel & Tourism Ecosystem',
       icon: Icons.travel_explore_outlined,
       tag: 'Travel',
-      image: 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.png',
+      image: 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.webp',
       desc: 'A digital ecosystem initiative within the travel and tourism sector, '
             'currently under development.',
     ),
@@ -513,7 +513,7 @@ class _UnderDevelopmentSection extends StatelessWidget {
       title: 'NGO Digital Ecosystem',
       icon: Icons.volunteer_activism_outlined,
       tag: 'Social Impact',
-      image: 'assets/images/Nurturing a Greener Future.png',
+      image: 'assets/images/Nurturing a Greener Future.webp',
       desc: 'A digital ecosystem initiative focused on the NGO and social-impact '
             'sector, currently under development.',
     ),
@@ -567,7 +567,7 @@ class _UpcomingSection extends StatelessWidget {
       title: 'NEVILO',
       icon: Icons.electric_bolt_outlined,
       tag: 'Technology',
-      image: 'assets/images/Futuristic Nevilo Neon Tech Logo.png',
+      image: 'assets/images/Futuristic Nevilo Neon Tech Logo.webp',
       desc: 'An upcoming product initiative. Further information will be published '
             'following corporate approval.',
     ),
@@ -576,7 +576,7 @@ class _UpcomingSection extends StatelessWidget {
       title: 'Food & Restaurant Ecosystem',
       icon: Icons.restaurant_outlined,
       tag: 'Food & Beverage',
-      image: 'assets/images/Amberlit Cityscape Dining Room.png',
+      image: 'assets/images/Amberlit Cityscape Dining Room.webp',
       desc: 'A digital ecosystem initiative targeting the food and restaurant industry.',
     ),
     _Product(
@@ -584,7 +584,7 @@ class _UpcomingSection extends StatelessWidget {
       title: 'Mobility & Logistics Ecosystem',
       icon: Icons.local_shipping_outlined,
       tag: 'Logistics',
-      image: 'assets/images/Futuristic Truck at Golden Highway Dawn.png',
+      image: 'assets/images/Futuristic Truck at Golden Highway Dawn.webp',
       desc: 'A digital ecosystem initiative within the mobility and logistics sector.',
     ),
     _Product(
@@ -592,7 +592,7 @@ class _UpcomingSection extends StatelessWidget {
       title: 'Agriculture Digital Ecosystem',
       icon: Icons.agriculture_outlined,
       tag: 'Agriculture',
-      image: 'assets/images/Golden Sunrise Over Crop Rows.png',
+      image: 'assets/images/Golden Sunrise Over Crop Rows.webp',
       desc: 'A digital ecosystem initiative focused on agricultural operations and supply chains.',
     ),
   ];
@@ -675,8 +675,8 @@ class _AssociatedSection extends StatelessWidget {
                           badgeColor: const Color(0xFF1A56DB),
                           desc: 'Fashion and lifestyle retail business.',
                           icon: Icons.checkroom_outlined,
-                          logoAsset: 'assets/images/Clotree.png',
-                          imageAsset: 'assets/images/Golden Hour Shopping Bags.png',
+                          logoAsset: 'assets/images/Clotree.webp',
+                          imageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
                         ),
                         const SizedBox(height: 16),
                         _AssocCard(
@@ -687,8 +687,8 @@ class _AssociatedSection extends StatelessWidget {
                           desc: 'Real estate business involved in property-related activities '
                                 'and development of a digital real estate marketplace.',
                           icon: Icons.home_work_outlined,
-                          logoAsset: 'assets/images/Assured.png',
-                          imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.png',
+                          logoAsset: 'assets/images/Assured.webp',
+                          imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.webp',
                         ),
                       ],
                     )
@@ -702,8 +702,8 @@ class _AssociatedSection extends StatelessWidget {
                             badgeColor: const Color(0xFF1A56DB),
                             desc: 'Fashion and lifestyle retail business.',
                             icon: Icons.checkroom_outlined,
-                            logoAsset: 'assets/images/Clotree.png',
-                            imageAsset: 'assets/images/Golden Hour Shopping Bags.png',
+                            logoAsset: 'assets/images/Clotree.webp',
+                            imageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
                           ),
                         ),
                         const SizedBox(width: 16),
@@ -716,8 +716,8 @@ class _AssociatedSection extends StatelessWidget {
                             desc: 'Real estate business involved in property-related activities '
                                   'and development of a digital real estate marketplace.',
                             icon: Icons.home_work_outlined,
-                            logoAsset: 'assets/images/Assured.png',
-                            imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.png',
+                            logoAsset: 'assets/images/Assured.webp',
+                            imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.webp',
                           ),
                         ),
                       ],

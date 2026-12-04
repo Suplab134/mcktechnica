@@ -23,8 +23,8 @@ const _kCalendlyUrl = 'https://calendly.com/mcktechnica'; // TODO: replace with 
 // Recommended: a high-resolution photo of the MCKTECHNICA office/corporate
 // building exterior. Place at assets/images/MCK Corporate Office Building.png
 // Fallback used: 'Modern Glass Office with Metallic Emblem.png' (already present)
-const _kHeroBg   = 'assets/images/Modern Glass Office with Metallic Emblem.png';
-const _kCtaBg    = 'assets/images/India Futuristic Skyline at Sunset.png';
+const _kHeroBg   = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
+const _kCtaBg    = 'assets/images/India Futuristic Skyline at Sunset.webp';
 
 // ─── Enquiry categories ───────────────────────────────────────────────────────
 enum _EnquiryType {

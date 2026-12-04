@@ -6,12 +6,12 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
-const _kHeroBg       = 'assets/images/Modern Office at Sunset.png';
-const _kClotreeLogo  = 'assets/images/Clotree.png';
-const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.png';
-const _kAssuredLogo  = 'assets/images/Assured.png';
-const _kAssuredReal  = 'assets/images/Sunlit Modern Residential Boulevard.png';
-const _kEcosystemBg  = 'assets/images/Futuristic Amber Lightwave Horizon.png';
+const _kHeroBg       = 'assets/images/Modern Office at Sunset.webp';
+const _kClotreeLogo  = 'assets/images/Clotree.webp';
+const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.webp';
+const _kAssuredLogo  = 'assets/images/Assured.webp';
+const _kAssuredReal  = 'assets/images/Sunlit Modern Residential Boulevard.webp';
+const _kEcosystemBg  = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 
 // ─── External URLs ────────────────────────────────────────────────────────────
 // TODO: Replace with live production URLs once published.

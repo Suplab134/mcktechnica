@@ -5,19 +5,19 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
-const _kHeroBg       = 'assets/images/Connected Earth Global Network.png';
-const _kProcessBg    = 'assets/images/India Futuristic Skyline at Sunset.png';
-const _kBottomCtaBg  = 'assets/images/Futuristic Amber Lightwave Horizon.png';
+const _kHeroBg       = 'assets/images/Connected Earth Global Network.webp';
+const _kProcessBg    = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kBottomCtaBg  = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 
 // Product visuals for the 8 investment opportunity cards
-const _kImgMckPay     = 'assets/images/MCK Pay Product Visual.png';
-const _kImgDtaxifi    = 'assets/images/DTAXIFI Product Visual.png';
-const _kImgMavion     = 'assets/images/MAVION Product Visual.png';
-const _kImgClotree    = 'assets/images/Golden Hour Shopping Bags.png';
-const _kImgAssured    = 'assets/images/Sunlit Modern Residential Boulevard.png';
-const _kImgFood       = 'assets/images/Amberlit Cityscape Dining Room.png';
-const _kImgAgri       = 'assets/images/Golden Sunrise Over Crop Rows.png';
-const _kImgEv         = 'assets/images/Futuristic Truck at Golden Highway Dawn.png';
+const _kImgMckPay     = 'assets/images/MCK Pay Product Visual.webp';
+const _kImgDtaxifi    = 'assets/images/DTAXIFI Product Visual.webp';
+const _kImgMavion     = 'assets/images/MAVION Product Visual.webp';
+const _kImgClotree    = 'assets/images/Golden Hour Shopping Bags.webp';
+const _kImgAssured    = 'assets/images/Sunlit Modern Residential Boulevard.webp';
+const _kImgFood       = 'assets/images/Amberlit Cityscape Dining Room.webp';
+const _kImgAgri       = 'assets/images/Golden Sunrise Over Crop Rows.webp';
+const _kImgEv         = 'assets/images/Futuristic Truck at Golden Highway Dawn.webp';
 
 // Scroll keys
 final _opportunitiesKey = GlobalKey();

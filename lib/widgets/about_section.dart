@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
-const _kAboutImage = 'assets/images/Modern Office at Sunset.png';
+const _kAboutImage = 'assets/images/Modern Office at Sunset.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// About MCKTECHNICA section.

@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
-const _kInvestBg = 'assets/images/Futuristic Amber Lightwave Horizon.png';
+const _kInvestBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Investment & Strategic Partnerships CTA section.

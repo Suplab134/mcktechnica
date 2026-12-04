@@ -63,7 +63,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Under Development',
     statusColor: Color(0xFF1A56DB),
     tagline: 'Digital Payment Platform & Unified Financial Infrastructure',
-    image: 'assets/images/MCK Pay Product Visual.png',
+    image: 'assets/images/MCK Pay Product Visual.webp',
     icon: Icons.payment_outlined,
     overview:
         'MCK Pay is a proprietary digital financial technology initiative engineered to deliver seamless transaction experiences, scalable payment infrastructure, and modern business financial connectivity. Built with a focus on high-throughput performance, security, and developer-first integration, MCK Pay aims to bridge emerging digital economies with enterprise-grade payment rails.',
@@ -104,7 +104,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Under Development',
     statusColor: Color(0xFF1A56DB),
     tagline: 'Intelligent Service Coordination & Appointment Marketplace',
-    image: 'assets/images/MAVION Product Visual.png',
+    image: 'assets/images/MAVION Product Visual.webp',
     icon: Icons.rocket_launch_outlined,
     overview:
         'MAVION is an enterprise digital platform designed to optimize service delivery, intelligent scheduling, and customer-provider interactions. By leveraging cloud architecture and algorithmic dispatch, MAVION provides businesses and professionals with an automated ecosystem for appointment booking, workflow orchestration, and service execution.',
@@ -145,7 +145,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Under Development',
     statusColor: Color(0xFF1A56DB),
     tagline: 'Digital Taxation, Regulatory Compliance & Business Portal',
-    image: 'assets/images/DTAXIFI Product Visual.png',
+    image: 'assets/images/DTAXIFI Product Visual.webp',
     icon: Icons.receipt_long_outlined,
     externalUrl: 'https://www.dtaxifi.in',
     overview:
@@ -187,7 +187,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Under Development',
     statusColor: Color(0xFF1A56DB),
     tagline: 'Connected Regional Tourism & Experiential Discovery Platform',
-    image: 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.png',
+    image: 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.webp',
     icon: Icons.travel_explore_outlined,
     overview:
         'The Travel & Tourism Ecosystem is a regional and national tourism infrastructure initiative designed to digitally empower tour operators, boutique homestays, transport providers, and travelers. By unifying itinerary planning, local artisan discovery, and transparent booking, the platform elevates emerging travel destinations while preserving sustainable tourism practices.',
@@ -228,7 +228,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Under Development',
     statusColor: Color(0xFF1A56DB),
     tagline: 'Transparent Governance, Donor Engagement & Impact Telemetry',
-    image: 'assets/images/Nurturing a Greener Future.png',
+    image: 'assets/images/Nurturing a Greener Future.webp',
     icon: Icons.volunteer_activism_outlined,
     overview:
         'The NGO Digital Ecosystem is a purpose-engineered technology platform designed to transform non-profit accountability, donor transparency, and field project execution. By introducing immutable reporting, verifiable milestone tracking, and streamlined donation disbursement, the platform restores donor trust and maximizes ground-level impact.',
@@ -269,7 +269,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Upcoming Initiative',
     statusColor: Color(0xFF7C3AED),
     tagline: 'Next-Generation Digital Consumer Experience & Smart Utility',
-    image: 'assets/images/Futuristic Nevilo Neon Tech Logo.png',
+    image: 'assets/images/Futuristic Nevilo Neon Tech Logo.webp',
     icon: Icons.electric_bolt_outlined,
     overview:
         'NEVILO represents an approved upcoming consumer technology venture planned within the MCKTECHNICA digital portfolio. Positioned at the intersection of everyday convenience and smart digital utility, NEVILO explores innovative ways to simplify modern lifestyles through mobile-first technology and connected services.',
@@ -310,7 +310,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Upcoming Initiative',
     statusColor: Color(0xFF7C3AED),
     tagline: 'Integrated Digital Dining, Kitchen Operations & Supply Chain Rails',
-    image: 'assets/images/Amberlit Cityscape Dining Room.png',
+    image: 'assets/images/Amberlit Cityscape Dining Room.webp',
     icon: Icons.restaurant_outlined,
     overview:
         'An approved upcoming digital initiative aimed at transforming food service operations, dining discovery, and kitchen inventory management. Designed to provide independent restaurants and culinary enterprises with enterprise-grade technology without prohibitive aggregator fees.',
@@ -351,7 +351,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Upcoming Initiative',
     statusColor: Color(0xFF7C3AED),
     tagline: 'Smart Fleet Telematics, EV Swapping Infrastructure & Logistics',
-    image: 'assets/images/Futuristic Truck at Golden Highway Dawn.png',
+    image: 'assets/images/Futuristic Truck at Golden Highway Dawn.webp',
     icon: Icons.local_shipping_outlined,
     overview:
         'An approved future-phase initiative targeting the transformation of commercial transportation and sustainable urban logistics. The platform explores connected fleet management, electric vehicle (EV) battery rental/swapping operations, and route optimization algorithms.',
@@ -392,7 +392,7 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     status: 'Upcoming Initiative',
     statusColor: Color(0xFF7C3AED),
     tagline: 'Digital Farming Intelligence, Post-Harvest Logistics & Fair Trade',
-    image: 'assets/images/Golden Sunrise Over Crop Rows.png',
+    image: 'assets/images/Golden Sunrise Over Crop Rows.webp',
     icon: Icons.agriculture_outlined,
     overview:
         'An approved upcoming technology platform engineered to empower agricultural producers, rural aggregators, and food processors. By combining climate telemetry, crop advisory, and direct farm-to-market trade channels, the initiative aims to enhance farm yields and income security.',

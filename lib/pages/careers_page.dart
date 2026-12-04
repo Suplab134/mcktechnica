@@ -5,11 +5,11 @@ import '../widgets/app_footer.dart';
 
 // ─── Background image assets ──────────────────────────────────────────────────
 // PRESENT — used as hero background
-const _kHeroBg      = 'assets/images/Modern Teamwork with MCKTECHNICA Branding.png';
+const _kHeroBg      = 'assets/images/Modern Teamwork with MCKTECHNICA Branding.webp';
 // PRESENT — used for culture split-panel image
-const _kCultureImg  = 'assets/images/Modern Corporate Lobby with Metallic Emblem.png';
+const _kCultureImg  = 'assets/images/Modern Corporate Lobby with Metallic Emblem.webp';
 // PRESENT — used for the closing CTA background
-const _kCtaBg       = 'assets/images/Lone Hiker Over Misty Mountain Sunrise.png';
+const _kCtaBg       = 'assets/images/Lone Hiker Over Misty Mountain Sunrise.webp';
 
 // MISSING IMAGE ASSETS — create these for the best visual result:
 // 'assets/images/Careers Team Collaboration.png'
@@ -1085,31 +1085,31 @@ const _kDepartments = [
     icon: Icons.computer_outlined,
     title: 'Technology & Product',
     desc: 'Software, App, Platform and AI Development.',
-    image: 'assets/images/Modern Tech Workspace with Plants.png',
+    image: 'assets/images/Modern Tech Workspace with Plants.webp',
   ),
   _Department(
     icon: Icons.campaign_outlined,
     title: 'Marketing & Growth',
     desc: 'Brand, Digital, Community and Partnerships.',
-    image: 'assets/images/Neon Corporate Growth Pathway.png',
+    image: 'assets/images/Neon Corporate Growth Pathway.webp',
   ),
   _Department(
     icon: Icons.business_center_outlined,
     title: 'Business & Operations',
     desc: 'Program, Project, Operations and Strategy.',
-    image: 'assets/images/Golden King_ Strategy in Focus.png',
+    image: 'assets/images/Golden King_ Strategy in Focus.webp',
   ),
   _Department(
     icon: Icons.people_outline_rounded,
     title: 'People & Culture',
     desc: 'Talent, Learning and Organisation Development.',
-    image: 'assets/images/Modern Office Financial Growth Dashboard.png',
+    image: 'assets/images/Modern Office Financial Growth Dashboard.webp',
   ),
   _Department(
     icon: Icons.account_balance_outlined,
     title: 'Finance, Legal & Compliance',
     desc: 'Finance, Accounts, Legal and Governance.',
-    image: 'assets/images/Futuristic Financial Growth Dashboard.png',
+    image: 'assets/images/Futuristic Financial Growth Dashboard.webp',
   ),
 ];
 
