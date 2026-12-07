@@ -63,7 +63,7 @@ class StatisticsSection extends StatelessWidget {
           ),
         ),
         padding: EdgeInsets.symmetric(
-          vertical:   isMobile ? 24 : 30,
+          vertical:   isMobile ? 24 : 36,
           horizontal: isMobile ? 0  : 48,
         ),
         child: Center(
@@ -193,8 +193,8 @@ class _StatCell extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
                     fontSize: _isNumeric(stat.value)
-                        ? (isMobile ? 20 : 26)
-                        : (isMobile ? 15 : 20),
+                        ? (isMobile ? 20 : 30)
+                        : (isMobile ? 15 : 23),
                     fontWeight: FontWeight.w800,
                     color: _isNumeric(stat.value)
                         ? AppTheme.white
@@ -202,25 +202,25 @@ class _StatCell extends StatelessWidget {
                     height: 1.15,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 4),
                 Text(
                   stat.line1,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 11.5 : 13,
+                    fontSize: isMobile ? 11.5 : 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFF93A5C0),
-                    height: 1.3,
+                    color: const Color(0xFFAABBD2),
+                    height: 1.35,
                   ),
                 ),
                 Text(
                   stat.line2,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 11.5 : 13,
+                    fontSize: isMobile ? 11.5 : 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFF93A5C0),
-                    height: 1.3,
+                    color: const Color(0xFFAABBD2),
+                    height: 1.35,
                   ),
                 ),
               ],

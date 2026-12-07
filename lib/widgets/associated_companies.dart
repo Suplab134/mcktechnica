@@ -67,7 +67,7 @@ class _DesktopLayout extends StatelessWidget {
                       'ASSOCIATED COMPANIES',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 12.5,
+                        fontSize: 14.5,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.orange,
                         letterSpacing: 1.8,
@@ -80,7 +80,7 @@ class _DesktopLayout extends StatelessWidget {
                   'Our Associated Companies',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 36,
+                    fontSize: 42,
                     fontWeight: FontWeight.w800,
                     color: Color(0xFF0A1628),
                     letterSpacing: -0.4,
@@ -91,9 +91,9 @@ class _DesktopLayout extends StatelessWidget {
                   'Strategic businesses within the MCKTECHNICA ecosystem.',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 16,
+                    fontSize: 18.5,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFF5A6880),
+                    color: Color(0xFF475569),
                   ),
                 ),
               ],
@@ -244,7 +244,7 @@ class _ExploreAllButtonState extends State<_ExploreAllButton> {
                 'Explore All Associated Companies',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 12.5 : 14,
+                  fontSize: widget.compact ? 12.5 : 15,
                   fontWeight: FontWeight.w700,
                   color: _hovered ? AppTheme.white : AppTheme.orange,
                   letterSpacing: 0.2,
@@ -537,7 +537,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                         c.name,
                                         style: const TextStyle(
                                           fontFamily: AppTheme.fontFamily,
-                                          fontSize: 18,
+                                          fontSize: 21,
                                           fontWeight: FontWeight.w800,
                                           color: Color(0xFF0A1628),
                                           letterSpacing: 0.2,
@@ -583,17 +583,17 @@ class _CompanyCardState extends State<_CompanyCard> {
                               children: [
                                 Text(
                                   c.description,
-                                  maxLines: 3,
+                                  maxLines: 4,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 15,
+                                    fontSize: 17,
                                     fontWeight: FontWeight.w400,
-                                    color: Color(0xFF5A6880),
+                                    color: Color(0xFF475569),
                                     height: 1.55,
                                   ),
                                 ),
-                                const SizedBox(height: 12),
+                                const SizedBox(height: 14),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: const [
@@ -601,7 +601,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                       'View Profile',
                                       style: TextStyle(
                                         fontFamily: AppTheme.fontFamily,
-                                        fontSize: 13.5,
+                                        fontSize: 15,
                                         fontWeight: FontWeight.w700,
                                         color: AppTheme.orange,
                                       ),
@@ -609,7 +609,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                     SizedBox(width: 5),
                                     Icon(
                                       Icons.arrow_forward_rounded,
-                                      size: 15,
+                                      size: 16,
                                       color: AppTheme.orange,
                                     ),
                                   ],

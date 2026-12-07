@@ -61,7 +61,7 @@ class InvestmentSection extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: isMobile ? 20 : 48,
-                  vertical:   isMobile ? 42 : 68,
+                  vertical:   isMobile ? 42 : 76,
                 ),
                 child: isMobile
                     ? const _MobileLayout()
@@ -136,7 +136,7 @@ class _Heading extends StatelessWidget {
       'Building Opportunities Through\nStrategic Collaboration',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: isMobile ? 24 : 34,
+        fontSize: isMobile ? 24 : 38,
         fontWeight: FontWeight.w800,
         color: AppTheme.white,
         height: 1.2,
@@ -158,9 +158,9 @@ class _Description extends StatelessWidget {
       'technology-led business opportunities.',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: isMobile ? 14 : 16,
+        fontSize: isMobile ? 14 : 18,
         fontWeight: FontWeight.w400,
-        color: const Color(0xFFAAB8CE),
+        color: const Color(0xFFBAC8DC),
         height: 1.65,
       ),
     );
@@ -213,7 +213,7 @@ class _CTAButtonState extends State<_CTAButton> {
                   'Explore Investment & Partnerships',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: widget.compact ? 13 : 14.5,
+                    fontSize: widget.compact ? 13 : 15.5,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.white,
                     letterSpacing: 0.3,

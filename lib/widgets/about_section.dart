@@ -44,61 +44,68 @@ class _DesktopAbout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sectionH = (screenW * 0.38).clamp(420.0, 520.0);
-    final textW    = isTablet ? screenW * 0.60 : 580.0;
+    final minH  = (screenW * 0.40).clamp(460.0, 560.0);
+    final textW = isTablet ? screenW * 0.62 : 660.0;
 
-    return SizedBox(
-      width:  double.infinity,
-      height: sectionH,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ── 1. Building image — full background ─────────────────────
-          Image.asset(
-            _kAboutImage,
-            fit: BoxFit.cover,
-            alignment: Alignment.centerRight,
-            errorBuilder: (context, error, stackTrace) =>
-                Container(color: AppTheme.navyDark),
-          ),
-
-          // ── 2. Dark gradient overlay — opaque left, clear right ──────
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end:   Alignment.centerRight,
-                stops: [0.0, 0.42, 0.68, 1.0],
-                colors: [
-                  Color(0xF5060F1E), // near-solid dark navy on left
-                  Color(0xD8060F1E), // dark mid-left
-                  Color(0x660A1628), // semi-transparent mid-right
-                  Color(0x150A1628), // near-clear right edge
-                ],
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: minH),
+      child: SizedBox(
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.loose,
+          children: [
+            // ── 1. Building image — full background ─────────────────────
+            Positioned.fill(
+              child: Image.asset(
+                _kAboutImage,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                errorBuilder: (context, error, stackTrace) =>
+                    Container(color: AppTheme.navyDark),
               ),
             ),
-          ),
 
-          // ── 3. Text content aligned with maxContentWidth ────────────
-          Center(
-            child: ConstrainedBox(
-              constraints:
-                  const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isTablet ? 32 : 48,
-                  ),
-                  child: SizedBox(
-                    width: textW,
-                    child: const _AboutTextBlock(onDark: true, isMobile: false),
+            // ── 2. Dark gradient overlay — opaque left, clear right ──────
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end:   Alignment.centerRight,
+                    stops: [0.0, 0.44, 0.70, 1.0],
+                    colors: [
+                      Color(0xF5060F1E),
+                      Color(0xD8060F1E),
+                      Color(0x660A1628),
+                      Color(0x150A1628),
+                    ],
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+
+            // ── 3. Text content aligned with maxContentWidth ────────────
+            Center(
+              child: ConstrainedBox(
+                constraints:
+                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isTablet ? 32 : 48,
+                      vertical: 64,
+                    ),
+                    child: SizedBox(
+                      width: textW,
+                      child: const _AboutTextBlock(onDark: true, isMobile: false),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -191,7 +198,7 @@ class _AboutTextBlock extends StatelessWidget {
               'ABOUT MCKTECHNICA',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: isMobile ? 11 : 12.5,
+                fontSize: isMobile ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 2.0,
@@ -206,15 +213,15 @@ class _AboutTextBlock extends StatelessWidget {
           'A Technology-Led Enterprise\nBuilding for Tomorrow',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 25 : 36,
+            fontSize: isMobile ? 25 : 42,
             fontWeight: FontWeight.w800,
             color: headingColor,
-            height: 1.2,
+            height: 1.18,
             letterSpacing: -0.3,
           ),
         ),
 
-        SizedBox(height: isMobile ? 12 : 16),
+        SizedBox(height: isMobile ? 12 : 18),
 
         Text(
           'MCKTECHNICA PRIVATE LIMITED is an India-based technology-led enterprise '
@@ -224,14 +231,14 @@ class _AboutTextBlock extends StatelessWidget {
           'industries.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14 : 16,
+            fontSize: isMobile ? 14 : 18.5,
             fontWeight: FontWeight.w400,
             color: bodyColor,
             height: 1.65,
           ),
         ),
 
-        SizedBox(height: isMobile ? 22 : 28),
+        SizedBox(height: isMobile ? 22 : 30),
 
         _DiscoverButton(compact: isMobile),
       ],
@@ -266,8 +273,8 @@ class _DiscoverButtonState extends State<_DiscoverButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 24,
-            vertical: widget.compact ? 10 : 13,
+            horizontal: widget.compact ? 18 : 28,
+            vertical: widget.compact ? 10 : 14,
           ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orange : Colors.transparent,
@@ -281,7 +288,7 @@ class _DiscoverButtonState extends State<_DiscoverButton> {
                 'Discover MCKTECHNICA',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 13 : 14,
+                  fontSize: widget.compact ? 13 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: _hov ? AppTheme.white : AppTheme.orange,
                   letterSpacing: 0.3,
@@ -291,7 +298,7 @@ class _DiscoverButtonState extends State<_DiscoverButton> {
               Icon(
                 Icons.arrow_forward_rounded,
                 color: _hov ? AppTheme.white : AppTheme.orange,
-                size: widget.compact ? 14 : 15,
+                size: widget.compact ? 14 : 16,
               ),
             ],
           ),

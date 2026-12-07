@@ -64,21 +64,21 @@ class _DesktopStrip extends StatelessWidget {
   _StripScale _scale() {
     if (availableW >= 1500) {
       return const _StripScale(
-          iconSize: 34, containerSize: 58, fontSize: 15.5, subFontSize: 13.5,
-          vPad: 28, hPad: 12, gap: 16);
+          iconSize: 36, containerSize: 60, fontSize: 17.5, subFontSize: 15,
+          vPad: 30, hPad: 12, gap: 16);
     } else if (availableW >= 1200) {
       return const _StripScale(
-          iconSize: 32, containerSize: 54, fontSize: 15, subFontSize: 13,
-          vPad: 26, hPad: 10, gap: 14);
+          iconSize: 34, containerSize: 56, fontSize: 16.5, subFontSize: 14.5,
+          vPad: 28, hPad: 10, gap: 14);
     } else if (availableW >= 1000) {
       return const _StripScale(
-          iconSize: 28, containerSize: 48, fontSize: 14, subFontSize: 12,
-          vPad: 24, hPad: 8, gap: 12);
+          iconSize: 30, containerSize: 50, fontSize: 15.5, subFontSize: 13.5,
+          vPad: 26, hPad: 8, gap: 12);
     } else {
       // 768–999 px (tablet in desktop branch)
       return const _StripScale(
-          iconSize: 26, containerSize: 44, fontSize: 13, subFontSize: 11.5,
-          vPad: 20, hPad: 4, gap: 10);
+          iconSize: 26, containerSize: 44, fontSize: 14, subFontSize: 12.5,
+          vPad: 22, hPad: 4, gap: 10);
     }
   }
 
@@ -148,32 +148,34 @@ class _DesktopCell extends StatelessWidget {
           SizedBox(width: scale.gap),
 
           // Text
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.action,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: scale.fontSize,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
-                  height: 1.2,
+          Flexible(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.action,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: scale.fontSize,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                    height: 1.2,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                item.subject,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: scale.subFontSize,
-                  fontWeight: FontWeight.w400,
-                  color: const Color(0xFF8898B2),
-                  height: 1.3,
+                const SizedBox(height: 3),
+                Text(
+                  item.subject,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: scale.subFontSize,
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xFF9DB0C8),
+                    height: 1.3,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

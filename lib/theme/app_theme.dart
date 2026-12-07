@@ -162,8 +162,8 @@ class AppTheme {
   static const double spaceXXL  = 64.0;
   static const double spaceXXXL = 96.0;
 
-  static const double maxContentWidth = 1280.0;
-  static const double headerHeight    = 72.0;
+  static const double maxContentWidth = 1380.0;
+  static const double headerHeight    = 76.0;
 
   // ─── Responsive Breakpoints ───────────────────────────────────────────────
   static const double mobileBreakpoint = 600.0;

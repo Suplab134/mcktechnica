@@ -82,8 +82,8 @@ class HeroSection extends StatelessWidget {
         }
 
         final double sectionHeight = isTablet
-            ? 520
-            : (w * 0.44).clamp(560, 720).toDouble();
+            ? 540
+            : (w * 0.45).clamp(580, 740).toDouble();
 
         return SizedBox(
           width: double.infinity,
@@ -130,7 +130,7 @@ class HeroSection extends StatelessWidget {
                       ),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxWidth: isTablet ? 560 : 620,
+                          maxWidth: isTablet ? 580 : 700,
                         ),
                         child: _HeroTextBlock(
                           isMobile: false,
@@ -185,7 +185,7 @@ class _HeroTextBlock extends StatelessWidget {
                 'A TECHNOLOGY-LED CORPORATE ENTERPRISE',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 11 : 12.5,
+                  fontSize: isMobile ? 11.5 : 14.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.orange,
                   letterSpacing: 1.8,
@@ -209,10 +209,10 @@ class _HeroTextBlock extends StatelessWidget {
           'opportunities across industries.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14.5 : (isTablet ? 15.5 : 17),
+            fontSize: isMobile ? 14.5 : (isTablet ? 17 : 19.5),
             fontWeight: FontWeight.w400,
-            color: const Color(0xFFC4D2E4),
-            height: 1.65,
+            color: const Color(0xFFCAD7E8),
+            height: 1.6,
           ),
         ),
 
@@ -240,7 +240,7 @@ class _HeroHeadline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double fs = isMobile ? 29 : (isTablet ? 40 : 52);
+    final double fs = isMobile ? 29 : (isTablet ? 44 : 56);
 
     final whiteStyle = TextStyle(
       fontFamily: AppTheme.fontFamily,
@@ -332,8 +332,8 @@ class _SolidOrangeButtonState extends State<_SolidOrangeButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 24,
-            vertical: widget.compact ? 10 : 14,
+            horizontal: widget.compact ? 18 : 28,
+            vertical: widget.compact ? 10 : 15,
           ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
@@ -355,7 +355,7 @@ class _SolidOrangeButtonState extends State<_SolidOrangeButton> {
                 widget.label,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 13 : 14.5,
+                  fontSize: widget.compact ? 13 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.3,
@@ -363,7 +363,7 @@ class _SolidOrangeButtonState extends State<_SolidOrangeButton> {
               ),
               const SizedBox(width: 8),
               Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: widget.compact ? 14 : 16),
+                  color: AppTheme.white, size: widget.compact ? 14 : 17),
             ],
           ),
         ),
@@ -403,8 +403,8 @@ class _OutlinedWhiteButtonState extends State<_OutlinedWhiteButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 24,
-            vertical: widget.compact ? 9.5 : 13,
+            horizontal: widget.compact ? 18 : 28,
+            vertical: widget.compact ? 9.5 : 14,
           ),
           decoration: BoxDecoration(
             color: _hov
@@ -423,7 +423,7 @@ class _OutlinedWhiteButtonState extends State<_OutlinedWhiteButton> {
                 widget.label,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 13 : 14.5,
+                  fontSize: widget.compact ? 13 : 15.5,
                   fontWeight: FontWeight.w600,
                   color: AppTheme.white,
                   letterSpacing: 0.3,
@@ -431,7 +431,7 @@ class _OutlinedWhiteButtonState extends State<_OutlinedWhiteButton> {
               ),
               const SizedBox(width: 8),
               Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: widget.compact ? 14 : 16),
+                  color: AppTheme.white, size: widget.compact ? 14 : 17),
             ],
           ),
         ),

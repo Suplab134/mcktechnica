@@ -10,7 +10,7 @@ const double _kLogoHeightDesktop = 46.0;
 const double _kLogoHeightMobile  = 36.0;
 const double _kLogoMaxWidth      = 240.0;
 // Header height increased to give larger nav text proper breathing room
-const double _kHeaderH           = 72.0;
+const double _kHeaderH           = 76.0;
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Sticky top navigation bar.
@@ -285,18 +285,18 @@ class _NavLinks extends StatelessWidget {
     final double px;
 
     if (screenW >= 1560) {
-      fs = 14.5;
-      px = 11.0;
+      fs = 15.0;
+      px = 11.5;
     } else if (screenW >= 1400) {
-      fs = 14.0;
-      px = 8.5;
+      fs = 14.5;
+      px = 9.0;
     } else if (screenW >= 1260) {
-      fs = 13.0;
-      px = 6.5;
+      fs = 13.5;
+      px = 7.0;
     } else {
       // 1160–1259 px
-      fs = 12.5;
-      px = 5.0;
+      fs = 13.0;
+      px = 5.5;
     }
 
     return Row(

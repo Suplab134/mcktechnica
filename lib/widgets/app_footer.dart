@@ -257,9 +257,9 @@ class _BrandColumn extends StatelessWidget {
           'technology-enabled business initiatives across industries.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w400,
-            color: Color(0xFFB0BEC8),
+            color: Color(0xFFB8C8DC),
             height: 1.65,
           ),
         ),
@@ -339,7 +339,7 @@ class _NavColumn extends StatelessWidget {
           title,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14.5,
+            fontSize: 16,
             fontWeight: FontWeight.w700,
             color: AppTheme.white,
             letterSpacing: 0.4,
@@ -381,9 +381,9 @@ class _NavLinkState extends State<_NavLink> {
             duration: const Duration(milliseconds: 140),
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 14,
+              fontSize: 15,
               fontWeight: FontWeight.w400,
-              color: _hov ? AppTheme.orange : const Color(0xFFB0BEC8),
+              color: _hov ? AppTheme.orange : const Color(0xFFB8C8DC),
               height: 1.45,
             ),
             child: Text(widget.link.label),
@@ -443,8 +443,8 @@ class _Copyright extends StatelessWidget {
       '© 2025 MCKTECHNICA PRIVATE LIMITED. All Rights Reserved.',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 12,
-        color: Color(0xFF7888A8),
+        fontSize: 13.5,
+        color: Color(0xFF8AA0B8),
       ),
     );
   }
@@ -531,8 +531,8 @@ class _LegalLinkState extends State<_LegalLink> {
           duration: const Duration(milliseconds: 140),
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 12,
-            color: _hov ? AppTheme.orange : const Color(0xFF7888A8),
+            fontSize: 13.5,
+            color: _hov ? AppTheme.orange : const Color(0xFF8AA0B8),
           ),
           child: Text(widget.label),
         ),

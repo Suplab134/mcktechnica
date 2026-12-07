@@ -186,7 +186,7 @@ class _PortfolioHeader extends StatelessWidget {
             'OUR PORTFOLIO',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: isMobile ? 11 : 12.5,
+              fontSize: isMobile ? 11.5 : 14.5,
               fontWeight: FontWeight.w700,
               color: AppTheme.orange,
               letterSpacing: 2.0,
@@ -199,7 +199,7 @@ class _PortfolioHeader extends StatelessWidget {
         'Our Business Portfolio',
         style: TextStyle(
           fontFamily: AppTheme.fontFamily,
-          fontSize: isMobile ? 25 : 36,
+          fontSize: isMobile ? 25 : 42,
           fontWeight: FontWeight.w800,
           color: AppTheme.white,
           height: 1.2,
@@ -208,16 +208,16 @@ class _PortfolioHeader extends StatelessWidget {
       );
 
   Widget _description(bool isMobile) => ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
+        constraints: const BoxConstraints(maxWidth: 900),
         child: Text(
           'Our portfolio includes selected digital products and technology-enabled '
           'initiatives at different stages of development. We present each project '
           'according to its current approved status.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14 : 16,
+            fontSize: isMobile ? 14 : 18.5,
             fontWeight: FontWeight.w400,
-            color: const Color(0xFFAAB8CE),
+            color: const Color(0xFFBAC8DC),
             height: 1.65,
           ),
         ),
@@ -240,20 +240,22 @@ class _PortfolioCardsGrid extends StatelessWidget {
     final isTablet = AppTheme.isTablet(context);
 
     if (!isMobile && !isTablet) {
-      // Desktop — five equal-width slightly taller cards so 15.5px/13px typography breathes
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: projects
-            .map((p) => Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 7),
-                    child: AspectRatio(
-                      aspectRatio: 0.84,
-                      child: _PortfolioCard(project: p),
+      // Desktop — five equal-height cards with breathing room for larger typography
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: projects
+              .map((p) => Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 7),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 280),
+                        child: _PortfolioCard(project: p),
+                      ),
                     ),
-                  ),
-                ))
-            .toList(),
+                  ))
+              .toList(),
+        ),
       );
     }
 
@@ -455,7 +457,7 @@ class _PortfolioCardState extends State<_PortfolioCard> {
 
                   Container(
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                     decoration: BoxDecoration(
                       color: const Color(0xFF0A1830),
                       borderRadius: BorderRadius.circular(4),
@@ -466,15 +468,15 @@ class _PortfolioCardState extends State<_PortfolioCard> {
                       widget.project.status,
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 10.5,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF8FB0D0),
+                        color: Color(0xFF9DBAD8),
                         letterSpacing: 0.4,
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
 
                   Text(
                     widget.project.title,
@@ -483,31 +485,30 @@ class _PortfolioCardState extends State<_PortfolioCard> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 15.5,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.white,
                       height: 1.25,
                     ),
                   ),
 
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
 
                   Expanded(
                     child: Text(
                       widget.project.description,
                       textAlign: TextAlign.center,
-                      overflow: TextOverflow.fade,
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 13,
+                        fontSize: 14.5,
                         fontWeight: FontWeight.w400,
-                        color: Color(0xFF93A5C0),
-                        height: 1.45,
+                        color: Color(0xFFAABBD2),
+                        height: 1.5,
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 14),
 
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -517,16 +518,16 @@ class _PortfolioCardState extends State<_PortfolioCard> {
                         'More Info',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 12.5,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
-                          color: _hov ? AppTheme.orange : const Color(0xFF7B9AC0),
+                          color: _hov ? AppTheme.orange : const Color(0xFF8AA8CE),
                         ),
                       ),
                       const SizedBox(width: 4),
                       Icon(
                         Icons.arrow_forward_rounded,
-                        size: 14,
-                        color: _hov ? AppTheme.orange : const Color(0xFF7B9AC0),
+                        size: 15,
+                        color: _hov ? AppTheme.orange : const Color(0xFF8AA8CE),
                       ),
                     ],
                   ),
@@ -566,8 +567,8 @@ class _ViewFullPortfolioButtonState extends State<_ViewFullPortfolioButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 24,
-            vertical: widget.compact ? 10 : 14,
+            horizontal: widget.compact ? 18 : 28,
+            vertical: widget.compact ? 10 : 15,
           ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
@@ -589,7 +590,7 @@ class _ViewFullPortfolioButtonState extends State<_ViewFullPortfolioButton> {
                 'View Full Portfolio',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 13 : 14.5,
+                  fontSize: widget.compact ? 13 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.3,
@@ -599,7 +600,7 @@ class _ViewFullPortfolioButtonState extends State<_ViewFullPortfolioButton> {
               Icon(
                 Icons.arrow_forward_rounded,
                 color: AppTheme.white,
-                size: widget.compact ? 14 : 16,
+                size: widget.compact ? 14 : 17,
               ),
             ],
           ),

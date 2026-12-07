@@ -153,12 +153,12 @@ class _DesktopRow extends StatelessWidget {
     return Row(
       children: [
         // Left spacer — lets the chip art breathe
-        const Expanded(flex: 42, child: SizedBox()),
+        const Expanded(flex: 38, child: SizedBox()),
         // Right content column
         Expanded(
-          flex: 58,
+          flex: 62,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32),
+            padding: const EdgeInsets.symmetric(vertical: 28),
             child: _TechContent(techs: techs),
           ),
         ),
@@ -198,7 +198,7 @@ class _TechContent extends StatelessWidget {
               'TECHNOLOGY & INNOVATION',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: isMobile ? 11 : 12.5,
+                fontSize: isMobile ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -207,31 +207,31 @@ class _TechContent extends StatelessWidget {
           ],
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
 
         Text(
           'Exploring Technologies That\nShape What Comes Next.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 25 : 38,
+            fontSize: isMobile ? 25 : 42,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
-            height: 1.2,
+            height: 1.18,
             letterSpacing: -0.3,
           ),
         ),
 
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
 
         Text(
           'Present the technology domains that inform MCKTECHNICA\'s '
           'interests and future direction.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14 : 16.5,
+            fontSize: isMobile ? 14 : 18.5,
             fontWeight: FontWeight.w400,
-            color: const Color(0xFFAAB8CE),
-            height: 1.65,
+            color: const Color(0xFFBAC8DC),
+            height: 1.6,
           ),
         ),
 
@@ -337,14 +337,14 @@ class _TechItem extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(tech.icon, color: AppTheme.orange, size: 46),
-        const SizedBox(height: 10),
+        Icon(tech.icon, color: AppTheme.orange, size: 48),
+        const SizedBox(height: 12),
         Text(
           tech.name,
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15.5,
+            fontSize: 17.5,
             fontWeight: FontWeight.w700,
             color: AppTheme.white,
             height: 1.2,
@@ -356,10 +356,10 @@ class _TechItem extends StatelessWidget {
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13,
+            fontSize: 14.5,
             fontWeight: FontWeight.w400,
-            color: Color(0xFF93A5C0),
-            height: 1.3,
+            color: Color(0xFFAABBD2),
+            height: 1.35,
           ),
         ),
       ],
@@ -392,8 +392,8 @@ class _ExploreCTAState extends State<_ExploreCTA> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 24,
-            vertical: widget.compact ? 10 : 13,
+            horizontal: widget.compact ? 18 : 28,
+            vertical: widget.compact ? 10 : 14,
           ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orange : Colors.transparent,
@@ -408,7 +408,7 @@ class _ExploreCTAState extends State<_ExploreCTA> {
                   'Explore Technology & Innovation',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: widget.compact ? 13 : 14.5,
+                    fontSize: widget.compact ? 13 : 15.5,
                     fontWeight: FontWeight.w700,
                     color: _hov ? AppTheme.white : AppTheme.orange,
                     letterSpacing: 0.3,
@@ -418,7 +418,7 @@ class _ExploreCTAState extends State<_ExploreCTA> {
               const SizedBox(width: 8),
               Icon(Icons.arrow_forward_rounded,
                   color: _hov ? AppTheme.white : AppTheme.orange,
-                  size: widget.compact ? 14 : 16),
+                  size: widget.compact ? 14 : 17),
             ],
           ),
         ),
