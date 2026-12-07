@@ -752,6 +752,7 @@ class _AssociatedSection extends StatelessWidget {
                           badgeColor: const Color(0xFF1A56DB),
                           desc: 'Fashion and lifestyle retail business.',
                           icon: Icons.checkroom_outlined,
+                          route: '/associated-companies/clotree',
                           logoAsset: 'assets/images/Clotree.webp',
                           imageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
                         ),
@@ -764,40 +765,46 @@ class _AssociatedSection extends StatelessWidget {
                           desc: 'Real estate business involved in property-related activities '
                                 'and development of a digital real estate marketplace.',
                           icon: Icons.home_work_outlined,
+                          route: '/associated-companies/assured',
                           logoAsset: 'assets/images/Assured.webp',
                           imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.webp',
                         ),
                       ],
                     )
-                  : Row(
-                      children: [
-                        Expanded(
-                          child: _AssocCard(
-                            name: 'CLOTREE',
-                            trademark: true,
-                            badge: 'Under Development',
-                            badgeColor: const Color(0xFF1A56DB),
-                            desc: 'Fashion and lifestyle retail business.',
-                            icon: Icons.checkroom_outlined,
-                            logoAsset: 'assets/images/Clotree.webp',
-                            imageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
+                  : IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: _AssocCard(
+                              name: 'CLOTREE',
+                              trademark: true,
+                              badge: 'Under Development',
+                              badgeColor: const Color(0xFF1A56DB),
+                              desc: 'Fashion and lifestyle retail business.',
+                              icon: Icons.checkroom_outlined,
+                              route: '/associated-companies/clotree',
+                              logoAsset: 'assets/images/Clotree.webp',
+                              imageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _AssocCard(
-                            name: 'Assured',
-                            trademark: true,
-                            badge: 'Operating Business',
-                            badgeColor: const Color(0xFF1E7E34),
-                            desc: 'Real estate business involved in property-related activities '
-                                  'and development of a digital real estate marketplace.',
-                            icon: Icons.home_work_outlined,
-                            logoAsset: 'assets/images/Assured.webp',
-                            imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.webp',
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: _AssocCard(
+                              name: 'Assured',
+                              trademark: true,
+                              badge: 'Operating Business',
+                              badgeColor: const Color(0xFF1E7E34),
+                              desc: 'Real estate business involved in property-related activities '
+                                    'and development of a digital real estate marketplace.',
+                              icon: Icons.home_work_outlined,
+                              route: '/associated-companies/assured',
+                              logoAsset: 'assets/images/Assured.webp',
+                              imageAsset: 'assets/images/Sunlit Modern Residential Boulevard.webp',
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
             ],
           ),
@@ -815,6 +822,7 @@ class _AssocCard extends StatefulWidget {
     required this.badgeColor,
     required this.desc,
     required this.icon,
+    required this.route,
     this.logoAsset,
     this.imageAsset,
   });
@@ -824,6 +832,7 @@ class _AssocCard extends StatefulWidget {
   final Color    badgeColor;
   final String   desc;
   final IconData icon;
+  final String   route;
   final String?  logoAsset;
   final String?  imageAsset;
 
@@ -845,34 +854,36 @@ class _AssocCardState extends State<_AssocCard> {
           cursor: SystemMouseCursors.click,
           onEnter: (_) => setState(() => _hov = true),
           onExit:  (_) => setState(() => _hov = false),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            height: useStacked ? null : 190,
-            decoration: BoxDecoration(
-              color: AppTheme.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: _hov
-                    ? AppTheme.orange.withValues(alpha: 0.5)
-                    : const Color(0xFFE2E8F0),
-                width: 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: _hov ? 0.10 : 0.06),
-                  blurRadius: _hov ? 24 : 14,
-                  offset: Offset(0, _hov ? 8 : 3),
+          child: GestureDetector(
+            onTap: () => context.go(widget.route),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              constraints: BoxConstraints(minHeight: useStacked ? 0 : 190),
+              decoration: BoxDecoration(
+                color: AppTheme.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: _hov
+                      ? AppTheme.orange.withValues(alpha: 0.5)
+                      : const Color(0xFFE2E8F0),
+                  width: 1.5,
                 ),
-                if (_hov)
+                boxShadow: [
                   BoxShadow(
-                    color: AppTheme.orange.withValues(alpha: 0.10),
-                    blurRadius: 22,
-                    offset: const Offset(0, 6),
+                    color: Colors.black.withValues(alpha: _hov ? 0.10 : 0.06),
+                    blurRadius: _hov ? 24 : 14,
+                    offset: Offset(0, _hov ? 8 : 3),
                   ),
-              ],
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: useStacked
+                  if (_hov)
+                    BoxShadow(
+                      color: AppTheme.orange.withValues(alpha: 0.10),
+                      blurRadius: 22,
+                      offset: const Offset(0, 6),
+                    ),
+                ],
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: useStacked
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -972,15 +983,40 @@ class _AssocCardState extends State<_AssocCard> {
                   const Divider(height: 1, color: Color(0xFFE2E8F0)),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                    child: Text(
-                      widget.desc,
-                      style: const TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF5A6880),
-                        height: 1.55,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.desc,
+                          style: const TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xFF5A6880),
+                            height: 1.55,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Text(
+                              'Explore Profile',
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: _hov ? AppTheme.orange : const Color(0xFF0A1628),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 14,
+                              color: _hov ? AppTheme.orange : const Color(0xFF0A1628),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -1085,20 +1121,47 @@ class _AssocCardState extends State<_AssocCard> {
                     // ── Divider ──────────────────────────────────────────────
                     Container(width: 1, color: const Color(0xFFE2E8F0)),
 
-                    // ── Centre column: description (vertically centred) ──────
+                    // ── Centre column: description + CTA (vertically centred) ─
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
                         child: Center(
-                          child: Text(
-                            widget.desc,
-                            style: const TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xFF5A6880),
-                              height: 1.6,
-                            ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.desc,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 16.5,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFF5A6880),
+                                  height: 1.6,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'Explore Profile',
+                                    style: TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 14.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: _hov ? AppTheme.orange : const Color(0xFF0A1628),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    Icons.arrow_forward_rounded,
+                                    size: 15,
+                                    color: _hov ? AppTheme.orange : const Color(0xFF0A1628),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -1124,6 +1187,7 @@ class _AssocCardState extends State<_AssocCard> {
                   ],
                 ),
               ),
+            ),
           ),
         );
       },

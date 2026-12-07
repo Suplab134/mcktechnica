@@ -849,48 +849,56 @@ class _OpportunitiesGrid extends StatelessWidget {
       subtitle: 'Digital Payments &\nFinancial Ecosystem',
       icon: Icons.account_balance_wallet_outlined,
       imageAsset: _kImgMckPay,
+      route: '/portfolio/mck-pay',
     ),
     _OpportunityItem(
       title: 'DTAXIFI',
       subtitle: 'Tax, Compliance &\nBusiness Services',
       icon: Icons.receipt_long_outlined,
       imageAsset: _kImgDtaxifi,
+      route: '/portfolio/dtaxifi',
     ),
     _OpportunityItem(
       title: 'MAVION',
       subtitle: 'Service & Appointment\nMarketplace',
       icon: Icons.calendar_month_outlined,
       imageAsset: _kImgMavion,
+      route: '/portfolio/mavion',
     ),
     _OpportunityItem(
       title: 'CLOTREE',
       subtitle: 'Fashion & Lifestyle\nCommerce',
       icon: Icons.shopping_bag_outlined,
       imageAsset: _kImgClotree,
+      route: '/associated-companies/clotree',
     ),
     _OpportunityItem(
       title: 'Assured',
       subtitle: 'Real Estate Solutions\n& Property Development',
       icon: Icons.domain_outlined,
       imageAsset: _kImgAssured,
+      route: '/associated-companies/assured',
     ),
     _OpportunityItem(
       title: 'Food & Restaurant',
       subtitle: 'Food Delivery, Dining\n& Restaurant Ecosystem',
       icon: Icons.restaurant_outlined,
       imageAsset: _kImgFood,
+      route: '/portfolio/food-restaurant',
     ),
     _OpportunityItem(
       title: 'Agriculture Ecosystem',
       subtitle: 'Agri Supply Chain &\nDigital Farming',
       icon: Icons.eco_outlined,
       imageAsset: _kImgAgri,
+      route: '/portfolio/agriculture',
     ),
     _OpportunityItem(
       title: 'EV & Mobility',
       subtitle: 'EV Rental, Battery\nRental & Swapping',
       icon: Icons.electric_bolt_outlined,
       imageAsset: _kImgEv,
+      route: '/portfolio/mobility-logistics',
     ),
   ];
 
@@ -925,12 +933,14 @@ class _OpportunityItem {
     required this.subtitle,
     required this.icon,
     required this.imageAsset,
+    required this.route,
   });
 
   final String title;
   final String subtitle;
   final IconData icon;
   final String imageAsset;
+  final String route;
 }
 
 class _OpportunityCard extends StatefulWidget {
@@ -950,7 +960,9 @@ class _OpportunityCardState extends State<_OpportunityCard> {
       onEnter: (_) => setState(() => _hov = true),
       onExit:  (_) => setState(() => _hov = false),
       cursor: SystemMouseCursors.click,
-      child: AnimatedContainer(
+      child: GestureDetector(
+        onTap: () => context.go(widget.item.route),
+        child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         decoration: BoxDecoration(
           color: const Color(0xFF0F1B2E),
@@ -1059,6 +1071,7 @@ class _OpportunityCardState extends State<_OpportunityCard> {
           ],
         ),
       ),
+    ),
     );
   }
 }
