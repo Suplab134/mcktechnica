@@ -31,20 +31,14 @@ class AppFooter extends StatelessWidget {
           // ── Main content ────────────────────────────────────────────
           Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 20 : 48,
+              horizontal: isMobile ? 20 : 40,
               vertical:   isMobile ? 40 : 56,
             ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                    maxWidth: AppTheme.maxContentWidth),
-                child: isMobile
-                    ? _MobileFooter()
-                    : isTablet
-                        ? _TabletFooter()
-                        : _DesktopFooter(),
-              ),
-            ),
+            child: isMobile
+                ? _MobileFooter()
+                : isTablet
+                    ? _TabletFooter()
+                    : _DesktopFooter(),
           ),
 
           // ── Divider ─────────────────────────────────────────────────
@@ -406,31 +400,25 @@ class _BottomBar extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 48,
+        horizontal: isMobile ? 20 : 40,
         vertical:   14,
       ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints:
-              const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: isMobile
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: const [
-                    _Copyright(),
-                    SizedBox(height: 10),
-                    _LegalLinks(),
-                  ],
-                )
-              : const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _Copyright(),
-                    _LegalLinks(),
-                  ],
-                ),
-        ),
-      ),
+      child: isMobile
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: const [
+                _Copyright(),
+                SizedBox(height: 10),
+                _LegalLinks(),
+              ],
+            )
+          : const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _Copyright(),
+                _LegalLinks(),
+              ],
+            ),
     );
   }
 }

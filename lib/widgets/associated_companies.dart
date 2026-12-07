@@ -12,20 +12,14 @@ class AssociatedCompanies extends StatelessWidget {
     return Container(
       width: double.infinity,
       color: const Color(0xFFF8F9FA),
-      child: Center(
-        child: ConstrainedBox(
-          constraints:
-              const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 20 : 48,
-              vertical:   isMobile ? 44 : 64,
-            ),
-            child: isMobile
-                ? const _MobileLayout()
-                : const _DesktopLayout(),
-          ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: isMobile ? 20 : 40,
+          vertical:   isMobile ? 44 : 64,
         ),
+        child: isMobile
+            ? const _MobileLayout()
+            : const _DesktopLayout(),
       ),
     );
   }

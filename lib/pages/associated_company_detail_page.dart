@@ -391,9 +391,9 @@ class _CompanyHero extends StatelessWidget {
                             const SizedBox(width: 8),
                             Text(
                               profile.sector.toUpperCase(),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 11,
+                                fontSize: isMobile ? 11.5 : 14.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppTheme.orange,
                                 letterSpacing: 1.6,
@@ -430,7 +430,7 @@ class _CompanyHero extends StatelessWidget {
                                 profile.badge,
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 11,
+                                  fontSize: isMobile ? 11 : 13,
                                   fontWeight: FontWeight.w700,
                                   color: profile.badgeColor,
                                   letterSpacing: 0.3,
@@ -449,7 +449,7 @@ class _CompanyHero extends StatelessWidget {
                       profile.fullName,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: isMobile ? 26 : 38,
+                        fontSize: isMobile ? 26 : 50,
                         fontWeight: FontWeight.w800,
                         color: AppTheme.white,
                         letterSpacing: -0.4,
@@ -461,11 +461,11 @@ class _CompanyHero extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         profile.tradingAs!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 14.5,
+                          fontSize: isMobile ? 14 : 17.5,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFFBAC7D5),
+                          color: const Color(0xFFBAC7D5),
                         ),
                       ),
                     ],
@@ -474,15 +474,15 @@ class _CompanyHero extends StatelessWidget {
 
                     // Tagline
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 680),
+                      constraints: const BoxConstraints(maxWidth: 740),
                       child: Text(
                         profile.tagline,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 15.5,
+                          fontSize: isMobile ? 15 : 19,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFFBAC7D5),
-                          height: 1.5,
+                          color: const Color(0xFFBAC7D5),
+                          height: 1.55,
                         ),
                       ),
                     ),
@@ -554,7 +554,7 @@ class _CompanyOverview extends StatelessWidget {
               'COMPANY INTRODUCTION',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.6,
@@ -567,7 +567,7 @@ class _CompanyOverview extends StatelessWidget {
           'Strategic Business Overview',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 26,
+            fontSize: 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             letterSpacing: -0.3,
@@ -578,7 +578,7 @@ class _CompanyOverview extends StatelessWidget {
           profile.overview,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: 18,
             color: Color(0xFFBAC7D5),
             height: 1.65,
           ),
@@ -743,9 +743,9 @@ class _CompanyCapabilities extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     profile.capabilitiesTitle.toUpperCase(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11,
+                      fontSize: isMobile ? 11.5 : 14.5,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.orange,
                       letterSpacing: 1.6,
@@ -754,11 +754,11 @@ class _CompanyCapabilities extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'Commercial Capabilities & Services',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 26,
+                  fontSize: isMobile ? 26 : 38,
                   fontWeight: FontWeight.w800,
                   color: AppTheme.white,
                   letterSpacing: -0.3,
@@ -897,9 +897,9 @@ class _CapabilityCardState extends State<_CapabilityCard> {
             const SizedBox(height: 16),
             Text(
               widget.cap.title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 15,
+                fontSize: widget.flexibleHeight ? 15 : 18,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.white,
                 height: 1.25,
@@ -911,7 +911,7 @@ class _CapabilityCardState extends State<_CapabilityCard> {
                 widget.cap.desc,
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 12.5,
+                  fontSize: 13,
                   color: Color(0xFF8FA0B8),
                   height: 1.55,
                 ),
@@ -922,9 +922,9 @@ class _CapabilityCardState extends State<_CapabilityCard> {
                   widget.cap.desc,
                   style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 12.5,
+                    fontSize: 15,
                     color: Color(0xFF8FA0B8),
-                    height: 1.55,
+                    height: 1.6,
                   ),
                 ),
               ),
@@ -960,22 +960,22 @@ class _DigitalInfrastructureSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Digital Platforms & Technological Architecture',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 22,
+                  fontSize: isMobile ? 22 : 34,
                   fontWeight: FontWeight.w800,
                   color: AppTheme.white,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Technology infrastructure developed in collaboration with MCKTECHNICA engineering standards.',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  color: Color(0xFF8FA0B8),
+                  fontSize: isMobile ? 13.5 : 17,
+                  color: const Color(0xFF8FA0B8),
                 ),
               ),
               const SizedBox(height: 24),
@@ -1003,11 +1003,11 @@ class _DigitalInfrastructureSection extends StatelessWidget {
                         const SizedBox(width: 10),
                         Text(
                           item,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 13,
+                            fontSize: isMobile ? 13 : 15.5,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFFBAC7D5),
+                            color: const Color(0xFFBAC7D5),
                           ),
                         ),
                       ],
@@ -1069,7 +1069,7 @@ class _CompanyGovernanceSection extends StatelessWidget {
                         'Corporate Governance & Non-Subsidiary Relationship Statement',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 14,
+                          fontSize: 16.5,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.white,
                         ),
@@ -1079,7 +1079,7 @@ class _CompanyGovernanceSection extends StatelessWidget {
                         profile.governanceNotice,
                         style: const TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 12.5,
+                          fontSize: 14.5,
                           color: Color(0xFF8B9CB5),
                           height: 1.6,
                         ),
@@ -1167,7 +1167,7 @@ class _RelatedCompanySection extends StatelessWidget {
                               'Also Explore: ${otherProfile.fullName}',
                               style: const TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 20,
+                                fontSize: 26,
                                 fontWeight: FontWeight.w800,
                                 color: AppTheme.white,
                               ),
@@ -1179,7 +1179,7 @@ class _RelatedCompanySection extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 13,
+                                fontSize: 16,
                                 color: Color(0xFF8FA0B8),
                                 height: 1.5,
                               ),
@@ -1305,7 +1305,7 @@ class _ClosingCta extends StatelessWidget {
                             'Connect with ${profile.brandName}',
                             style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 28,
+                              fontSize: 36,
                               fontWeight: FontWeight.w800,
                               color: AppTheme.white,
                             ),
@@ -1315,9 +1315,9 @@ class _ClosingCta extends StatelessWidget {
                             'For partnership, commercial retail inquiries or enterprise engagement, reach out to corporate communications.',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 14.5,
+                              fontSize: 18,
                               color: Color(0xFFBAC7D5),
-                              height: 1.5,
+                              height: 1.55,
                             ),
                           ),
                         ],
@@ -1355,9 +1355,9 @@ class _ClosingCta extends StatelessWidget {
             children: [
               Text(
                 'Enquire About ${profile.brandName}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 14,
+                  fontSize: AppTheme.isMobile(context) ? 13.5 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.2,

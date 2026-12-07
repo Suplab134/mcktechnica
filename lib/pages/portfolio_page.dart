@@ -190,52 +190,46 @@ class _PortfolioHero extends StatelessWidget {
                 ),
               ),
             ),
-            Center(
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isTablet ? 32 : 48,
-                    ),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: isTablet ? 580 : 620,
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? 32 : 40,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isTablet ? 580 : 720,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _Eyebrow('OUR BUSINESS PORTFOLIO'),
+                      const SizedBox(height: 14),
+                      Text(
+                        'Our Business\nPortfolio',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: isTablet ? 46 : 56,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.white,
+                          height: 1.1,
+                          letterSpacing: -0.5,
+                        ),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _Eyebrow('OUR BUSINESS PORTFOLIO'),
-                          const SizedBox(height: 14),
-                          Text(
-                            'Our Business\nPortfolio',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: isTablet ? 42 : 50,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.white,
-                              height: 1.1,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          const Text(
-                            'A growing collection of digital products, technology-enabled '
-                            'business initiatives and strategic ventures across multiple industries.',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 16.5,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xFFC4D2E4),
-                              height: 1.65,
-                            ),
-                          ),
-                        ],
+                      const SizedBox(height: 18),
+                      const Text(
+                        'A growing collection of digital products, technology-enabled '
+                        'business initiatives and strategic ventures across multiple industries.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 19.5,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFFC4D2E4),
+                          height: 1.6,
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ),
@@ -296,7 +290,7 @@ class _OverviewDesktop extends StatelessWidget {
         children: [
           // ── Left: orange left-border + large heading ────────────────
           SizedBox(
-            width: isTablet ? 220 : 260,
+            width: isTablet ? 240 : 320,
             child: Container(
               decoration: const BoxDecoration(
                 border: Border(
@@ -308,10 +302,10 @@ class _OverviewDesktop extends StatelessWidget {
                 'Building\nPlatforms for\nReal-World\nOpportunities',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 26,
+                  fontSize: 34,
                   fontWeight: FontWeight.w800,
                   color: Color(0xFF0A1628),
-                  height: 1.25,
+                  height: 1.2,
                   letterSpacing: -0.3,
                 ),
               ),
@@ -331,10 +325,10 @@ class _OverviewDesktop extends StatelessWidget {
                 'open new opportunities across key industries.',
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 14,
+                  fontSize: 17.5,
                   fontWeight: FontWeight.w400,
                   color: Color(0xFF4A5568),
-                  height: 1.7,
+                  height: 1.65,
                 ),
               ),
             ),
@@ -430,11 +424,11 @@ class _PillarItem extends StatelessWidget {
         Text(
           pillar.label,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: AppTheme.isMobile(context) ? 14 : 17,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             height: 1.3,
           ),
         ),
@@ -962,7 +956,7 @@ class _AssocCardState extends State<_AssocCard> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 9.5,
+                                    fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
                                     color: widget.badgeColor,
                                     letterSpacing: 0.2,
@@ -1038,7 +1032,7 @@ class _AssocCardState extends State<_AssocCard> {
                                     widget.name,
                                     style: const TextStyle(
                                       fontFamily: AppTheme.fontFamily,
-                                      fontSize: 16,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.w800,
                                       color: Color(0xFF0A1628),
                                       letterSpacing: 0.2,
@@ -1075,7 +1069,7 @@ class _AssocCardState extends State<_AssocCard> {
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 9.5,
+                                    fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
                                     color: widget.badgeColor,
                                     letterSpacing: 0.2,
@@ -1100,10 +1094,10 @@ class _AssocCardState extends State<_AssocCard> {
                             widget.desc,
                             style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 13.5,
+                              fontSize: 16.5,
                               fontWeight: FontWeight.w400,
                               color: Color(0xFF5A6880),
-                              height: 1.55,
+                              height: 1.6,
                             ),
                           ),
                         ),
@@ -1207,7 +1201,7 @@ class _CTADesktop extends StatelessWidget {
           flex: 40,
           child: Text(
             'Interested in Our\nBusiness Portfolio?',
-            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 28, fontWeight: FontWeight.w800, color: AppTheme.white, height: 1.2, letterSpacing: -0.3),
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 38, fontWeight: FontWeight.w800, color: AppTheme.white, height: 1.2, letterSpacing: -0.3),
           ),
         ),
         const SizedBox(width: 40),
@@ -1216,7 +1210,7 @@ class _CTADesktop extends StatelessWidget {
           child: Text(
             'Explore our portfolio of digital products, upcoming initiatives and '
             'technology-led business ventures across industries.',
-            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14.5, fontWeight: FontWeight.w400, color: Color(0xFF8898B2), height: 1.65),
+            style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 18, fontWeight: FontWeight.w400, color: Color(0xFF8898B2), height: 1.6),
           ),
         ),
         const SizedBox(width: 32),
@@ -1279,12 +1273,12 @@ class _GetInTouchButtonState extends State<_GetInTouchButton> {
           child: Row(
             mainAxisSize: widget.fullWidth ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: widget.fullWidth ? MainAxisAlignment.center : MainAxisAlignment.start,
-            children: const [
+            children: [
               Text('Get in Touch',
-                style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13.5, fontWeight: FontWeight.w700, color: AppTheme.white, letterSpacing: 0.3),
+                style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: AppTheme.isMobile(context) ? 13.5 : 15.5, fontWeight: FontWeight.w700, color: AppTheme.white, letterSpacing: 0.3),
               ),
-              SizedBox(width: 10),
-              Icon(Icons.arrow_forward_rounded, color: AppTheme.white, size: 16),
+              const SizedBox(width: 10),
+              const Icon(Icons.arrow_forward_rounded, color: AppTheme.white, size: 16),
             ],
           ),
         ),
@@ -1442,7 +1436,7 @@ class _ProductCardState extends State<_ProductCard> {
                             ),
                           Expanded(
                             child: Text(widget.product.title,
-                              style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF0A1628), height: 1.2),
+                              style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: AppTheme.isMobile(context) ? 14.5 : 17.5, fontWeight: FontWeight.w700, color: const Color(0xFF0A1628), height: 1.2),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -1455,34 +1449,34 @@ class _ProductCardState extends State<_ProductCard> {
                               border: Border.all(color: AppTheme.orange.withValues(alpha: 0.3), width: 1),
                             ),
                             child: Text(widget.product.tag,
-                              style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 9.5, fontWeight: FontWeight.w700, color: AppTheme.orange, letterSpacing: 0.3),
+                              style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: AppTheme.isMobile(context) ? 10 : 11.5, fontWeight: FontWeight.w700, color: AppTheme.orange, letterSpacing: 0.3),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 10),
                     if (widget.flexibleHeight)
                       Text(widget.product.desc,
-                        style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 12.5, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.5),
+                        style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13.5, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.5),
                       )
                     else
-                      SizedBox(
-                        height: 54,
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 72),
                         child: Text(widget.product.desc,
-                          style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 12, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.5),
-                          maxLines: 3,
+                          style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14.5, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.55),
+                          maxLines: 4,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     Row(
                       children: [
                         Text(
                           'Explore Details',
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 11.5,
+                            fontSize: AppTheme.isMobile(context) ? 12 : 14,
                             fontWeight: FontWeight.w600,
                             color: _hov ? AppTheme.orange : const Color(0xFF5A6880),
                           ),
@@ -1544,6 +1538,7 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile   = AppTheme.isMobile(context);
     final titleColor = dark ? AppTheme.white : const Color(0xFF0A1628);
     final descColor  = dark ? const Color(0xFFB0BEC8) : const Color(0xFF4A5568);
 
@@ -1565,14 +1560,14 @@ class _SectionHeader extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: badgeColor!.withValues(alpha: 0.4), width: 1),
                 ),
-                child: Text(badge!, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 11, fontWeight: FontWeight.w700, color: badgeColor!)),
+                child: Text(badge!, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isMobile ? 11 : 13, fontWeight: FontWeight.w700, color: badgeColor!)),
               ),
           ],
         ),
+        const SizedBox(height: 12),
+        Text(title, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isMobile ? 28 : 40, fontWeight: FontWeight.w800, color: titleColor, height: 1.2, letterSpacing: -0.3)),
         const SizedBox(height: 10),
-        Text(title, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 28, fontWeight: FontWeight.w800, color: titleColor, height: 1.2, letterSpacing: -0.3)),
-        const SizedBox(height: 8),
-        Text(desc, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w400, color: descColor, height: 1.65)),
+        Text(desc, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isMobile ? 14 : 18, fontWeight: FontWeight.w400, color: descColor, height: 1.65)),
       ],
     );
   }
@@ -1587,13 +1582,14 @@ class _Eyebrow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(width: 24, height: 3, decoration: BoxDecoration(color: AppTheme.orange, borderRadius: BorderRadius.circular(2))),
         const SizedBox(width: 10),
         Flexible(
-          child: Text(text, style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 11, fontWeight: FontWeight.w700, color: AppTheme.orange, letterSpacing: 2.0)),
+          child: Text(text, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isMobile ? 11.5 : 14.5, fontWeight: FontWeight.w700, color: AppTheme.orange, letterSpacing: 2.0)),
         ),
       ],
     );

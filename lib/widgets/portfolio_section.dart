@@ -84,27 +84,21 @@ class PortfolioSection extends StatelessWidget {
         ),
 
         // ── 3. Content ──────────────────────────────────────────────────
-        Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 20 : 48,
-                vertical:   isMobile ? 44 : 76,
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 20 : 40,
+            vertical:   isMobile ? 44 : 76,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _PortfolioHeader(isMobile: isMobile),
+              SizedBox(height: isMobile ? 28 : 44),
+              _PortfolioCardsGrid(
+                projects: _projects,
+                isMobile: isMobile,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _PortfolioHeader(isMobile: isMobile),
-                  SizedBox(height: isMobile ? 28 : 44),
-                  _PortfolioCardsGrid(
-                    projects: _projects,
-                    isMobile: isMobile,
-                  ),
-                ],
-              ),
-            ),
+            ],
           ),
         ),
       ],

@@ -84,23 +84,17 @@ class _DesktopAbout extends StatelessWidget {
               ),
             ),
 
-            // ── 3. Text content aligned with maxContentWidth ────────────
-            Center(
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isTablet ? 32 : 48,
-                      vertical: 64,
-                    ),
-                    child: SizedBox(
-                      width: textW,
-                      child: const _AboutTextBlock(onDark: true, isMobile: false),
-                    ),
-                  ),
+            // ── 3. Text content left-aligned ────────────────────────────
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? 32 : 40,
+                  vertical: 64,
+                ),
+                child: SizedBox(
+                  width: textW,
+                  child: const _AboutTextBlock(onDark: true, isMobile: false),
                 ),
               ),
             ),

@@ -269,7 +269,7 @@ class _AssociatedHero extends StatelessWidget {
                                   'ASSOCIATED COMPANIES',
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 12.5,
+                                    fontSize: 14.5,
                                     fontWeight: FontWeight.w700,
                                     color: AppTheme.orange,
                                     letterSpacing: 1.8,
@@ -284,7 +284,7 @@ class _AssociatedHero extends StatelessWidget {
                               'Associated\nCompanies',
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 48,
+                                fontSize: 56,
                                 fontWeight: FontWeight.w800,
                                 color: AppTheme.white,
                                 height: 1.12,
@@ -292,16 +292,16 @@ class _AssociatedHero extends StatelessWidget {
                               ),
                             ),
 
-                            const SizedBox(height: 14),
+                            const SizedBox(height: 16),
 
                             ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 560),
+                              constraints: const BoxConstraints(maxWidth: 680),
                               child: const Text(
                                 'Strategic businesses within the MCKTECHNICA ecosystem, '
                                 'each with a distinct market focus and brand identity.',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 16.5,
+                                  fontSize: 19.5,
                                   color: Color(0xFFC4D2E4),
                                   height: 1.6,
                                 ),
@@ -389,11 +389,11 @@ class _OverviewHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'OUR ASSOCIATED BUSINESSES',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -404,13 +404,13 @@ class _OverviewHeader extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
+        Text(
           'Independent Businesses,\nShared Vision',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: AppTheme.isMobile(context) ? 26 : 38,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             height: 1.2,
             letterSpacing: -0.3,
           ),
@@ -418,15 +418,15 @@ class _OverviewHeader extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        const Text(
+        Text(
           'MCKTECHNICA works with select businesses that complement its long-term '
           'technology and enterprise strategy. These associated companies operate under '
           'their own brand identities and business leadership, while being part of a '
           'broader collaborative ecosystem.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
-            color: Color(0xFF5A6880),
+            fontSize: AppTheme.isMobile(context) ? 14 : 17.5,
+            color: const Color(0xFF5A6880),
             height: 1.65,
           ),
         ),
@@ -513,21 +513,21 @@ class _PillarCard extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           data.title,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 16,
+            fontSize: AppTheme.isMobile(context) ? 16 : 19,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
           ),
         ),
         const SizedBox(height: 6),
         Text(
           data.desc,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13,
-            color: Color(0xFF5A6880),
-            height: 1.5,
+            fontSize: AppTheme.isMobile(context) ? 13 : 15.5,
+            color: const Color(0xFF5A6880),
+            height: 1.55,
           ),
         ),
       ],
@@ -783,7 +783,7 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
                                 widget.badgeText,
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 11.5,
+                                  fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: widget.badgeTextColor,
                                   letterSpacing: 0.5,
@@ -798,7 +798,7 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
                               widget.companyName,
                               style: const TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 20,
+                                fontSize: 26,
                                 fontWeight: FontWeight.w800,
                                 color: Color(0xFF0A1628),
                                 height: 1.25,
@@ -812,7 +812,7 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
                                 widget.companySub!,
                                 style: const TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 14,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xFF4A5568),
                                 ),
@@ -826,7 +826,7 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
                               widget.description,
                               style: const TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 13.5,
+                                fontSize: 16.5,
                                 color: Color(0xFF5A6880),
                                 height: 1.6,
                               ),
@@ -1197,11 +1197,11 @@ class _EcosystemHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'A COLLABORATIVE ECOSYSTEM',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -1212,11 +1212,11 @@ class _EcosystemHeader extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
+        Text(
           'Building Greater Value Together',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: AppTheme.isMobile(context) ? 26 : 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             height: 1.2,
@@ -1226,14 +1226,14 @@ class _EcosystemHeader extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        const Text(
+        Text(
           'Associated companies contribute to a broader ecosystem of businesses, '
           'technology and market opportunities, creating long-term value for customers, '
           'partners and stakeholders.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
-            color: Color(0xFFBAC7D5),
+            fontSize: AppTheme.isMobile(context) ? 14 : 18,
+            color: const Color(0xFFBAC7D5),
             height: 1.6,
           ),
         ),
@@ -1281,7 +1281,7 @@ class _EcosystemGridDesktop extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 12.5,
+                    fontSize: 15.5,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.white,
                     height: 1.3,
@@ -1398,13 +1398,13 @@ class _ExploreBanner extends StatelessWidget {
                         'Explore Our Businesses',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 22,
+                          fontSize: 30,
                           fontWeight: FontWeight.w800,
                           color: Color(0xFF0A1628),
                         ),
                       ),
                       Container(
-                        height: 28,
+                        height: 32,
                         width: 1,
                         color: const Color(0xFFD2D6DC),
                         margin: const EdgeInsets.symmetric(horizontal: 24),
@@ -1414,7 +1414,7 @@ class _ExploreBanner extends StatelessWidget {
                           'Learn more about our associated companies and their business offerings.',
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 13.5,
+                            fontSize: 16.5,
                             color: Color(0xFF5A6880),
                           ),
                         ),
@@ -1454,19 +1454,19 @@ class _ActionCtaButton extends StatelessWidget {
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               Text(
                 'View All Associated Companies',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
+                  fontSize: AppTheme.isMobile(context) ? 13.5 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.2,
                 ),
               ),
-              SizedBox(width: 8),
-              Icon(
+              const SizedBox(width: 8),
+              const Icon(
                 Icons.arrow_forward_rounded,
                 color: AppTheme.white,
                 size: 15,

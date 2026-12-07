@@ -117,26 +117,20 @@ class HeroSection extends StatelessWidget {
                 ),
               ),
 
-              // ── 3. Text + CTA aligned to maxContentWidth ───────────────
-              Center(
-                child: ConstrainedBox(
-                  constraints:
-                      const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: isTablet ? 32 : 48,
-                      ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: isTablet ? 580 : 700,
-                        ),
-                        child: _HeroTextBlock(
-                          isMobile: false,
-                          isTablet: isTablet,
-                        ),
-                      ),
+              // ── 3. Text + CTA left-aligned ────────────────────────────────
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isTablet ? 32 : 40,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: isTablet ? 580 : 720,
+                    ),
+                    child: _HeroTextBlock(
+                      isMobile: false,
+                      isTablet: isTablet,
                     ),
                   ),
                 ),

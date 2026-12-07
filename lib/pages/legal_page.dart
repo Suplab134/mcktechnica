@@ -312,13 +312,13 @@ class _LegalPageState extends State<LegalPage> {
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.headset_mic_outlined, size: 16, color: AppTheme.orange),
+                    Icon(Icons.headset_mic_outlined, size: 17, color: AppTheme.orange),
                     SizedBox(width: 8),
                     Text(
                       'Legal & Privacy Enquiries',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFF0F172A),
                       ),
@@ -330,9 +330,9 @@ class _LegalPageState extends State<LegalPage> {
                   'Have legal, privacy, or statutory questions? Reach our corporate compliance desk.',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 11,
+                    fontSize: 13,
                     color: Color(0xFF64748B),
-                    height: 1.4,
+                    height: 1.45,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -342,7 +342,7 @@ class _LegalPageState extends State<LegalPage> {
                     'Contact Corporate Office →',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11.5,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.orange,
                     ),
@@ -671,7 +671,7 @@ class _SidebarDocItem extends StatelessWidget {
                     item.title,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 13.5,
+                      fontSize: 15,
                       fontWeight:
                           isSelected ? FontWeight.w700 : FontWeight.w500,
                       color: isSelected
@@ -783,11 +783,11 @@ class _LegalHero extends StatelessWidget {
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  const Text(
+                  Text(
                     'LEGAL & CORPORATE GOVERNANCE',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11.5,
+                      fontSize: isMobile ? 11.5 : 14.5,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.orange,
                       letterSpacing: 1.6,
@@ -803,25 +803,25 @@ class _LegalHero extends StatelessWidget {
                 _title,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 28 : 42,
+                  fontSize: isMobile ? 28 : 50,
                   fontWeight: FontWeight.w800,
                   color: AppTheme.white,
                   letterSpacing: -0.4,
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
 
               // Subtitle
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
+                constraints: const BoxConstraints(maxWidth: 780),
                 child: Text(
                   _subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 14.5,
-                    color: Color(0xFFBAC7D5),
-                    height: 1.55,
+                    fontSize: isMobile ? 14.5 : 18.5,
+                    color: const Color(0xFFBAC7D5),
+                    height: 1.6,
                   ),
                 ),
               ),
@@ -836,18 +836,18 @@ class _LegalHero extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFF223652)),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.verified_user_outlined, size: 14, color: AppTheme.orange),
-                    SizedBox(width: 8),
+                    const Icon(Icons.verified_user_outlined, size: 15, color: AppTheme.orange),
+                    const SizedBox(width: 8),
                     Text(
                       'MCKTECHNICA PRIVATE LIMITED · Effective Date: November 14, 2026',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 11.5,
+                        fontSize: isMobile ? 11.5 : 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF8FA3BD),
+                        color: const Color(0xFF8FA3BD),
                       ),
                     ),
                   ],
@@ -1116,7 +1116,7 @@ class _LegalPaper extends StatelessWidget {
                 title,
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 24,
+                  fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: Color(0xFF0F172A),
                   letterSpacing: -0.3,
@@ -1126,7 +1126,7 @@ class _LegalPaper extends StatelessWidget {
                 'Version: $lastUpdated',
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 12,
+                  fontSize: 13.5,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF94A3B8),
                 ),
@@ -1150,7 +1150,7 @@ Widget _h2(String text) {
       text,
       style: const TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 17,
+        fontSize: 20,
         fontWeight: FontWeight.w800,
         color: Color(0xFF0F172A),
         letterSpacing: -0.2,
@@ -1166,7 +1166,7 @@ Widget _p(String text) {
       text,
       style: const TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: FontWeight.w400,
         color: Color(0xFF475569),
         height: 1.65,
@@ -1187,9 +1187,9 @@ Widget _bullet(List<String> items) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                margin: const EdgeInsets.only(top: 7),
-                width: 5,
-                height: 5,
+                margin: const EdgeInsets.only(top: 8),
+                width: 6,
+                height: 6,
                 decoration: const BoxDecoration(
                   color: AppTheme.orange,
                   shape: BoxShape.circle,
@@ -1201,9 +1201,9 @@ Widget _bullet(List<String> items) {
                   item,
                   style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 13.5,
+                    fontSize: 15.5,
                     color: Color(0xFF475569),
-                    height: 1.55,
+                    height: 1.6,
                   ),
                 ),
               ),
@@ -1238,10 +1238,10 @@ Widget _callout(List<String> lines) {
                 line,
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF1E293B),
-                  height: 1.45,
+                  height: 1.5,
                 ),
               ),
             );

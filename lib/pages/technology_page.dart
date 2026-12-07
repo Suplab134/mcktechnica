@@ -313,116 +313,110 @@ class _TechnologyHero extends StatelessWidget {
               ),
             ),
 
-            // Left-aligned Hero Content aligned inside maxContentWidth
-            Center(
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 48,
-                      vertical: 64,
-                    ),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 640),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            // Left-aligned Hero Content
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40,
+                  vertical: 64,
+                ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 720),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Orange accent dash line + text
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 10,
+                        runSpacing: 4,
                         children: [
-                          // Orange accent dash line + text
-                          Wrap(
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 10,
-                            runSpacing: 4,
-                            children: [
-                              Container(
-                                width: 26,
-                                height: 3,
-                                decoration: BoxDecoration(
-                                  color: AppTheme.orange,
-                                  borderRadius: BorderRadius.circular(2),
-                                ),
-                              ),
-                              const Text(
-                                'TECHNOLOGY & INNOVATION',
-                                style: TextStyle(
-                                  fontFamily: AppTheme.fontFamily,
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppTheme.orange,
-                                  letterSpacing: 1.8,
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          const SizedBox(height: 18),
-
-                          // Main Headline: "Technology &" (white) \n "Innovation" (orange)
-                          RichText(
-                            text: const TextSpan(
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 52,
-                                fontWeight: FontWeight.w800,
-                                height: 1.1,
-                                letterSpacing: -0.5,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: 'Technology &\n',
-                                  style: TextStyle(color: AppTheme.white),
-                                ),
-                                TextSpan(
-                                  text: 'Innovation',
-                                  style: TextStyle(color: AppTheme.orange),
-                                ),
-                              ],
+                          Container(
+                            width: 26,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: AppTheme.orange,
+                              borderRadius: BorderRadius.circular(2),
                             ),
                           ),
-
-                          const SizedBox(height: 14),
-
-                          // Subtitle: "Engineering Ideas Into Impact."
                           const Text(
-                            'Engineering Ideas Into Impact.',
+                            'TECHNOLOGY & INNOVATION',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 22,
+                              fontSize: 14.5,
                               fontWeight: FontWeight.w700,
-                              color: AppTheme.white,
-                              letterSpacing: -0.2,
+                              color: AppTheme.orange,
+                              letterSpacing: 1.8,
                             ),
-                          ),
-
-                          const SizedBox(height: 12),
-
-                          // Description matching reference
-                          const Text(
-                            'Leveraging cutting-edge technologies to create smarter solutions, '
-                            'drive digital transformation, and build a more connected future.',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 16,
-                              color: Color(0xFFC4D2E4),
-                              height: 1.6,
-                            ),
-                          ),
-
-                          const SizedBox(height: 28),
-
-                          // Single CTA Button matching reference: "Explore Our Innovations >"
-                          _PillButton(
-                            label: 'Explore Our Innovations',
-                            primary: true,
-                            icon: Icons.arrow_forward_ios_rounded,
-                            onTap: onExploreInnovations,
                           ),
                         ],
                       ),
-                    ),
+
+                      const SizedBox(height: 18),
+
+                      // Main Headline: "Technology &" (white) \n "Innovation" (orange)
+                      RichText(
+                        text: const TextSpan(
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 56,
+                            fontWeight: FontWeight.w800,
+                            height: 1.1,
+                            letterSpacing: -0.5,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'Technology &\n',
+                              style: TextStyle(color: AppTheme.white),
+                            ),
+                            TextSpan(
+                              text: 'Innovation',
+                              style: TextStyle(color: AppTheme.orange),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(height: 14),
+
+                      // Subtitle: "Engineering Ideas Into Impact."
+                      const Text(
+                        'Engineering Ideas Into Impact.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.white,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+
+                      const SizedBox(height: 14),
+
+                      // Description matching reference
+                      const Text(
+                        'Leveraging cutting-edge technologies to create smarter solutions, '
+                        'drive digital transformation, and build a more connected future.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 19,
+                          color: Color(0xFFC4D2E4),
+                          height: 1.6,
+                        ),
+                      ),
+
+                      const SizedBox(height: 28),
+
+                      // Single CTA Button matching reference: "Explore Our Innovations >"
+                      _PillButton(
+                        label: 'Explore Our Innovations',
+                        primary: true,
+                        icon: Icons.arrow_forward_ios_rounded,
+                        onTap: onExploreInnovations,
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -505,13 +499,13 @@ class _TechnologyFocusSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  const Text(
+                  Text(
                     'TECHNOLOGY FOCUS AREAS',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11.5,
+                      fontSize: isMobile ? 11.5 : 14.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF475569),
+                      color: const Color(0xFF475569),
                       letterSpacing: 1.8,
                     ),
                   ),
@@ -526,7 +520,7 @@ class _TechnologyFocusSection extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 24 : 32,
+                  fontSize: isMobile ? 24 : 40,
                   fontWeight: FontWeight.w800,
                   color: const Color(0xFF0A192F),
                   letterSpacing: -0.3,
@@ -720,8 +714,8 @@ class _TechFocusCardState extends State<_TechFocusCard> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Title: 2 lines fixed height
-                    SizedBox(
-                      height: 42,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
                       child: Text(
                         widget.data.title,
                         textAlign: TextAlign.center,
@@ -729,7 +723,7 @@ class _TechFocusCardState extends State<_TechFocusCard> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 14.5,
+                          fontSize: AppTheme.isMobile(context) ? 14.5 : 17.5,
                           fontWeight: FontWeight.w700,
                           color: _hovered
                               ? AppTheme.orange
@@ -742,17 +736,17 @@ class _TechFocusCardState extends State<_TechFocusCard> {
                     const SizedBox(height: 8),
 
                     // Description: 3 lines fixed height
-                    SizedBox(
-                      height: 52,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 64),
                       child: Text(
                         widget.data.desc,
                         textAlign: TextAlign.center,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 12,
-                          color: Color(0xFF64748B),
+                          fontSize: AppTheme.isMobile(context) ? 12.5 : 14.5,
+                          color: const Color(0xFF64748B),
                           height: 1.45,
                         ),
                       ),
@@ -880,11 +874,11 @@ class _TechnologyApproachSection extends StatelessWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            const Text(
+            Text(
               'OUR TECHNOLOGY APPROACH',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11.5,
+                fontSize: isMobile ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.6,
@@ -900,7 +894,7 @@ class _TechnologyApproachSection extends StatelessWidget {
           'From Insight to Innovation',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 26 : 34,
+            fontSize: isMobile ? 26 : 40,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             height: 1.18,
@@ -908,16 +902,16 @@ class _TechnologyApproachSection extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
 
         // Subtitle: "Our structured approach ensures we turn technology opportunities into scalable, impactful solutions."
-        const Text(
+        Text(
           'Our structured approach ensures we turn technology opportunities into scalable, impactful solutions.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14.5,
-            color: Color(0xFF9FB1C8),
-            height: 1.55,
+            fontSize: isMobile ? 14 : 17.5,
+            color: const Color(0xFF9FB1C8),
+            height: 1.6,
           ),
         ),
 
@@ -1073,9 +1067,9 @@ class _ApproachStepNodeState extends State<_ApproachStepNode> {
           Text(
             '${widget.data.number}. ${widget.data.title}',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 14.5,
+              fontSize: AppTheme.isMobile(context) ? 14.5 : 17,
               fontWeight: FontWeight.w700,
               color: AppTheme.white,
               height: 1.25,
@@ -1088,11 +1082,11 @@ class _ApproachStepNodeState extends State<_ApproachStepNode> {
           Text(
             widget.data.desc,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 11.5,
-              color: Color(0xFF8FA3BD),
-              height: 1.4,
+              fontSize: AppTheme.isMobile(context) ? 12 : 14,
+              color: const Color(0xFF8FA3BD),
+              height: 1.45,
             ),
           ),
         ],
@@ -1157,13 +1151,13 @@ class _TechnologyEcosystemSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
-                  const Text(
+                  Text(
                     'TECHNOLOGY ECOSYSTEM',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11.5,
+                      fontSize: isMobile ? 11.5 : 14.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF475569),
+                      color: const Color(0xFF475569),
                       letterSpacing: 1.8,
                     ),
                   ),
@@ -1178,7 +1172,7 @@ class _TechnologyEcosystemSection extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 24 : 32,
+                  fontSize: isMobile ? 24 : 40,
                   fontWeight: FontWeight.w800,
                   color: const Color(0xFF0A192F),
                   letterSpacing: -0.3,
@@ -1189,15 +1183,15 @@ class _TechnologyEcosystemSection extends StatelessWidget {
 
               // Subtitle
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 720),
+                constraints: const BoxConstraints(maxWidth: 780),
                 child: Text(
                   'Our technologies work together to create integrated, intelligent and scalable digital solutions.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 13.5 : 15,
+                    fontSize: isMobile ? 13.5 : 18,
                     color: const Color(0xFF64748B),
-                    height: 1.5,
+                    height: 1.55,
                   ),
                 ),
               ),
@@ -1559,11 +1553,11 @@ class _FutureVisionSection extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(2),
                                   ),
                                 ),
-                                const Text(
+                                Text(
                                   'INNOVATION & FUTURE VISION',
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 11.5,
+                                    fontSize: isMobile ? 11.5 : 14.5,
                                     fontWeight: FontWeight.w700,
                                     color: AppTheme.orange,
                                     letterSpacing: 1.8,
@@ -1579,7 +1573,7 @@ class _FutureVisionSection extends StatelessWidget {
                               'Innovating Today.\nTransforming Tomorrow.',
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: isMobile ? 28 : 40,
+                                fontSize: isMobile ? 28 : 44,
                                 fontWeight: FontWeight.w800,
                                 color: AppTheme.white,
                                 height: 1.15,
@@ -1590,13 +1584,13 @@ class _FutureVisionSection extends StatelessWidget {
                             const SizedBox(height: 14),
 
                             // Description
-                            const Text(
+                            Text(
                               'We are committed to advancing research, exploring emerging technologies, '
                               'and shaping a future where innovation drives a more connected, sustainable and intelligent world.',
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 15,
-                                color: Color(0xFFBAC7D5),
+                                fontSize: isMobile ? 14.5 : 18.5,
+                                color: const Color(0xFFBAC7D5),
                                 height: 1.6,
                               ),
                             ),
@@ -1843,7 +1837,7 @@ class _ClosingCtaSection extends StatelessWidget {
                                   "Let's Build the Future Together.",
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 32,
+                                    fontSize: 38,
                                     fontWeight: FontWeight.w800,
                                     color: AppTheme.white,
                                     letterSpacing: -0.3,
@@ -1854,9 +1848,9 @@ class _ClosingCtaSection extends StatelessWidget {
                                   'Partner with MCKTECHNICA to turn innovative ideas into reality.',
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 15,
+                                    fontSize: 18,
                                     color: Color(0xFFBAC7D5),
-                                    height: 1.5,
+                                    height: 1.55,
                                   ),
                                 ),
                               ],
@@ -1954,7 +1948,7 @@ class _PillButtonState extends State<_PillButton> {
                   widget.label,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: compact ? 13 : 14.5,
+                    fontSize: compact ? 13 : 15.5,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.white,
                     letterSpacing: 0.2,

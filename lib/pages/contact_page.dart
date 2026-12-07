@@ -295,7 +295,7 @@ class _HeroText extends StatelessWidget {
               'CONTACT US',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: isMobile ? 11.5 : 12.5,
+                fontSize: isMobile ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 2.0,
@@ -309,7 +309,7 @@ class _HeroText extends StatelessWidget {
           text: TextSpan(
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: isMobile ? 29 : 48,
+              fontSize: isMobile ? 29 : 56,
               fontWeight: FontWeight.w800,
               height: 1.15,
               letterSpacing: -0.5,
@@ -332,10 +332,10 @@ class _HeroText extends StatelessWidget {
           'and discuss how we can work together to create real impact.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14 : 16.5,
+            fontSize: isMobile ? 14 : 19.5,
             fontWeight: FontWeight.w400,
             color: const Color(0xFFC4D2E4),
-            height: 1.65,
+            height: 1.6,
           ),
         ),
         const SizedBox(height: 24),
@@ -412,7 +412,7 @@ class _HeroButtonState extends State<_HeroButton> {
                 widget.label,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 13 : 14.5,
+                  fontSize: isMobile ? 13 : 15.5,
                   fontWeight: FontWeight.w600,
                   color: AppTheme.white,
                   letterSpacing: 0.2,
@@ -529,7 +529,7 @@ class _QuickBarDesktop extends StatelessWidget {
               'Quick',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF0A1628),
               ),
@@ -538,7 +538,7 @@ class _QuickBarDesktop extends StatelessWidget {
               'Contact Options',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF0A1628),
               ),
@@ -675,7 +675,7 @@ class _QuickTileState extends State<_QuickTile> {
                     widget.option.title,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 13,
+                      fontSize: AppTheme.isMobile(context) ? 13 : 15,
                       fontWeight: FontWeight.w700,
                       color: _hov ? AppTheme.orange : const Color(0xFF0A1628),
                     ),
@@ -683,10 +683,10 @@ class _QuickTileState extends State<_QuickTile> {
                   const SizedBox(height: 2),
                   Text(
                     widget.option.value,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 12,
-                      color: Color(0xFF5A6880),
+                      fontSize: AppTheme.isMobile(context) ? 12 : 14,
+                      color: const Color(0xFF5A6880),
                       height: 1.4,
                     ),
                   ),
@@ -777,11 +777,11 @@ class _OfficePanel extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const Text(
+            Text(
               'OUR OFFICE',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -790,24 +790,24 @@ class _OfficePanel extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        const Text(
+        Text(
           'Corporate Office',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: AppTheme.isMobile(context) ? 28 : 38,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             letterSpacing: -0.3,
             height: 1.2,
           ),
         ),
         const SizedBox(height: 10),
-        const Text(
+        Text(
           'Connect with us at our registered office or corporate location in Guwahati, Assam.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
-            color: Color(0xFF5A6880),
+            fontSize: AppTheme.isMobile(context) ? 14 : 17.5,
+            color: const Color(0xFF5A6880),
             height: 1.6,
           ),
         ),
@@ -904,21 +904,21 @@ class _OfficeDetailRow extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
+                  fontSize: AppTheme.isMobile(context) ? 13.5 : 16,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0A1628),
+                  color: const Color(0xFF0A1628),
                 ),
               ),
               const SizedBox(height: 2),
               ...lines.map(
                 (l) => Text(
                   l,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 13,
-                    color: Color(0xFF5A6880),
+                    fontSize: AppTheme.isMobile(context) ? 13 : 15,
+                    color: const Color(0xFF5A6880),
                     height: 1.5,
                   ),
                 ),
@@ -1167,11 +1167,11 @@ class _EnquiryFormState extends State<_EnquiryForm> {
                 ),
               ),
               const SizedBox(width: 8),
-              const Text(
+              Text(
                 'SEND US A MESSAGE',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 10,
+                  fontSize: AppTheme.isMobile(context) ? 11 : 13.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.orange,
                   letterSpacing: 1.6,
@@ -1180,23 +1180,23 @@ class _EnquiryFormState extends State<_EnquiryForm> {
             ],
           ),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             'Enquiry Form',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 24,
+              fontSize: AppTheme.isMobile(context) ? 24 : 32,
               fontWeight: FontWeight.w800,
               color: AppTheme.white,
               height: 1.2,
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Share your details and our team will get back to you shortly.',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 13,
-              color: Color(0xFF8898B2),
+              fontSize: AppTheme.isMobile(context) ? 13.5 : 16,
+              color: const Color(0xFF8898B2),
               height: 1.5,
             ),
           ),
@@ -1377,7 +1377,7 @@ class _FormField extends StatelessWidget {
       keyboardType: keyboardType,
       style: const TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 13.5,
+        fontSize: 15,
         color: AppTheme.white,
       ),
       validator: validator,
@@ -1398,7 +1398,7 @@ class _EnquiryDropdown extends StatelessWidget {
       dropdownColor: AppTheme.navyMid,
       style: const TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 13.5,
+        fontSize: 15,
         color: AppTheme.white,
       ),
       icon: const Icon(Icons.keyboard_arrow_down_rounded,
@@ -1439,7 +1439,7 @@ class _MessageField extends StatelessWidget {
               const SizedBox.shrink(),
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13.5,
+            fontSize: 15,
             color: AppTheme.white,
           ),
           validator: (v) {
@@ -1468,7 +1468,7 @@ InputDecoration _inputDeco(String hint, IconData icon, bool required, {bool mult
     hintText: required ? '$hint *' : hint,
     hintStyle: const TextStyle(
       fontFamily: AppTheme.fontFamily,
-      fontSize: 13,
+      fontSize: 14.5,
       color: Color(0xFF5A6880),
     ),
     prefixIcon: Padding(
@@ -1571,7 +1571,7 @@ class _SubmitButtonState extends State<_SubmitButton> {
                         widget.label,
                         style: const TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 14,
+                          fontSize: 15.5,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.white,
                           letterSpacing: 0.3,
@@ -1713,11 +1713,11 @@ class _CatEyebrow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        const Text(
+        Text(
           'ENQUIRY CATEGORIES',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 11,
+            fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
             fontWeight: FontWeight.w700,
             color: AppTheme.orange,
             letterSpacing: 1.8,
@@ -1732,13 +1732,13 @@ class _CatHeading extends StatelessWidget {
   const _CatHeading();
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    return Text(
       'How We Can Help You?',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 26,
+        fontSize: AppTheme.isMobile(context) ? 26 : 38,
         fontWeight: FontWeight.w800,
-        color: Color(0xFF0A1628),
+        color: const Color(0xFF0A1628),
         letterSpacing: -0.3,
         height: 1.2,
       ),
@@ -1807,7 +1807,7 @@ class _CategoryCardState extends State<_CategoryCard> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
+                  fontSize: AppTheme.isMobile(context) ? 13.5 : 16.5,
                   fontWeight: FontWeight.w700,
                   color: _hov ? AppTheme.white : const Color(0xFF0A1628),
                   height: 1.3,
@@ -1819,9 +1819,9 @@ class _CategoryCardState extends State<_CategoryCard> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 11.5,
+                  fontSize: AppTheme.isMobile(context) ? 12 : 14,
                   color: _hov ? AppTheme.white.withValues(alpha: 0.85) : const Color(0xFF5A6880),
-                  height: 1.4,
+                  height: 1.45,
                 ),
               ),
             ],
@@ -1905,7 +1905,7 @@ class _CTADesktop extends StatelessWidget {
             "Let's Connect\nand Create Impact",
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 32,
+              fontSize: 38,
               fontWeight: FontWeight.w800,
               color: AppTheme.white,
               height: 1.2,
@@ -1921,7 +1921,7 @@ class _CTADesktop extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 14.5,
+              fontSize: 18,
               fontWeight: FontWeight.w400,
               color: Color(0xFFD0D8E4),
               height: 1.65,
@@ -2002,7 +2002,7 @@ class _CTAButtonState extends State<_CTAButton> {
                 'Get in Touch Today',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 14,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.2,

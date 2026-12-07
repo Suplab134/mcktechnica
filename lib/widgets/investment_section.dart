@@ -54,20 +54,14 @@ class InvestmentSection extends StatelessWidget {
           ),
 
           // ── 3. Content ─────────────────────────────────────────────────
-          Center(
-            child: ConstrainedBox(
-              constraints:
-                  const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 20 : 48,
-                  vertical:   isMobile ? 42 : 76,
-                ),
-                child: isMobile
-                    ? const _MobileLayout()
-                    : const _DesktopLayout(),
-              ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : 40,
+              vertical:   isMobile ? 42 : 76,
             ),
+            child: isMobile
+                ? const _MobileLayout()
+                : const _DesktopLayout(),
           ),
         ],
       ),

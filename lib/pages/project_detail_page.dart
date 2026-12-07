@@ -638,9 +638,9 @@ class _ProjectHero extends StatelessWidget {
                             const SizedBox(width: 8),
                             Text(
                               profile.category.toUpperCase(),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 11,
+                                fontSize: isMobile ? 11.5 : 14.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppTheme.orange,
                                 letterSpacing: 1.6,
@@ -676,7 +676,7 @@ class _ProjectHero extends StatelessWidget {
                                 profile.status,
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 11,
+                                  fontSize: isMobile ? 11.5 : 13,
                                   fontWeight: FontWeight.w700,
                                   color: profile.statusColor,
                                   letterSpacing: 0.3,
@@ -695,7 +695,7 @@ class _ProjectHero extends StatelessWidget {
                       profile.title,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: isMobile ? 32 : 46,
+                        fontSize: isMobile ? 32 : 54,
                         fontWeight: FontWeight.w800,
                         color: AppTheme.white,
                         letterSpacing: -0.5,
@@ -703,19 +703,19 @@ class _ProjectHero extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 14),
 
                     // Tagline
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 680),
+                      constraints: const BoxConstraints(maxWidth: 740),
                       child: Text(
                         profile.tagline,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 16,
+                          fontSize: isMobile ? 15.5 : 19,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFFBAC7D5),
-                          height: 1.5,
+                          color: const Color(0xFFBAC7D5),
+                          height: 1.55,
                         ),
                       ),
                     ),
@@ -788,7 +788,7 @@ class _ProjectOverview extends StatelessWidget {
               'EXECUTIVE OVERVIEW',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.6,
@@ -801,7 +801,7 @@ class _ProjectOverview extends StatelessWidget {
           'Engineering Purposeful Solutions',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 26,
+            fontSize: 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             letterSpacing: -0.3,
@@ -812,7 +812,7 @@ class _ProjectOverview extends StatelessWidget {
           profile.overview,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: 18,
             color: Color(0xFFBAC7D5),
             height: 1.65,
           ),
@@ -835,7 +835,7 @@ class _ProjectOverview extends StatelessWidget {
                   'Problem Statement & Strategic Value',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 13.5,
+                    fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.white,
                   ),
@@ -845,9 +845,9 @@ class _ProjectOverview extends StatelessWidget {
                   profile.purpose,
                   style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 13,
+                    fontSize: 15.5,
                     color: Color(0xFF8FA0B8),
-                    height: 1.55,
+                    height: 1.6,
                   ),
                 ),
               ],
@@ -873,7 +873,7 @@ class _ProjectOverview extends StatelessWidget {
             'Project Metadata',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 16,
+              fontSize: 19,
               fontWeight: FontWeight.w800,
               color: AppTheme.white,
             ),
@@ -893,7 +893,7 @@ class _ProjectOverview extends StatelessWidget {
             'Technology Focus',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
               color: Color(0xFF8FA0B8),
               letterSpacing: 0.5,
@@ -916,7 +916,7 @@ class _ProjectOverview extends StatelessWidget {
                       tech,
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: Color(0xFFBAC7D5),
                       ),
@@ -1001,11 +1001,11 @@ class _ProjectPillars extends StatelessWidget {
                 children: [
                   Container(width: 20, height: 3, color: AppTheme.orange),
                   const SizedBox(width: 8),
-                  const Text(
+                  Text(
                     'CORE ARCHITECTURE & CAPABILITIES',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11,
+                      fontSize: isMobile ? 11.5 : 14.5,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.orange,
                       letterSpacing: 1.6,
@@ -1014,11 +1014,11 @@ class _ProjectPillars extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'Key Functional Pillars',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 26,
+                  fontSize: isMobile ? 26 : 38,
                   fontWeight: FontWeight.w800,
                   color: AppTheme.white,
                   letterSpacing: -0.3,
@@ -1155,9 +1155,9 @@ class _PillarCardState extends State<_PillarCard> {
             const SizedBox(height: 16),
             Text(
               widget.pillar.title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 15,
+                fontSize: widget.flexibleHeight ? 15 : 18,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.white,
                 height: 1.25,
@@ -1169,7 +1169,7 @@ class _PillarCardState extends State<_PillarCard> {
                 widget.pillar.desc,
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 12.5,
+                  fontSize: 13,
                   color: Color(0xFF8FA0B8),
                   height: 1.55,
                 ),
@@ -1180,9 +1180,9 @@ class _PillarCardState extends State<_PillarCard> {
                   widget.pillar.desc,
                   style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 12.5,
+                    fontSize: 15,
                     color: Color(0xFF8FA0B8),
-                    height: 1.55,
+                    height: 1.6,
                   ),
                 ),
               ),
@@ -1239,7 +1239,7 @@ class _ProjectDisclosureSection extends StatelessWidget {
                         'Corporate Disclosure & Safe Harbor Notice',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 13.5,
+                          fontSize: 16.5,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.white,
                         ),
@@ -1249,9 +1249,9 @@ class _ProjectDisclosureSection extends StatelessWidget {
                         profile.disclosureNotice,
                         style: const TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 12.5,
+                          fontSize: 14.5,
                           color: Color(0xFF8B9CB5),
-                          height: 1.55,
+                          height: 1.6,
                         ),
                       ),
                     ],
@@ -1307,7 +1307,7 @@ class _RelatedProjectsSection extends StatelessWidget {
                     'Explore Other Initiatives',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 22,
+                      fontSize: 32,
                       fontWeight: FontWeight.w800,
                       color: AppTheme.white,
                     ),
@@ -1318,7 +1318,7 @@ class _RelatedProjectsSection extends StatelessWidget {
                       'View All Portfolio',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 13,
+                        fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: AppTheme.orange,
                       ),
@@ -1495,7 +1495,7 @@ class _ClosingCta extends StatelessWidget {
                             'Interested in ${profile.title}?',
                             style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 28,
+                              fontSize: 36,
                               fontWeight: FontWeight.w800,
                               color: AppTheme.white,
                             ),
@@ -1505,9 +1505,9 @@ class _ClosingCta extends StatelessWidget {
                             'Explore strategic partnership, enterprise collaboration or investment discussions with MCKTECHNICA.',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 14.5,
+                              fontSize: 18,
                               color: Color(0xFFBAC7D5),
-                              height: 1.5,
+                              height: 1.55,
                             ),
                           ),
                         ],
@@ -1547,7 +1547,7 @@ class _ClosingCta extends StatelessWidget {
                 'Discuss This Initiative',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 14,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.2,

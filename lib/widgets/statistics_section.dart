@@ -64,17 +64,11 @@ class StatisticsSection extends StatelessWidget {
         ),
         padding: EdgeInsets.symmetric(
           vertical:   isMobile ? 24 : 36,
-          horizontal: isMobile ? 0  : 48,
+          horizontal: isMobile ? 0  : 40,
         ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-            child: isMobile
-                ? _MobileStrip(stats: _stats)
-                : _DesktopStrip(stats: _stats),
-          ),
-        ),
+        child: isMobile
+            ? _MobileStrip(stats: _stats)
+            : _DesktopStrip(stats: _stats),
       ),
     );
   }

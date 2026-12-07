@@ -118,19 +118,13 @@ class TechnologySection extends StatelessWidget {
                   ),
                 ),
 
-                // ── 3. Content — right-aligned column over the image ────
-                Center(
-                  child: ConstrainedBox(
-                    constraints:
-                        const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 48,
-                        vertical: 56,
-                      ),
-                      child: _DesktopRow(techs: _techs),
-                    ),
+                // ── 3. Content — right column over full-bleed background ──
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: w < AppTheme.tabletBreakpoint ? 32 : 40,
+                    vertical: 56,
                   ),
+                  child: _DesktopRow(techs: _techs),
                 ),
               ],
             ),
@@ -152,11 +146,11 @@ class _DesktopRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // Left spacer — lets the chip art breathe
-        const Expanded(flex: 38, child: SizedBox()),
-        // Right content column
+        // Left spacer — lets the chip art breathe on the left
+        const Expanded(flex: 32, child: SizedBox()),
+        // Right content column spanning cleanly to the right margin
         Expanded(
-          flex: 62,
+          flex: 68,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 28),
             child: _TechContent(techs: techs),
@@ -209,17 +203,36 @@ class _TechContent extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        Text(
-          'Exploring Technologies That\nShape What Comes Next.',
-          style: TextStyle(
-            fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 25 : 42,
-            fontWeight: FontWeight.w800,
-            color: AppTheme.white,
-            height: 1.18,
-            letterSpacing: -0.3,
+        if (isMobile)
+          const Text(
+            'Exploring Technologies That\nShape What Comes Next.',
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: 25,
+              fontWeight: FontWeight.w800,
+              color: AppTheme.white,
+              height: 1.18,
+              letterSpacing: -0.3,
+            ),
+          )
+        else
+          const FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Exploring Technologies That Shape What Comes Next.',
+              maxLines: 1,
+              softWrap: false,
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: 40,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.white,
+                height: 1.18,
+                letterSpacing: -0.3,
+              ),
+            ),
           ),
-        ),
 
         const SizedBox(height: 16),
 
@@ -320,10 +333,21 @@ class _TechItemsRow extends StatelessWidget {
       );
     }
 
-    return Wrap(
-      spacing: 28,
-      runSpacing: 20,
-      children: techs.map((t) => _TechItem(tech: t)).toList(),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 560) {
+          return Wrap(
+            spacing: 24,
+            runSpacing: 20,
+            children: techs.map((t) => _TechItem(tech: t)).toList(),
+          );
+        }
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: techs.map((t) => _TechItem(tech: t)).toList(),
+        );
+      },
     );
   }
 }

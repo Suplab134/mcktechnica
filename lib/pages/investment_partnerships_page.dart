@@ -313,7 +313,7 @@ class _InvestmentHero extends StatelessWidget {
                                   'INVESTMENT & PARTNERSHIPS',
                                   style: TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 12.5,
+                                    fontSize: 14.5,
                                     fontWeight: FontWeight.w700,
                                     color: AppTheme.orange,
                                     letterSpacing: 1.8,
@@ -329,7 +329,7 @@ class _InvestmentHero extends StatelessWidget {
                               text: const TextSpan(
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 48,
+                                  fontSize: 56,
                                   fontWeight: FontWeight.w800,
                                   color: AppTheme.white,
                                   height: 1.15,
@@ -345,18 +345,18 @@ class _InvestmentHero extends StatelessWidget {
                               ),
                             ),
 
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 18),
 
                             // Subtitle
                             ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 580),
+                              constraints: const BoxConstraints(maxWidth: 680),
                               child: const Text(
                                 'Collaborate with MCKTECHNICA to develop scalable businesses, '
                                 'create long-term value and unlock opportunities across multiple '
                                 'high-growth sectors.',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 16.5,
+                                  fontSize: 19.5,
                                   color: Color(0xFFC4D2E4),
                                   height: 1.6,
                                 ),
@@ -463,7 +463,7 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
                   widget.label,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 12.5 : 14.5,
+                    fontSize: isMobile ? 12.5 : 15.5,
                     fontWeight: FontWeight.w700,
                     color: primary
                         ? AppTheme.white
@@ -554,11 +554,11 @@ class _WhyPartnerHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'OUR VALUE PROPOSITION',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -567,13 +567,13 @@ class _WhyPartnerHeader extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
-        const Text(
+        Text(
           'Why Invest or\nPartner with Us?',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: AppTheme.isMobile(context) ? 26 : 38,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             height: 1.2,
             letterSpacing: -0.3,
           ),
@@ -666,22 +666,22 @@ class _ValPillarWidget extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           p.title,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: AppTheme.isMobile(context) ? 15 : 18.5,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             height: 1.25,
           ),
         ),
         const SizedBox(height: 6),
         Text(
           p.desc,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 12.5,
-            color: Color(0xFF5A6880),
-            height: 1.5,
+            fontSize: AppTheme.isMobile(context) ? 13 : 15,
+            color: const Color(0xFF5A6880),
+            height: 1.55,
           ),
         ),
       ],
@@ -755,11 +755,11 @@ class _OpportunitiesIntro extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'INVESTMENT OPPORTUNITIES',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -770,11 +770,11 @@ class _OpportunitiesIntro extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
+        Text(
           'Explore Our Business\nInvestment Opportunities',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: AppTheme.isMobile(context) ? 26 : 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             height: 1.2,
@@ -784,13 +784,13 @@ class _OpportunitiesIntro extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        const Text(
+        Text(
           'Be part of a growing ecosystem of digital products and real-world '
           'businesses across high-potential sectors.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
-            color: Color(0xFFBAC7D5),
+            fontSize: AppTheme.isMobile(context) ? 14 : 18,
+            color: const Color(0xFFBAC7D5),
             height: 1.6,
           ),
         ),
@@ -817,19 +817,19 @@ class _OpportunitiesIntro extends StatelessWidget {
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   Text(
                     'View Investment Opportunities',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 13.5,
+                      fontSize: AppTheme.isMobile(context) ? 13.5 : 15.5,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.white,
                       letterSpacing: 0.2,
                     ),
                   ),
-                  SizedBox(width: 8),
-                  Icon(Icons.chevron_right_rounded, color: AppTheme.white, size: 18),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.chevron_right_rounded, color: AppTheme.white, size: 18),
                 ],
               ),
             ),
@@ -1030,9 +1030,9 @@ class _OpportunityCardState extends State<_OpportunityCard> {
                             widget.item.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 13,
+                              fontSize: AppTheme.isMobile(context) ? 13.5 : 16,
                               fontWeight: FontWeight.w700,
                               color: AppTheme.white,
                             ),
@@ -1045,10 +1045,10 @@ class _OpportunityCardState extends State<_OpportunityCard> {
                       widget.item.subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 10.5,
-                        color: Color(0xFF90A3BF),
+                        fontSize: AppTheme.isMobile(context) ? 11.5 : 13.5,
+                        color: const Color(0xFF90A3BF),
                         height: 1.35,
                       ),
                     ),
@@ -1129,11 +1129,11 @@ class _PartnershipHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'PARTNERSHIP OPPORTUNITIES',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -1144,13 +1144,13 @@ class _PartnershipHeader extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
+        Text(
           'Collaborate for\nGreater Impact',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: AppTheme.isMobile(context) ? 26 : 38,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             height: 1.2,
             letterSpacing: -0.3,
           ),
@@ -1158,13 +1158,13 @@ class _PartnershipHeader extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        const Text(
+        Text(
           'We welcome strategic partnerships across technology, market expansion, '
           'operations and ecosystem development.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
-            color: Color(0xFF5A6880),
+            fontSize: AppTheme.isMobile(context) ? 14 : 18,
+            color: const Color(0xFF5A6880),
             height: 1.6,
           ),
         ),
@@ -1443,11 +1443,11 @@ class _ProcessHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'OUR INVESTMENT & PARTNERSHIP PROCESS',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -1458,11 +1458,11 @@ class _ProcessHeader extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
+        Text(
           'A Simple and Structured Approach',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 26,
+            fontSize: AppTheme.isMobile(context) ? 26 : 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             height: 1.2,
@@ -1472,13 +1472,13 @@ class _ProcessHeader extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
+        Text(
           'A transparent, collaborative and focused process to evaluate '
           'opportunities and build long-term partnerships.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
-            color: Color(0xFFBAC7D5),
+            fontSize: AppTheme.isMobile(context) ? 14 : 18,
+            color: const Color(0xFFBAC7D5),
             height: 1.6,
           ),
         ),
@@ -1655,9 +1655,9 @@ class _ProcessStepCardState extends State<_ProcessStepCard> {
                 const SizedBox(height: 12),
                 Text(
                   '${widget.step.number}. ${widget.step.title}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 14.5,
+                    fontSize: AppTheme.isMobile(context) ? 15 : 18.5,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.white,
                   ),
@@ -1667,11 +1667,11 @@ class _ProcessStepCardState extends State<_ProcessStepCard> {
             const SizedBox(height: 10),
             Text(
               widget.step.desc,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 12,
-                color: Color(0xFF90A3BF),
-                height: 1.45,
+                fontSize: AppTheme.isMobile(context) ? 12.5 : 15,
+                color: const Color(0xFF90A3BF),
+                height: 1.5,
               ),
             ),
           ],
@@ -1768,14 +1768,14 @@ class _LetsBuildTogetherBanner extends StatelessWidget {
                             'Let\'s Build\nTogether',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 30,
+                              fontSize: 38,
                               fontWeight: FontWeight.w800,
                               color: AppTheme.white,
                               height: 1.15,
                             ),
                           ),
                           Container(
-                            height: 48,
+                            height: 54,
                             width: 1,
                             color: const Color(0xFF2C3E5A),
                             margin: const EdgeInsets.symmetric(horizontal: 32),
@@ -1786,7 +1786,7 @@ class _LetsBuildTogetherBanner extends StatelessWidget {
                               'collaborator or ecosystem enabler, we invite you to connect with us.',
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 14,
+                                fontSize: 18,
                                 color: Color(0xFFBAC7D5),
                                 height: 1.55,
                               ),
@@ -1827,19 +1827,19 @@ class _EnquiryCtaButton extends StatelessWidget {
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               Text(
                 'Submit an Enquiry',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 14,
+                  fontSize: AppTheme.isMobile(context) ? 13.5 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.2,
                 ),
               ),
-              SizedBox(width: 10),
-              Icon(Icons.send_rounded, color: AppTheme.white, size: 16),
+              const SizedBox(width: 10),
+              const Icon(Icons.send_rounded, color: AppTheme.white, size: 16),
             ],
           ),
         ),

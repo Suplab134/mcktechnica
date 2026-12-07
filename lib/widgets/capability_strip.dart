@@ -29,20 +29,19 @@ class CapabilityStrip extends StatelessWidget {
     return Container(
       width: double.infinity,
       color: const Color(0xFF071120),
-      child: Center(
-        child: ConstrainedBox(
-          constraints:
-              const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final w = constraints.maxWidth;
-              final isMobile = w < AppTheme.mobileBreakpoint;
-              return isMobile
-                  ? _MobileStrip(items: _items)
-                  : _DesktopStrip(items: _items, availableW: w);
-            },
-          ),
-        ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          final isMobile = w < AppTheme.mobileBreakpoint;
+          return isMobile
+              ? _MobileStrip(items: _items)
+              : Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: w < AppTheme.tabletBreakpoint ? 16 : 24,
+                  ),
+                  child: _DesktopStrip(items: _items, availableW: w),
+                );
+        },
       ),
     );
   }

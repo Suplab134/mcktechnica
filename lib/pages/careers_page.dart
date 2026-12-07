@@ -126,9 +126,9 @@ class _Eyebrow extends StatelessWidget {
         const SizedBox(width: 10),
         Text(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 11,
+            fontSize: AppTheme.isMobile(context) ? 11.5 : 14.5,
             fontWeight: FontWeight.w700,
             color: AppTheme.orange,
             letterSpacing: 2.0,
@@ -193,9 +193,9 @@ class _OrangeButtonState extends State<_OrangeButton> {
             children: [
               Text(
                 widget.label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
+                  fontSize: isMobile ? 13.5 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.2,
@@ -262,9 +262,9 @@ class _OutlineButtonState extends State<_OutlineButton> {
             children: [
               Text(
                 widget.label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
+                  fontSize: isMobile ? 13.5 : 15.5,
                   fontWeight: FontWeight.w600,
                   color: AppTheme.white,
                   letterSpacing: 0.2,
@@ -420,7 +420,7 @@ class _HeroText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double fs = isMobile ? 29 : 50;
+    final double fs = isMobile ? 29 : 56;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -445,10 +445,10 @@ class _HeroText extends StatelessWidget {
           'businesses and solutions for a more connected and inclusive future.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14 : 16.5,
+            fontSize: isMobile ? 14 : 19.5,
             fontWeight: FontWeight.w400,
             color: const Color(0xFFC4D2E4),
-            height: 1.65,
+            height: 1.6,
           ),
         ),
         SizedBox(height: isMobile ? 22 : 32),
@@ -525,7 +525,7 @@ class _PeopleStrengthDesktop extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         SizedBox(
-          width: isTablet ? 240 : 320,
+          width: isTablet ? 270 : 380,
           child: const _PeopleText(),
         ),
         const SizedBox(width: 48),
@@ -573,33 +573,35 @@ class _PeopleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
-      children: const [
-        _Eyebrow('OUR PEOPLE'),
-        SizedBox(height: 14),
+      children: [
+        const _Eyebrow('OUR PEOPLE'),
+        const SizedBox(height: 14),
         Text(
           'Build. Innovate.\nGrow. Together.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 28,
+            fontSize: isMobile ? 28 : 38,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0A1628),
+            color: const Color(0xFF0A1628),
             height: 1.2,
             letterSpacing: -0.3,
           ),
         ),
-        SizedBox(height: 14),
+        const SizedBox(height: 14),
         Text(
           'At MCKTECHNICA, we bring together passionate people, bold ideas and real-world execution. '
           'Here, you will work on impactful products, solve meaningful problems and grow your career '
           'in a dynamic, multi-business ecosystem.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13.5,
-            color: Color(0xFF4A5568),
-            height: 1.7,
+            fontSize: isMobile ? 14 : 17.5,
+            color: const Color(0xFF4A5568),
+            height: 1.65,
           ),
         ),
       ],
@@ -624,9 +626,11 @@ class _HighlightCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(isMobile ? 20 : 24),
       decoration: BoxDecoration(
         color: const Color(0xFFF8F9FA),
         borderRadius: BorderRadius.circular(12),
@@ -637,31 +641,31 @@ class _HighlightCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 40, height: 40,
+            width: 44, height: 44,
             decoration: BoxDecoration(
               color: AppTheme.orange.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(h.icon, color: AppTheme.orange, size: 20),
+            child: Icon(h.icon, color: AppTheme.orange, size: 22),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           Text(
             h.label,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 14,
+              fontSize: isMobile ? 14.5 : 18,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0A1628),
+              color: const Color(0xFF0A1628),
             ),
           ),
           const SizedBox(height: 6),
           Text(
             h.desc,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 12.5,
-              color: Color(0xFF5A6880),
-              height: 1.5,
+              fontSize: isMobile ? 12.5 : 15,
+              color: const Color(0xFF5A6880),
+              height: 1.55,
             ),
           ),
         ],
@@ -776,13 +780,14 @@ class _WhyJoinHeading extends StatelessWidget {
   const _WhyJoinHeading();
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    final isMobile = AppTheme.isMobile(context);
+    return Text(
       'More Than a Job —\nA Long-Term Journey.',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 28,
+        fontSize: isMobile ? 28 : 40,
         fontWeight: FontWeight.w800,
-        color: Color(0xFF0A1628),
+        color: const Color(0xFF0A1628),
         height: 1.2,
         letterSpacing: -0.3,
       ),
@@ -794,13 +799,14 @@ class _WhyJoinDesc extends StatelessWidget {
   const _WhyJoinDesc();
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    final isMobile = AppTheme.isMobile(context);
+    return Text(
       'We offer a purpose-driven work environment where you can learn, '
       'innovate, collaborate and build a meaningful career.',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 14,
-        color: Color(0xFF5A6880),
+        fontSize: isMobile ? 14 : 18,
+        color: const Color(0xFF5A6880),
         height: 1.65,
       ),
     );
@@ -935,7 +941,7 @@ class _BenefitCardState extends State<_BenefitCard> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: compact ? 13 : 14.5,
+                fontSize: compact ? 13.5 : 17.5,
                 fontWeight: FontWeight.w700,
                 color: const Color(0xFF0A1628),
                 height: 1.25,
@@ -949,9 +955,9 @@ class _BenefitCardState extends State<_BenefitCard> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: compact ? 11 : 12.5,
+                  fontSize: compact ? 11.5 : 14.5,
                   color: const Color(0xFF5A6880),
-                  height: 1.4,
+                  height: 1.45,
                 ),
               ),
             ),
@@ -1060,32 +1066,33 @@ class _CultureText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         const _Eyebrow('OUR CULTURE'),
         const SizedBox(height: 14),
-        const Text(
+        Text(
           'A Culture of Innovation,\nOwnership and Impact.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 26,
+            fontSize: isMobile ? 26 : 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             height: 1.2,
             letterSpacing: -0.3,
           ),
         ),
-        const SizedBox(height: 12),
-        const Text(
+        const SizedBox(height: 14),
+        Text(
           'We believe in trust, transparency and empowerment. Our culture '
           'encourages creative thinking, accountability and a shared commitment '
           'to long-term value creation.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13.5,
-            color: Color(0xFF8898B2),
+            fontSize: isMobile ? 14 : 18,
+            color: const Color(0xFF8898B2),
             height: 1.65,
           ),
         ),
@@ -1120,9 +1127,9 @@ class _PillarChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: AppTheme.fontFamily,
-          fontSize: 12,
+          fontSize: AppTheme.isMobile(context) ? 12 : 14,
           fontWeight: FontWeight.w600,
           color: AppTheme.orange,
         ),
@@ -1306,13 +1313,14 @@ class _DeptHeading extends StatelessWidget {
   const _DeptHeading();
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    final isMobile = AppTheme.isMobile(context);
+    return Text(
       'Explore Career\nOpportunities',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 28,
+        fontSize: isMobile ? 28 : 40,
         fontWeight: FontWeight.w800,
-        color: Color(0xFF0A1628),
+        color: const Color(0xFF0A1628),
         height: 1.2,
         letterSpacing: -0.3,
       ),
@@ -1324,13 +1332,14 @@ class _DeptSubheading extends StatelessWidget {
   const _DeptSubheading();
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    final isMobile = AppTheme.isMobile(context);
+    return Text(
       'We are growing across multiple business functions. '
       'Find the department that matches your skills and ambitions.',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 13.5,
-        color: Color(0xFF5A6880),
+        fontSize: isMobile ? 14 : 18,
+        color: const Color(0xFF5A6880),
         height: 1.65,
       ),
     );
@@ -1405,19 +1414,19 @@ class _DeptCardState extends State<_DeptCard> {
                     widget.dept.title,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 13,
+                      fontSize: AppTheme.isMobile(context) ? 13.5 : 16.5,
                       fontWeight: FontWeight.w700,
                       color: _hov ? AppTheme.white : const Color(0xFF0A1628),
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   Text(
                     widget.dept.desc,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11.5,
+                      fontSize: AppTheme.isMobile(context) ? 12 : 14,
                       color: _hov ? const Color(0xFF8898B2) : const Color(0xFF5A6880),
-                      height: 1.4,
+                      height: 1.45,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -1427,7 +1436,7 @@ class _DeptCardState extends State<_DeptCard> {
                         'View Opportunities',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 11.5,
+                          fontSize: AppTheme.isMobile(context) ? 12 : 13.5,
                           fontWeight: FontWeight.w600,
                           color: AppTheme.orange,
                         ),
@@ -1532,27 +1541,27 @@ class _HiringProcess extends StatelessWidget {
               children: [
                 const _Eyebrow('HOW WE HIRE'),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'A Simple and Transparent\nApplication Process.',
                   textAlign: TextAlign.start,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 28,
+                    fontSize: isMobile ? 28 : 40,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0A1628),
+                    color: const Color(0xFF0A1628),
                     height: 1.2,
                     letterSpacing: -0.3,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 640),
-                  child: const Text(
+                  constraints: const BoxConstraints(maxWidth: 720),
+                  child: Text(
                     'Our structured four-stage evaluation process ensures transparency, mutual alignment, and a seamless candidate experience.',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 14,
-                      color: Color(0xFF5A6880),
+                      fontSize: isMobile ? 14 : 18,
+                      color: const Color(0xFF5A6880),
                       height: 1.6,
                     ),
                   ),
@@ -1772,11 +1781,11 @@ class _StepCardState extends State<_StepCard> {
             // Step Title
             Text(
               widget.step.title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 18,
+                fontSize: AppTheme.isMobile(context) ? 17 : 20,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0A1628),
+                color: const Color(0xFF0A1628),
                 letterSpacing: -0.2,
               ),
             ),
@@ -1786,10 +1795,10 @@ class _StepCardState extends State<_StepCard> {
             // Step Description
             Text(
               widget.step.desc,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 13,
-                color: Color(0xFF5A6880),
+                fontSize: AppTheme.isMobile(context) ? 13 : 15,
+                color: const Color(0xFF5A6880),
                 height: 1.55,
               ),
             ),
@@ -1908,7 +1917,7 @@ class _CTADesktop extends StatelessWidget {
             'Ready to Create\nReal Impact?',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 32,
+              fontSize: 38,
               fontWeight: FontWeight.w800,
               color: AppTheme.white,
               height: 1.2,
@@ -1924,7 +1933,7 @@ class _CTADesktop extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 15,
+              fontSize: 18,
               fontWeight: FontWeight.w400,
               color: Color(0xFFD0D8E4),
               height: 1.65,
