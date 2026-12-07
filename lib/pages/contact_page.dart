@@ -649,8 +649,8 @@ class _QuickTileState extends State<_QuickTile> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: AppTheme.isMobile(context) ? 40 : 48,
+              height: AppTheme.isMobile(context) ? 40 : 48,
               decoration: BoxDecoration(
                 color: _hov
                     ? AppTheme.orange.withValues(alpha: 0.12)
@@ -661,7 +661,7 @@ class _QuickTileState extends State<_QuickTile> {
                 child: FaIcon(
                   widget.option.faIcon,
                   color: _hov ? AppTheme.orange : const Color(0xFF5A6880),
-                  size: 17,
+                  size: AppTheme.isMobile(context) ? 17 : 22,
                 ),
               ),
             ),
@@ -889,13 +889,13 @@ class _OfficeDetailRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 36,
-          height: 36,
+          width: AppTheme.isMobile(context) ? 36 : 44,
+          height: AppTheme.isMobile(context) ? 36 : 44,
           decoration: BoxDecoration(
             color: AppTheme.orange.withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, color: AppTheme.orange, size: 18),
+          child: Icon(icon, color: AppTheme.orange, size: AppTheme.isMobile(context) ? 18 : 22),
         ),
         const SizedBox(width: 14),
         Expanded(
@@ -1798,7 +1798,7 @@ class _CategoryCardState extends State<_CategoryCard> {
             children: [
               Icon(
                 widget.type.icon,
-                size: 28,
+                size: AppTheme.isMobile(context) ? 28 : 36,
                 color: _hov ? AppTheme.white : AppTheme.orange,
               ),
               const SizedBox(height: 10),

@@ -662,7 +662,7 @@ class _ValPillarWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(p.icon, color: AppTheme.orange, size: 36),
+        Icon(p.icon, color: AppTheme.orange, size: AppTheme.isMobile(context) ? 36 : 44),
         const SizedBox(height: 14),
         Text(
           p.title,
@@ -1270,8 +1270,8 @@ class _PartnerPillCardState extends State<_PartnerPillCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         width: widget.width,
-        height: 130,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+        height: AppTheme.isMobile(context) ? 130 : 156,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         decoration: BoxDecoration(
           color: AppTheme.white,
           borderRadius: BorderRadius.circular(12),
@@ -1301,18 +1301,18 @@ class _PartnerPillCardState extends State<_PartnerPillCard> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(widget.item.icon, color: AppTheme.orange, size: 30),
-            const SizedBox(height: 10),
+            Icon(widget.item.icon, color: AppTheme.orange, size: AppTheme.isMobile(context) ? 30 : 38),
+            const SizedBox(height: 12),
             Text(
               widget.item.title,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 12,
+                fontSize: AppTheme.isMobile(context) ? 12.5 : 15,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0A1628),
+                color: const Color(0xFF0A1628),
                 height: 1.25,
               ),
             ),
@@ -1651,7 +1651,7 @@ class _ProcessStepCardState extends State<_ProcessStepCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(widget.step.icon, color: AppTheme.orange, size: 24),
+                Icon(widget.step.icon, color: AppTheme.orange, size: AppTheme.isMobile(context) ? 24 : 32),
                 const SizedBox(height: 12),
                 Text(
                   '${widget.step.number}. ${widget.step.title}',

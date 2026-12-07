@@ -641,12 +641,12 @@ class _HighlightCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 44, height: 44,
+            width: isMobile ? 44 : 54, height: isMobile ? 44 : 54,
             decoration: BoxDecoration(
               color: AppTheme.orange.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(h.icon, color: AppTheme.orange, size: 22),
+            child: Icon(h.icon, color: AppTheme.orange, size: isMobile ? 22 : 28),
           ),
           const SizedBox(height: 14),
           Text(
@@ -828,20 +828,38 @@ class _BenefitsGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final w = constraints.maxWidth;
+        if (w >= 1050) {
+          // Large desktop: 6 uniform-height cards in a single row
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: benefits.asMap().entries.map((e) {
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      right: e.key < benefits.length - 1 ? 16 : 0,
+                    ),
+                    child: _BenefitCard(
+                      b: e.value,
+                      isCompact: false,
+                      stretchHeight: true,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          );
+        }
+
         final int cols;
         final double spacing;
         final double aspectRatio;
 
-        if (w >= 1050) {
-          // Large desktop: 6 compact square cards in a single row
-          cols = 6;
-          spacing = 14;
-          aspectRatio = 1.0;
-        } else if (w >= 650) {
+        if (w >= 650) {
           // Tablet / medium desktop: 3 square cards x 2 rows
           cols = 3;
           spacing = 16;
-          aspectRatio = 1.0;
+          aspectRatio = 1.05;
         } else {
           // Mobile: 2 cards x 3 rows (or 1 on very narrow screen < 340)
           cols = w < 340 ? 1 : 2;
@@ -862,7 +880,7 @@ class _BenefitsGrid extends StatelessWidget {
           itemBuilder: (context, index) {
             return _BenefitCard(
               b: benefits[index],
-              isCompact: cols == 6 || cols == 2,
+              isCompact: cols == 2,
             );
           },
         );
@@ -875,9 +893,11 @@ class _BenefitCard extends StatefulWidget {
   const _BenefitCard({
     required this.b,
     this.isCompact = false,
+    this.stretchHeight = false,
   });
   final _Benefit b;
   final bool isCompact;
+  final bool stretchHeight;
 
   @override
   State<_BenefitCard> createState() => _BenefitCardState();
@@ -895,10 +915,10 @@ class _BenefitCardState extends State<_BenefitCard> {
       onExit:  (_) => setState(() => _hov = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        padding: EdgeInsets.all(compact ? 14 : 18),
+        padding: EdgeInsets.all(compact ? 14 : 22),
         decoration: BoxDecoration(
           color: AppTheme.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: _hov ? AppTheme.orange.withValues(alpha: 0.4) : const Color(0xFFE2E8F0),
             width: 1.5,
@@ -917,48 +937,46 @@ class _BenefitCardState extends State<_BenefitCard> {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisSize: widget.stretchHeight ? MainAxisSize.max : MainAxisSize.min,
           children: [
             Container(
-              width: compact ? 36 : 42,
-              height: compact ? 36 : 42,
+              width: compact ? 42 : 56,
+              height: compact ? 42 : 56,
               decoration: BoxDecoration(
                 color: _hov
                     ? AppTheme.orange.withValues(alpha: 0.14)
                     : AppTheme.orange.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                 widget.b.icon,
                 color: AppTheme.orange,
-                size: compact ? 18 : 22,
+                size: compact ? 22 : 30,
               ),
             ),
-            SizedBox(height: compact ? 10 : 12),
+            SizedBox(height: compact ? 12 : 18),
             Text(
               widget.b.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: compact ? 13.5 : 17.5,
+                fontSize: compact ? 14 : 18.5,
                 fontWeight: FontWeight.w700,
                 color: const Color(0xFF0A1628),
                 height: 1.25,
               ),
             ),
-            SizedBox(height: compact ? 4 : 6),
-            Expanded(
-              child: Text(
-                widget.b.desc,
-                maxLines: compact ? 3 : 4,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: compact ? 11.5 : 14.5,
-                  color: const Color(0xFF5A6880),
-                  height: 1.45,
-                ),
+            SizedBox(height: compact ? 6 : 8),
+            Text(
+              widget.b.desc,
+              maxLines: compact ? 3 : 5,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: compact ? 12 : 15,
+                color: const Color(0xFF5A6880),
+                height: 1.5,
               ),
             ),
           ],
@@ -1749,7 +1767,7 @@ class _StepCardState extends State<_StepCard> {
                     'STEP ${widget.step.number}',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11,
+                      fontSize: AppTheme.isMobile(context) ? 11 : 12.5,
                       fontWeight: FontWeight.w800,
                       color: _hov ? AppTheme.orange : const Color(0xFF475569),
                       letterSpacing: 0.8,
@@ -1759,8 +1777,8 @@ class _StepCardState extends State<_StepCard> {
                 // Icon Container
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
-                  width: 44,
-                  height: 44,
+                  width: AppTheme.isMobile(context) ? 44 : 54,
+                  height: AppTheme.isMobile(context) ? 44 : 54,
                   decoration: BoxDecoration(
                     color: _hov
                         ? AppTheme.orange
@@ -1770,7 +1788,7 @@ class _StepCardState extends State<_StepCard> {
                   child: Icon(
                     widget.step.icon,
                     color: _hov ? AppTheme.white : AppTheme.orange,
-                    size: 20,
+                    size: AppTheme.isMobile(context) ? 20 : 28,
                   ),
                 ),
               ],
@@ -1820,7 +1838,7 @@ class _StepCardState extends State<_StepCard> {
                   isLast ? 'Final Offer' : 'Next Stage',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 11.5,
+                    fontSize: AppTheme.isMobile(context) ? 11.5 : 13.5,
                     fontWeight: FontWeight.w600,
                     color: isLast
                         ? const Color(0xFF16A34A)
