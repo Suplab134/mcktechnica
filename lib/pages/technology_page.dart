@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
@@ -8,25 +7,27 @@ import '../widgets/app_footer.dart';
 // ─── Asset Constants ─────────────────────────────────────────────────────────
 const _kHeroBg = 'assets/images/Connected Earth Global Network.webp';
 const _kAiChipBg = 'assets/images/Futuristic AI Microchip on Circuit Board.webp';
-const _kFintechBg = 'assets/images/Neon Contactless FinTech Smartphone.webp';
 const _kBlockchainBg = 'assets/images/Glowing Blockchain Network Cubes.webp';
-const _kCyberBg = 'assets/images/Neon Cybersecurity Shield and Lock.webp';
 const _kQuantumBg = 'assets/images/Futuristic Quantum Computer Chamber.webp';
-const _kEcosystemGlobeBg = 'assets/images/Connected Earth Global Network.webp';
-const _kSkylineVisionBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
-const _kLightwaveCtaBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kCyberBg = 'assets/images/Neon Cybersecurity Shield and Lock.webp';
+const _kFintechBg = 'assets/images/Neon Contactless FinTech Smartphone.webp';
+const _kRdWorkspaceBg = 'assets/images/Modern Tech Workspace with Plants.webp';
+const _kLightwaveBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kRoadmapBg = 'assets/images/Neon Corporate Growth Pathway.webp';
+const _kImpactBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation Page for MCKTECHNICA.
 ///
-/// Designed to exactly match the official corporate reference mockup:
-///   § 1  Hero Section (Technology & Innovation - Engineering Ideas Into Impact)
-///   § 2  Technology Focus Areas (5 White Cards with Overlapping Icon Badges)
-///   § 3  Our Technology Approach (From Insight to Innovation - 4 Circular Steps)
-///   § 4  Technology Ecosystem (A Connected Ecosystem with Center 3D Digital Globe)
-///   § 5  Innovation & Future Vision (Innovating Today. Transforming Tomorrow.)
-///   § 6  Closing CTA (Let's Build the Future Together - Contact Us)
-///   § 7  AppFooter
+/// Matches the 7-band corporate design mockup:
+///   § 1 Hero Banner ("Technology & Innovation" + dual CTA buttons)
+///   § 2 Our Technology Vision (White 2-column vision statement + 4 pillars)
+///   § 3 Core Technology Pillars (5 dark visual cards in a row)
+///   § 4 Research & Development Focus (White 3-column R&D + image + Innovation Areas)
+///   § 5 A Connected Innovation Ecosystem (Dark wave strip + 7 capabilities)
+///   § 6 Our Technology Roadmap (Pathway background + 3 phased horizon banners)
+///   § 7 The Impact We Create ("Sustainable & Inclusive Future" + Partner With Us)
+///   § 8 AppFooter
 // ─────────────────────────────────────────────────────────────────────────────
 class TechnologyPage extends StatefulWidget {
   const TechnologyPage({super.key});
@@ -36,11 +37,10 @@ class TechnologyPage extends StatefulWidget {
 }
 
 class _TechnologyPageState extends State<TechnologyPage> {
-  final _focusAreasKey = GlobalKey();
-  final _approachKey = GlobalKey();
-  final _visionKey = GlobalKey();
+  final _pillarsKey = GlobalKey();
+  final _rdKey = GlobalKey();
 
-  void _scrollToKey(GlobalKey key) {
+  void _scrollTo(GlobalKey key) {
     final ctx = key.currentContext;
     if (ctx != null) {
       Scrollable.ensureVisible(
@@ -57,7 +57,6 @@ class _TechnologyPageState extends State<TechnologyPage> {
       backgroundColor: const Color(0xFF060F1E),
       body: CustomScrollView(
         slivers: [
-          // Pinned persistent header
           SliverPersistentHeader(
             pinned: true,
             delegate: _HeaderDelegate(
@@ -65,42 +64,45 @@ class _TechnologyPageState extends State<TechnologyPage> {
             ),
           ),
 
-          // § 1 Hero Section
+          // § 1 Hero Banner
           SliverToBoxAdapter(
             child: _TechnologyHero(
-              onExploreInnovations: () => _scrollToKey(_focusAreasKey),
+              onExploreTech: () => _scrollTo(_pillarsKey),
+              onRdFocus: () => _scrollTo(_rdKey),
             ),
           ),
 
-          // § 2 Technology Focus Areas (5 Cards in White Section)
-          SliverToBoxAdapter(
-            child: _TechnologyFocusSection(key: _focusAreasKey),
-          ),
-
-          // § 3 Our Technology Approach (4-Step Process in Deep Navy)
-          SliverToBoxAdapter(
-            child: _TechnologyApproachSection(
-              key: _approachKey,
-              onLearnMore: () => _scrollToKey(_visionKey),
-            ),
-          ),
-
-          // § 4 Connected Technology Ecosystem (Center Digital Globe + 6 Pills)
+          // § 2 Our Technology Vision (White band)
           const SliverToBoxAdapter(
-            child: _TechnologyEcosystemSection(),
+            child: _TechnologyVisionBand(),
           ),
 
-          // § 5 Innovation & Future Vision (Cityscape Skyline + Humanoid AI)
+          // § 3 Core Technology Pillars (Dark 5-card section)
           SliverToBoxAdapter(
-            child: _FutureVisionSection(key: _visionKey),
+            child: _CoreTechnologyPillarsSection(key: _pillarsKey),
           ),
 
-          // § 6 Closing CTA (Let's Build the Future Together)
+          // § 4 Our R&D Focus (White 3-column band)
+          SliverToBoxAdapter(
+            child: _ResearchDevelopmentSection(key: _rdKey),
+          ),
+
+          // § 5 A Connected Innovation Ecosystem (Dark 7-icon strip)
           const SliverToBoxAdapter(
-            child: _ClosingCtaSection(),
+            child: _ConnectedEcosystemSection(),
           ),
 
-          // § 7 Footer
+          // § 6 Our Technology Roadmap (3 phased chevron-banner cards)
+          const SliverToBoxAdapter(
+            child: _TechnologyRoadmapSection(),
+          ),
+
+          // § 7 The Impact We Create ("Partner With Us")
+          const SliverToBoxAdapter(
+            child: _FutureImpactBannerSection(),
+          ),
+
+          // § 8 Footer
           const SliverToBoxAdapter(
             child: AppFooter(),
           ),
@@ -110,7 +112,6 @@ class _TechnologyPageState extends State<TechnologyPage> {
   }
 }
 
-// ─── Pinned Header Delegate ──────────────────────────────────────────────────
 class _HeaderDelegate extends SliverPersistentHeaderDelegate {
   const _HeaderDelegate({required this.child});
   final Widget child;
@@ -135,18 +136,147 @@ class _HeaderDelegate extends SliverPersistentHeaderDelegate {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// § 1  HERO SECTION
+// Shared Eyebrow + Pill Button Helpers
 // ─────────────────────────────────────────────────────────────────────────────
-class _TechnologyHero extends StatelessWidget {
-  const _TechnologyHero({
-    required this.onExploreInnovations,
-  });
-
-  final VoidCallback onExploreInnovations;
+class _Eyebrow extends StatelessWidget {
+  const _Eyebrow(this.text);
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     final isMobile = AppTheme.isMobile(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 24,
+          height: 3,
+          decoration: BoxDecoration(
+            color: AppTheme.orange,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: isMobile ? 11.5 : 14.5,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.orange,
+              letterSpacing: 1.8,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PillButton extends StatefulWidget {
+  const _PillButton({
+    required this.label,
+    required this.onTap,
+    this.primary = true,
+    this.compact = false,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+  final bool compact;
+
+  @override
+  State<_PillButton> createState() => _PillButtonState();
+}
+
+class _PillButtonState extends State<_PillButton> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final compact = widget.compact || AppTheme.isMobile(context);
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 18 : 26,
+            vertical: compact ? 11 : 14,
+          ),
+          decoration: BoxDecoration(
+            color: widget.primary
+                ? (_hovered ? AppTheme.orangeLight : AppTheme.orange)
+                : (_hovered
+                    ? const Color(0xFF162742)
+                    : const Color(0x990A1628)),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: widget.primary
+                  ? Colors.transparent
+                  : (_hovered ? AppTheme.orange : const Color(0xFF4A5D78)),
+              width: 1.5,
+            ),
+            boxShadow: widget.primary
+                ? [
+                    BoxShadow(
+                      color: AppTheme.orange
+                          .withValues(alpha: _hovered ? 0.40 : 0.25),
+                      blurRadius: 14,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : [],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                widget.label,
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: compact ? 13 : 15.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.white,
+                  letterSpacing: 0.2,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_ios_rounded,
+                color: AppTheme.white,
+                size: compact ? 13 : 14,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 1  HERO BANNER
+// ─────────────────────────────────────────────────────────────────────────────
+class _TechnologyHero extends StatelessWidget {
+  const _TechnologyHero({
+    required this.onExploreTech,
+    required this.onRdFocus,
+  });
+
+  final VoidCallback onExploreTech;
+  final VoidCallback onRdFocus;
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    final isTablet = AppTheme.isTablet(context);
 
     if (isMobile) {
       return Container(
@@ -187,89 +317,7 @@ class _TechnologyHero extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 10,
-                    runSpacing: 4,
-                    children: [
-                      Container(
-                        width: 24,
-                        height: 3,
-                        decoration: BoxDecoration(
-                          color: AppTheme.orange,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                      const Text(
-                        'TECHNOLOGY & INNOVATION',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.orange,
-                          letterSpacing: 1.8,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  RichText(
-                    text: const TextSpan(
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 30,
-                        fontWeight: FontWeight.w800,
-                        height: 1.12,
-                        letterSpacing: -0.5,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: 'Technology &\n',
-                          style: TextStyle(color: AppTheme.white),
-                        ),
-                        TextSpan(
-                          text: 'Innovation',
-                          style: TextStyle(color: AppTheme.orange),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Engineering Ideas Into Impact.',
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.white,
-                      letterSpacing: -0.2,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Leveraging cutting-edge technologies to create smarter solutions, '
-                    'drive digital transformation, and build a more connected future.',
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: 14,
-                      color: Color(0xFFC4D2E4),
-                      height: 1.6,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  _PillButton(
-                    label: 'Explore Our Innovations',
-                    primary: true,
-                    compact: true,
-                    icon: Icons.arrow_forward_ios_rounded,
-                    onTap: onExploreInnovations,
-                  ),
-                ],
-              ),
+              child: _buildCopyColumn(isMobile: true),
             ),
           ],
         ),
@@ -283,7 +331,6 @@ class _TechnologyHero extends StatelessWidget {
         child: Stack(
           fit: StackFit.loose,
           children: [
-            // Background graphic: Digital global network
             Positioned.fill(
               child: Image.asset(
                 _kHeroBg,
@@ -293,131 +340,33 @@ class _TechnologyHero extends StatelessWidget {
                     Container(color: const Color(0xFF071426)),
               ),
             ),
-
-            // Multi-layer dark navy overlay with orange glow accent
             Positioned.fill(
               child: Container(
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
-                    stops: [0.0, 0.42, 0.82, 1.0],
+                    stops: [0.0, 0.42, 0.78, 1.0],
                     colors: [
                       Color(0xF9050D19),
-                      Color(0xED050D19),
-                      Color(0x77071324),
-                      Color(0x2A071324),
+                      Color(0xEB050D19),
+                      Color(0x70071324),
+                      Color(0x28071324),
                     ],
                   ),
                 ),
               ),
             ),
-
-            // Left-aligned Hero Content
             Align(
               alignment: Alignment.centerLeft,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 40,
-                  vertical: 64,
+                padding: EdgeInsets.symmetric(
+                  horizontal: isTablet ? 32 : 40,
+                  vertical: 72,
                 ),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 720),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Orange accent dash line + text
-                      Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: 10,
-                        runSpacing: 4,
-                        children: [
-                          Container(
-                            width: 26,
-                            height: 3,
-                            decoration: BoxDecoration(
-                              color: AppTheme.orange,
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                          const Text(
-                            'TECHNOLOGY & INNOVATION',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.orange,
-                              letterSpacing: 1.8,
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 18),
-
-                      // Main Headline: "Technology &" (white) \n "Innovation" (orange)
-                      RichText(
-                        text: const TextSpan(
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 56,
-                            fontWeight: FontWeight.w800,
-                            height: 1.1,
-                            letterSpacing: -0.5,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: 'Technology &\n',
-                              style: TextStyle(color: AppTheme.white),
-                            ),
-                            TextSpan(
-                              text: 'Innovation',
-                              style: TextStyle(color: AppTheme.orange),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      const SizedBox(height: 14),
-
-                      // Subtitle: "Engineering Ideas Into Impact."
-                      const Text(
-                        'Engineering Ideas Into Impact.',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 26,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.white,
-                          letterSpacing: -0.2,
-                        ),
-                      ),
-
-                      const SizedBox(height: 14),
-
-                      // Description matching reference
-                      const Text(
-                        'Leveraging cutting-edge technologies to create smarter solutions, '
-                        'drive digital transformation, and build a more connected future.',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 19,
-                          color: Color(0xFFC4D2E4),
-                          height: 1.6,
-                        ),
-                      ),
-
-                      const SizedBox(height: 28),
-
-                      // Single CTA Button matching reference: "Explore Our Innovations >"
-                      _PillButton(
-                        label: 'Explore Our Innovations',
-                        primary: true,
-                        icon: Icons.arrow_forward_ios_rounded,
-                        onTap: onExploreInnovations,
-                      ),
-                    ],
-                  ),
+                  constraints: const BoxConstraints(maxWidth: 700),
+                  child: _buildCopyColumn(isMobile: false),
                 ),
               ),
             ),
@@ -426,166 +375,400 @@ class _TechnologyHero extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildCopyColumn({required bool isMobile}) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _Eyebrow('TECHNOLOGY & INNOVATION'),
+        const SizedBox(height: 18),
+        RichText(
+          text: TextSpan(
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: isMobile ? 32 : 56,
+              fontWeight: FontWeight.w800,
+              height: 1.1,
+              letterSpacing: -0.5,
+            ),
+            children: const [
+              TextSpan(
+                text: 'Technology &\n',
+                style: TextStyle(color: AppTheme.white),
+              ),
+              TextSpan(
+                text: 'Innovation',
+                style: TextStyle(color: AppTheme.orange),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          'Exploring, developing and applying next-generation technologies '
+          'to create scalable, secure and inclusive digital ecosystems for '
+          'real-world impact.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 14.5 : 19,
+            color: const Color(0xFFC4D2E4),
+            height: 1.6,
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          spacing: 14,
+          runSpacing: 12,
+          children: [
+            _PillButton(
+              label: 'Explore Our Technologies',
+              primary: true,
+              compact: isMobile,
+              onTap: onExploreTech,
+            ),
+            _PillButton(
+              label: 'Our R&D Focus',
+              primary: false,
+              compact: isMobile,
+              onTap: onRdFocus,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// § 2  TECHNOLOGY FOCUS AREAS (5 Cards in White Section)
+// § 2  OUR TECHNOLOGY VISION (White strip: vision copy left + 4 value pillars)
 // ─────────────────────────────────────────────────────────────────────────────
-class _TechnologyFocusSection extends StatelessWidget {
-  const _TechnologyFocusSection({super.key});
+class _TechnologyVisionBand extends StatelessWidget {
+  const _TechnologyVisionBand();
+
+  static const _pillars = [
+    _VisionPillar(
+      icon: Icons.rocket_launch_outlined,
+      label: 'Build\nNext-Gen\nSolutions',
+    ),
+    _VisionPillar(
+      icon: Icons.layers_outlined,
+      label: 'Create\nScalable\nPlatforms',
+    ),
+    _VisionPillar(
+      icon: Icons.groups_outlined,
+      label: 'Drive\nIndustry\nTransformation',
+    ),
+    _VisionPillar(
+      icon: Icons.eco_outlined,
+      label: 'Deliver\nInclusive &\nSustainable Impact',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final isMobile = AppTheme.isMobile(context);
     final isTablet = AppTheme.isTablet(context);
 
-    const cards = [
-      _FocusCardData(
-        title: 'Artificial Intelligence &\nMachine Learning',
-        desc: 'Building intelligent systems that learn, adapt and innovate.',
-        imagePath: _kAiChipBg,
-        icon: Icons.psychology_rounded,
-      ),
-      _FocusCardData(
-        title: 'Financial Technology\n(FinTech)',
-        desc: 'Revolutionizing finance with digital-first solutions.',
-        imagePath: _kFintechBg,
-        icon: Icons.credit_card_rounded,
-      ),
-      _FocusCardData(
-        title: 'Blockchain\nTechnology',
-        desc: 'Building trust through decentralized innovation.',
-        imagePath: _kBlockchainBg,
-        icon: Icons.view_in_ar_rounded,
-      ),
-      _FocusCardData(
-        title: 'Cybersecurity\n',
-        desc: 'Protecting what matters in a connected world.',
-        imagePath: _kCyberBg,
-        icon: Icons.shield_outlined,
-      ),
-      _FocusCardData(
-        title: 'Quantum\nComputing',
-        desc: 'Unlocking unprecedented computing power.',
-        imagePath: _kQuantumBg,
-        icon: Icons.blur_on_rounded,
-      ),
-    ];
-
     return Container(
       width: double.infinity,
-      color: const Color(0xFFFFFFFF),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-        vertical: isMobile ? 56 : 72,
+        horizontal: isMobile ? 20 : (isTablet ? 32 : 40),
+        vertical: isMobile ? 44 : 56,
       ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Orange tag: "TECHNOLOGY FOCUS AREAS"
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 10,
-                runSpacing: 4,
-                children: [
-                  Container(
-                    width: 24,
-                    height: 3,
-                    decoration: BoxDecoration(
-                      color: AppTheme.orange,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  Text(
-                    'TECHNOLOGY FOCUS AREAS',
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: isMobile ? 11.5 : 14.5,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF475569),
-                      letterSpacing: 1.8,
-                    ),
-                  ),
-                ],
-              ),
+      child: isMobile
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildLeftCopy(isMobile: true),
+                const SizedBox(height: 32),
+                _buildMobilePillars(),
+              ],
+            )
+          : isTablet
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildLeftCopy(isMobile: false),
+                    const SizedBox(height: 36),
+                    _buildDesktopPillars(),
+                  ],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(flex: 34, child: _buildLeftCopy(isMobile: false)),
+                    const SizedBox(width: 40),
+                    Expanded(flex: 66, child: _buildDesktopPillars()),
+                  ],
+                ),
+    );
+  }
 
-              const SizedBox(height: 12),
+  Widget _buildLeftCopy({required bool isMobile}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const _Eyebrow('OUR TECHNOLOGY VISION'),
+        const SizedBox(height: 12),
+        Text(
+          'Engineering Innovation\nfor a Better Tomorrow',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 26 : 36,
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFF0A1628),
+            height: 1.18,
+            letterSpacing: -0.3,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          'At MCKTECHNICA, we harness emerging technologies to solve real-world '
+          'problems, create new business opportunities and build sustainable, '
+          'future-ready digital ecosystems for India and beyond.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 14 : 17,
+            color: const Color(0xFF475569),
+            height: 1.6,
+          ),
+        ),
+      ],
+    );
+  }
 
-              // Heading: "Cutting-Edge Technologies for a Smarter Tomorrow"
-              Text(
-                'Cutting-Edge Technologies for a Smarter Tomorrow',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 24 : 40,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFF0A192F),
-                  letterSpacing: -0.3,
+  Widget _buildDesktopPillars() {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: _pillars.asMap().entries.expand((e) {
+          final widgets = <Widget>[];
+          if (e.key > 0) {
+            widgets.add(Container(
+              width: 1,
+              height: 92,
+              color: const Color(0xFFE2E8F0),
+            ));
+          }
+          widgets.add(
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(e.value.icon, color: AppTheme.orange, size: 42),
+                    const SizedBox(height: 14),
+                    Text(
+                      e.value.label,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF0A1628),
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+            ),
+          );
+          return widgets;
+        }).toList(),
+      ),
+    );
+  }
 
-              const SizedBox(height: 44),
-
-              // 5 Technology Cards
-              LayoutBuilder(
-                builder: (ctx, constraints) {
-                  // Desktop (width >= 1050): 5 cards in a single row
-                  if (constraints.maxWidth >= 1050) {
-                    final cardW = (constraints.maxWidth - (4 * 18)) / 5;
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: cards
-                          .map((data) => SizedBox(
-                                width: cardW,
-                                child: _TechFocusCard(data: data),
-                              ))
-                          .toList(),
-                    );
-                  }
-
-                  // Tablet (width between 640 and 1050): Wrap 2 or 3 per row
-                  if (constraints.maxWidth >= 640) {
-                    final cardW = (constraints.maxWidth - (2 * 18)) / 3;
-                    return Center(
-                      child: Wrap(
-                        spacing: 18,
-                        runSpacing: 24,
-                        alignment: WrapAlignment.center,
-                        children: cards
-                            .map((data) => SizedBox(
-                                  width: cardW,
-                                  child: _TechFocusCard(data: data),
-                                ))
-                            .toList(),
-                      ),
-                    );
-                  }
-
-                  // Mobile (< 640): Single column
-                  return Column(
-                    children: cards
-                        .map((data) => Padding(
-                              padding: const EdgeInsets.only(bottom: 24),
-                              child: _TechFocusCard(data: data),
-                            ))
-                        .toList(),
-                  );
-                },
+  Widget _buildMobilePillars() {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: _pillars.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 1.15,
+      ),
+      itemBuilder: (ctx, i) {
+        final p = _pillars[i];
+        return Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(p.icon, color: AppTheme.orange, size: 32),
+              const SizedBox(height: 10),
+              Text(
+                p.label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF0A1628),
+                  height: 1.25,
+                ),
               ),
             ],
           ),
-        ),
+        );
+      },
+    );
+  }
+}
+
+class _VisionPillar {
+  const _VisionPillar({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 3  CORE TECHNOLOGY PILLARS (Dark 5-card section)
+// ─────────────────────────────────────────────────────────────────────────────
+class _CoreTechnologyPillarsSection extends StatelessWidget {
+  const _CoreTechnologyPillarsSection({super.key});
+
+  static const _cards = [
+    _PillarCardData(
+      title: 'Artificial\nIntelligence (AI)',
+      desc:
+          'Intelligent solutions for business automation, customer experience and better decision-making.',
+      imagePath: _kAiChipBg,
+      icon: Icons.psychology_rounded,
+    ),
+    _PillarCardData(
+      title: 'Blockchain',
+      desc:
+          'Secure, transparent and decentralised systems for payments, asset management and trusted data exchange.',
+      imagePath: _kBlockchainBg,
+      icon: Icons.hub_outlined,
+    ),
+    _PillarCardData(
+      title: 'Quantum\nComputing',
+      desc:
+          'Research and exploration in quantum technologies for complex, high-impact use cases.',
+      imagePath: _kQuantumBg,
+      icon: Icons.blur_on_rounded,
+    ),
+    _PillarCardData(
+      title: 'Cybersecurity',
+      desc:
+          'Robust security frameworks to protect data, users and business ecosystems across all platforms.',
+      imagePath: _kCyberBg,
+      icon: Icons.verified_user_outlined,
+    ),
+    _PillarCardData(
+      title: 'Financial\nTechnology (FinTech)',
+      desc:
+          'Innovative digital financial solutions including payments, wallets, settlements and financial inclusion.',
+      imagePath: _kFintechBg,
+      icon: Icons.account_balance_outlined,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final screenW = MediaQuery.of(context).size.width;
+    final isMobile = screenW < AppTheme.mobileBreakpoint;
+    final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1100;
+
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFF071224),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : (isTablet ? 32 : 40),
+        vertical: isMobile ? 48 : 68,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const _Eyebrow('OUR TECHNOLOGY FOCUS'),
+          const SizedBox(height: 12),
+          Text(
+            'Core Technology Pillars',
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: isMobile ? 28 : 40,
+              fontWeight: FontWeight.w800,
+              color: AppTheme.white,
+              letterSpacing: -0.3,
+              height: 1.15,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'Key technology domains that power our products, platforms and business ecosystems.',
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: isMobile ? 14.5 : 18,
+              color: const Color(0xFFB4C4DA),
+              height: 1.55,
+            ),
+          ),
+          const SizedBox(height: 36),
+
+          if (isMobile)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _cards.asMap().entries.map((e) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                      bottom: e.key == _cards.length - 1 ? 0 : 16),
+                  child: _CorePillarCard(data: e.value, isMobile: true),
+                );
+              }).toList(),
+            )
+          else if (isTablet)
+            LayoutBuilder(
+              builder: (ctx, constraints) {
+                final cardW = (constraints.maxWidth - 18) / 2;
+                return Wrap(
+                  spacing: 18,
+                  runSpacing: 18,
+                  children: _cards
+                      .map((c) => SizedBox(
+                            width: cardW,
+                            child: _CorePillarCard(data: c, isMobile: false),
+                          ))
+                      .toList(),
+                );
+              },
+            )
+          else
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: _cards.asMap().entries.map((e) {
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          right: e.key == _cards.length - 1 ? 0 : 16),
+                      child: _CorePillarCard(data: e.value, isMobile: false),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+        ],
       ),
     );
   }
 }
 
-class _FocusCardData {
-  const _FocusCardData({
+class _PillarCardData {
+  const _PillarCardData({
     required this.title,
     required this.desc,
     required this.imagePath,
@@ -598,789 +781,20 @@ class _FocusCardData {
   final IconData icon;
 }
 
-class _TechFocusCard extends StatefulWidget {
-  const _TechFocusCard({required this.data});
-  final _FocusCardData data;
-
-  @override
-  State<_TechFocusCard> createState() => _TechFocusCardState();
-}
-
-class _TechFocusCardState extends State<_TechFocusCard> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
-        transform: Matrix4.translationValues(0, _hovered ? -6 : 0, 0),
-        decoration: BoxDecoration(
-          color: AppTheme.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: _hovered ? AppTheme.orange : const Color(0xFFE2E8F0),
-            width: _hovered ? 1.5 : 1.0,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: _hovered
-                  ? AppTheme.orange.withValues(alpha: 0.16)
-                  : const Color(0x0C000000),
-              blurRadius: _hovered ? 20 : 10,
-              offset: Offset(0, _hovered ? 8 : 4),
-            ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Image Header with Overlapping Icon Badge
-              Stack(
-                clipBehavior: Clip.none,
-                alignment: Alignment.bottomCenter,
-                children: [
-                  // Top graphic image
-                  SizedBox(
-                    height: 125,
-                    width: double.infinity,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.asset(
-                          widget.data.imagePath,
-                          fit: BoxFit.cover,
-                          errorBuilder: (ctx, err, stack) =>
-                              Container(color: const Color(0xFF0F213A)),
-                        ),
-                        // Dark vignette gradient overlay
-                        Container(
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0x1A081528),
-                                Color(0x55081528),
-                                Color(0x88081528),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Floating circular badge overlapping image bottom
-                  Positioned(
-                    bottom: -18,
-                    child: Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: AppTheme.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppTheme.orange,
-                          width: 1.8,
-                        ),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x18000000),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        widget.data.icon,
-                        color: AppTheme.orange,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              // Content body
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 26, 14, 18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    // Title: 2 lines fixed height
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 48),
-                      child: Text(
-                        widget.data.title,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: AppTheme.isMobile(context) ? 14.5 : 17.5,
-                          fontWeight: FontWeight.w700,
-                          color: _hovered
-                              ? AppTheme.orange
-                              : const Color(0xFF0F172A),
-                          height: 1.25,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    // Description: 3 lines fixed height
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 64),
-                      child: Text(
-                        widget.data.desc,
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: AppTheme.isMobile(context) ? 12.5 : 14.5,
-                          color: const Color(0xFF64748B),
-                          height: 1.45,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 14),
-
-                    // Orange circle arrow button matching reference
-                    Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: _hovered
-                            ? AppTheme.orangeLight
-                            : AppTheme.orange,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppTheme.orange
-                                .withValues(alpha: _hovered ? 0.45 : 0.25),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Center(
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          color: AppTheme.white,
-                          size: 15,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// § 3  OUR TECHNOLOGY APPROACH (4-Step Process in Deep Navy)
-// ─────────────────────────────────────────────────────────────────────────────
-class _TechnologyApproachSection extends StatelessWidget {
-  const _TechnologyApproachSection({
-    super.key,
-    required this.onLearnMore,
+class _CorePillarCard extends StatefulWidget {
+  const _CorePillarCard({
+    required this.data,
+    required this.isMobile,
   });
 
-  final VoidCallback onLearnMore;
+  final _PillarCardData data;
+  final bool isMobile;
 
   @override
-  Widget build(BuildContext context) {
-    final isMobile = AppTheme.isMobile(context);
-    final isTablet = AppTheme.isTablet(context);
-
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFF071224),
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-        vertical: isMobile ? 56 : 76,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: LayoutBuilder(
-            builder: (ctx, constraints) {
-              if (constraints.maxWidth < 1080) {
-                // Stacked on tablet/mobile
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildLeftContent(isMobile),
-                    const SizedBox(height: 40),
-                    _buildStepRow(
-                      isMobile: true,
-                      availableWidth: constraints.maxWidth,
-                    ),
-                  ],
-                );
-              }
-
-              // Desktop: 2-Column Split
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(
-                    width: 340,
-                    child: _buildLeftContent(isMobile),
-                  ),
-                  const SizedBox(width: 36),
-                  Expanded(
-                    child: _buildStepRow(isMobile: false),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLeftContent(bool isMobile) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Orange dash + "OUR TECHNOLOGY APPROACH"
-        Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 10,
-          runSpacing: 4,
-          children: [
-            Container(
-              width: 24,
-              height: 3,
-              decoration: BoxDecoration(
-                color: AppTheme.orange,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            Text(
-              'OUR TECHNOLOGY APPROACH',
-              style: TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: isMobile ? 11.5 : 14.5,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.orange,
-                letterSpacing: 1.6,
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 14),
-
-        // Heading: "From Insight to Innovation"
-        Text(
-          'From Insight to Innovation',
-          style: TextStyle(
-            fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 26 : 40,
-            fontWeight: FontWeight.w800,
-            color: AppTheme.white,
-            height: 1.18,
-            letterSpacing: -0.3,
-          ),
-        ),
-
-        const SizedBox(height: 14),
-
-        // Subtitle: "Our structured approach ensures we turn technology opportunities into scalable, impactful solutions."
-        Text(
-          'Our structured approach ensures we turn technology opportunities into scalable, impactful solutions.',
-          style: TextStyle(
-            fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 14 : 17.5,
-            color: const Color(0xFF9FB1C8),
-            height: 1.6,
-          ),
-        ),
-
-        const SizedBox(height: 24),
-
-        // Button: "Learn More >"
-        _PillButton(
-          label: 'Learn More',
-          primary: true,
-          icon: Icons.arrow_forward_ios_rounded,
-          onTap: onLearnMore,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStepRow({required bool isMobile, double? availableWidth}) {
-    const steps = [
-      _ApproachStepData(
-        number: '1',
-        title: 'Research &\nDiscover',
-        desc: 'Identify emerging opportunities and market needs.',
-        icon: Icons.explore_outlined,
-      ),
-      _ApproachStepData(
-        number: '2',
-        title: 'Design &\nEngineer',
-        desc: 'Craft innovative solutions with purpose.',
-        icon: Icons.lightbulb_outline_rounded,
-      ),
-      _ApproachStepData(
-        number: '3',
-        title: 'Develop &\nIntegrate',
-        desc: 'Build and deploy robust technologies.',
-        icon: Icons.code_rounded,
-      ),
-      _ApproachStepData(
-        number: '4',
-        title: 'Innovate &\nImprove',
-        desc: 'Continuously enhance for greater impact.',
-        icon: Icons.trending_up_rounded,
-      ),
-    ];
-
-    if (isMobile) {
-      final width = availableWidth ?? 400.0;
-      if (width >= 580) {
-        // 2x2 grid on tablet
-        final cardW = (width - 24) / 2;
-        return Wrap(
-          spacing: 24,
-          runSpacing: 28,
-          children: steps
-              .map((s) => SizedBox(
-                    width: cardW,
-                    child: _ApproachStepNode(data: s),
-                  ))
-              .toList(),
-        );
-      }
-      return Column(
-        children: steps
-            .map((s) => Padding(
-                  padding: const EdgeInsets.only(bottom: 24),
-                  child: _ApproachStepNode(data: s),
-                ))
-            .toList(),
-      );
-    }
-
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: _ApproachStepNode(data: steps[0])),
-          const _StepArrowConnector(),
-          Expanded(child: _ApproachStepNode(data: steps[1])),
-          const _StepArrowConnector(),
-          Expanded(child: _ApproachStepNode(data: steps[2])),
-          const _StepArrowConnector(),
-          Expanded(child: _ApproachStepNode(data: steps[3])),
-        ],
-      ),
-    );
-  }
+  State<_CorePillarCard> createState() => _CorePillarCardState();
 }
 
-class _ApproachStepData {
-  const _ApproachStepData({
-    required this.number,
-    required this.title,
-    required this.desc,
-    required this.icon,
-  });
-
-  final String number;
-  final String title;
-  final String desc;
-  final IconData icon;
-}
-
-class _ApproachStepNode extends StatefulWidget {
-  const _ApproachStepNode({required this.data});
-  final _ApproachStepData data;
-
-  @override
-  State<_ApproachStepNode> createState() => _ApproachStepNodeState();
-}
-
-class _ApproachStepNodeState extends State<_ApproachStepNode> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // Circular step icon container with orange glowing border
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: 62,
-            height: 62,
-            decoration: BoxDecoration(
-              color: _hovered ? const Color(0xFF142845) : const Color(0xFF0C1D36),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: _hovered ? AppTheme.orangeLight : AppTheme.orange,
-                width: 2.2,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.orange
-                      .withValues(alpha: _hovered ? 0.45 : 0.22),
-                  blurRadius: _hovered ? 14 : 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Icon(
-              widget.data.icon,
-              color: AppTheme.orange,
-              size: 26,
-            ),
-          ),
-
-          const SizedBox(height: 14),
-
-          // Title: "1. Research & Discover"
-          Text(
-            '${widget.data.number}. ${widget.data.title}',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: AppTheme.fontFamily,
-              fontSize: AppTheme.isMobile(context) ? 14.5 : 17,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.white,
-              height: 1.25,
-            ),
-          ),
-
-          const SizedBox(height: 6),
-
-          // Subtitle
-          Text(
-            widget.data.desc,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: AppTheme.fontFamily,
-              fontSize: AppTheme.isMobile(context) ? 12 : 14,
-              color: const Color(0xFF8FA3BD),
-              height: 1.45,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StepArrowConnector extends StatelessWidget {
-  const _StepArrowConnector();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 28,
-      height: 62,
-      alignment: Alignment.center,
-      child: const Icon(
-        Icons.arrow_forward_rounded,
-        color: Color(0xFF5B6F8A),
-        size: 20,
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// § 4  TECHNOLOGY ECOSYSTEM (Center Digital Globe + 6 Pills in Light Section)
-// ─────────────────────────────────────────────────────────────────────────────
-class _TechnologyEcosystemSection extends StatelessWidget {
-  const _TechnologyEcosystemSection();
-
-  @override
-  Widget build(BuildContext context) {
-    final isMobile = AppTheme.isMobile(context);
-    final isTablet = AppTheme.isTablet(context);
-
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFFF8FAFC),
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-        vertical: isMobile ? 56 : 76,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Orange dash + "TECHNOLOGY ECOSYSTEM"
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 10,
-                runSpacing: 4,
-                children: [
-                  Container(
-                    width: 24,
-                    height: 3,
-                    decoration: BoxDecoration(
-                      color: AppTheme.orange,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  Text(
-                    'TECHNOLOGY ECOSYSTEM',
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: isMobile ? 11.5 : 14.5,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF475569),
-                      letterSpacing: 1.8,
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 12),
-
-              // Heading: "A Connected Ecosystem for Greater Possibilities"
-              Text(
-                'A Connected Ecosystem for Greater Possibilities',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 24 : 40,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFF0A192F),
-                  letterSpacing: -0.3,
-                ),
-              ),
-
-              const SizedBox(height: 10),
-
-              // Subtitle
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 780),
-                child: Text(
-                  'Our technologies work together to create integrated, intelligent and scalable digital solutions.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 13.5 : 18,
-                    color: const Color(0xFF64748B),
-                    height: 1.55,
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 48),
-
-              // Connected Globe Graphic with 6 Technology Pills
-              LayoutBuilder(
-                builder: (ctx, constraints) {
-                  if (constraints.maxWidth < 840) {
-                    // Mobile & compact tablet: vertical stacked layout
-                    return Column(
-                      children: [
-                        // Left 3 pills
-                        _buildPillColumn([
-                          const _EcosystemPillData('AI & Machine Learning', Icons.psychology_rounded),
-                          const _EcosystemPillData('Cloud Computing', Icons.cloud_queue_rounded),
-                          const _EcosystemPillData('Data Analytics', Icons.bar_chart_rounded),
-                        ]),
-                        const SizedBox(height: 28),
-
-                        // Center globe
-                        _buildCenterGlobe(size: 220),
-                        const SizedBox(height: 28),
-
-                        // Right 3 pills
-                        _buildPillColumn([
-                          const _EcosystemPillData('IoT & Edge Computing', Icons.sensors_rounded),
-                          const _EcosystemPillData('Blockchain', Icons.view_in_ar_rounded),
-                          const _EcosystemPillData('Cybersecurity', Icons.security_rounded),
-                        ]),
-                      ],
-                    );
-                  }
-
-                  // Desktop: 3-column layout (Left Pills | Globe | Right Pills)
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      // Left 3 Pills
-                      SizedBox(
-                        width: 250,
-                        child: _buildPillColumn([
-                          const _EcosystemPillData('AI & Machine Learning', Icons.psychology_rounded),
-                          const _EcosystemPillData('Cloud Computing', Icons.cloud_queue_rounded),
-                          const _EcosystemPillData('Data Analytics', Icons.bar_chart_rounded),
-                        ]),
-                      ),
-
-                      // Center Globe with Orbiting Rings
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 36),
-                        child: _buildCenterGlobe(size: 280),
-                      ),
-
-                      // Right 3 Pills
-                      SizedBox(
-                        width: 250,
-                        child: _buildPillColumn([
-                          const _EcosystemPillData('IoT & Edge Computing', Icons.sensors_rounded),
-                          const _EcosystemPillData('Blockchain', Icons.view_in_ar_rounded),
-                          const _EcosystemPillData('Cybersecurity', Icons.security_rounded),
-                        ]),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPillColumn(List<_EcosystemPillData> items) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: items
-          .map((data) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: _EcosystemPill(data: data),
-              ))
-          .toList(),
-    );
-  }
-
-  Widget _buildCenterGlobe({required double size}) {
-    return SizedBox(
-      width: size + 40,
-      height: size + 40,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Outer decorative glowing orbital rings
-          CustomPaint(
-            size: Size(size + 40, size + 40),
-            painter: _OrbitalRingPainter(),
-          ),
-
-          // Central 3D Digital Blue Earth Globe
-          Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF0284C7).withValues(alpha: 0.35),
-                  blurRadius: 36,
-                  spreadRadius: 4,
-                ),
-              ],
-            ),
-            child: ClipOval(
-              child: Image.asset(
-                _kEcosystemGlobeBg,
-                fit: BoxFit.cover,
-                errorBuilder: (ctx, err, stack) => Container(
-                  color: const Color(0xFF0A2540),
-                  child: const Center(
-                    child: Icon(
-                      Icons.public_rounded,
-                      color: Color(0xFF38BDF8),
-                      size: 80,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OrbitalRingPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 4;
-
-    final paint1 = Paint()
-      ..color = const Color(0xFF38BDF8).withValues(alpha: 0.25)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-
-    final paint2 = Paint()
-      ..color = AppTheme.orange.withValues(alpha: 0.35)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-
-    // Draw elliptical orbital rings around globe
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(-math.pi / 6);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: radius * 2.2, height: radius * 0.95),
-      paint1,
-    );
-    canvas.rotate(math.pi / 3);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: radius * 2.1, height: radius * 0.90),
-      paint2,
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _EcosystemPillData {
-  const _EcosystemPillData(this.label, this.icon);
-  final String label;
-  final IconData icon;
-}
-
-class _EcosystemPill extends StatefulWidget {
-  const _EcosystemPill({required this.data});
-  final _EcosystemPillData data;
-
-  @override
-  State<_EcosystemPill> createState() => _EcosystemPillState();
-}
-
-class _EcosystemPillState extends State<_EcosystemPill> {
+class _CorePillarCardState extends State<_CorePillarCard> {
   bool _hovered = false;
 
   @override
@@ -1390,50 +804,91 @@ class _EcosystemPillState extends State<_EcosystemPill> {
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         decoration: BoxDecoration(
-          color: const Color(0xFF0C1B30),
-          borderRadius: BorderRadius.circular(28),
+          color: const Color(0xFF0C1C34),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: _hovered ? AppTheme.orange : const Color(0xFF1E3352),
+            color: _hovered ? AppTheme.orange : const Color(0xFF1E3454),
             width: _hovered ? 1.5 : 1.0,
           ),
           boxShadow: [
             BoxShadow(
               color: _hovered
-                  ? AppTheme.orange.withValues(alpha: 0.22)
-                  : const Color(0x2A000000),
-              blurRadius: _hovered ? 14 : 6,
-              offset: const Offset(0, 3),
+                  ? AppTheme.orange.withValues(alpha: 0.18)
+                  : const Color(0x28000000),
+              blurRadius: _hovered ? 22 : 12,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: widget.isMobile ? MainAxisSize.min : MainAxisSize.max,
           children: [
-            // Icon container
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: _hovered ? AppTheme.orange : const Color(0xFF162A45),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                widget.data.icon,
-                color: _hovered ? AppTheme.white : AppTheme.orange,
-                size: 17,
+            // Visual header
+            AspectRatio(
+              aspectRatio: 16 / 10,
+              child: Image.asset(
+                widget.data.imagePath,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder: (ctx, err, stack) => Container(
+                  color: const Color(0xFF102440),
+                  child: Icon(widget.data.icon,
+                      color: AppTheme.orange, size: 42),
+                ),
               ),
             ),
-            const SizedBox(width: 12),
-            Text(
-              widget.data.label,
-              style: const TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: 13.5,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.white,
-                letterSpacing: 0.1,
+
+            Padding(
+              padding: EdgeInsets.all(widget.isMobile ? 16 : 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: AppTheme.orange.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(
+                          widget.data.icon,
+                          color: AppTheme.orange,
+                          size: 22,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          widget.data.title,
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: widget.isMobile ? 16.5 : 18,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.white,
+                            height: 1.2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    widget.data.desc,
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: widget.isMobile ? 13.5 : 15,
+                      color: const Color(0xFFA8B9CF),
+                      height: 1.55,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -1444,36 +899,426 @@ class _EcosystemPillState extends State<_EcosystemPill> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// § 5  INNOVATION & FUTURE VISION (Cityscape Skyline + Humanoid AI)
+// § 4  RESEARCH & DEVELOPMENT FOCUS (White 3-column section)
 // ─────────────────────────────────────────────────────────────────────────────
-class _FutureVisionSection extends StatelessWidget {
-  const _FutureVisionSection({super.key});
+class _ResearchDevelopmentSection extends StatelessWidget {
+  const _ResearchDevelopmentSection({super.key});
+
+  static const _innovationAreas = [
+    'Product & Platform Development',
+    'AI & Data Intelligence',
+    'Blockchain & Digital Assets',
+    'Quantum Research (Exploratory)',
+    'Industry-Specific Tech Solutions',
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = AppTheme.isMobile(context);
-    final isTablet = AppTheme.isTablet(context);
+    final screenW = MediaQuery.of(context).size.width;
+    final isMobile = screenW < AppTheme.mobileBreakpoint;
+    final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1050;
 
     return Container(
       width: double.infinity,
-      constraints: BoxConstraints(
-        minHeight: isMobile ? 480.0 : 540.0,
+      color: AppTheme.white,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : (isTablet ? 32 : 40),
+        vertical: isMobile ? 48 : 64,
       ),
-      color: const Color(0xFF050D19),
-      child: Stack(
-        children: [
-          // Background Futuristic Skyline Graphic - anchored to right & bottom
-          Positioned.fill(
-            child: Image.asset(
-              _kSkylineVisionBg,
-              fit: BoxFit.cover,
-              alignment: Alignment.bottomRight,
-              errorBuilder: (ctx, err, stack) =>
-                  Container(color: const Color(0xFF071224)),
+      child: isMobile || isTablet
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildLeftIntro(isMobile: isMobile),
+                const SizedBox(height: 24),
+                _buildWorkspacePhoto(),
+                const SizedBox(height: 24),
+                _buildInnovationAreasBox(isMobile: isMobile),
+              ],
+            )
+          : IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(flex: 32, child: _buildLeftIntro(isMobile: false)),
+                  const SizedBox(width: 28),
+                  Expanded(flex: 38, child: _buildWorkspacePhoto()),
+                  const SizedBox(width: 28),
+                  Expanded(
+                      flex: 30,
+                      child: _buildInnovationAreasBox(isMobile: false)),
+                ],
+              ),
+            ),
+    );
+  }
+
+  Widget _buildLeftIntro({required bool isMobile}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const _Eyebrow('RESEARCH & DEVELOPMENT'),
+        const SizedBox(height: 12),
+        Text(
+          'Our R&D Focus',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 28 : 38,
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFF0A1628),
+            height: 1.15,
+            letterSpacing: -0.3,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          'Investing in applied research, product innovation and emerging '
+          'technologies to build practical, high-impact solutions for '
+          'real-world needs.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 14 : 17.5,
+            color: const Color(0xFF475569),
+            height: 1.65,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWorkspacePhoto() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: AspectRatio(
+        aspectRatio: 16 / 10,
+        child: Image.asset(
+          _kRdWorkspaceBg,
+          fit: BoxFit.cover,
+          alignment: Alignment.center,
+          errorBuilder: (ctx, err, stack) => Container(
+            color: const Color(0xFF0E223D),
+            child: const Center(
+              child: Icon(Icons.biotech_outlined,
+                  color: AppTheme.orange, size: 56),
             ),
           ),
+        ),
+      ),
+    );
+  }
 
-          // Soft horizontal fade: text area clear, right graphic visible
+  Widget _buildInnovationAreasBox({required bool isMobile}) {
+    return Container(
+      padding: EdgeInsets.all(isMobile ? 20 : 26),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'Innovation Areas',
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: isMobile ? 18 : 22,
+              fontWeight: FontWeight.w800,
+              color: const Color(0xFF0A1628),
+              letterSpacing: -0.2,
+            ),
+          ),
+          const SizedBox(height: 16),
+          ..._innovationAreas.map(
+            (area) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.check_box_rounded,
+                    color: AppTheme.orange,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      area,
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: isMobile ? 13.5 : 15.5,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF1E293B),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 5  A CONNECTED INNOVATION ECOSYSTEM (7 horizontal icon columns)
+// ─────────────────────────────────────────────────────────────────────────────
+class _ConnectedEcosystemSection extends StatelessWidget {
+  const _ConnectedEcosystemSection();
+
+  static const _items = [
+    _EcosystemNode(
+      icon: Icons.handshake_outlined,
+      label: 'Industry\nPartnerships',
+    ),
+    _EcosystemNode(
+      icon: Icons.code_rounded,
+      label: 'Open\nInnovation',
+    ),
+    _EcosystemNode(
+      icon: Icons.groups_outlined,
+      label: 'Talent\n& Research',
+    ),
+    _EcosystemNode(
+      icon: Icons.settings_suggest_outlined,
+      label: 'Innovation\nLabs',
+    ),
+    _EcosystemNode(
+      icon: Icons.cloud_outlined,
+      label: 'Cloud & Scalable\nInfrastructure',
+    ),
+    _EcosystemNode(
+      icon: Icons.storage_outlined,
+      label: 'Data &\nAnalytics',
+    ),
+    _EcosystemNode(
+      icon: Icons.eco_outlined,
+      label: 'Sustainability\nby Design',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final screenW = MediaQuery.of(context).size.width;
+    final isMobile = screenW < AppTheme.mobileBreakpoint;
+    final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1050;
+
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFF061122),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.22,
+              child: Image.asset(
+                _kLightwaveBg,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder: (ctx, err, stack) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(color: const Color(0xAA061122)),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : (isTablet ? 32 : 40),
+              vertical: isMobile ? 48 : 64,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const _Eyebrow('OUR INNOVATION ECOSYSTEM'),
+                const SizedBox(height: 12),
+                Text(
+                  'A Connected Innovation Ecosystem',
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: isMobile ? 26 : 38,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.white,
+                    letterSpacing: -0.3,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Bringing together technology, people, partners and industry to turn ideas into real-world solutions.',
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: isMobile ? 14 : 18,
+                    color: const Color(0xFFB4C4DA),
+                    height: 1.55,
+                  ),
+                ),
+                const SizedBox(height: 40),
+                Container(
+                  height: 1,
+                  color: const Color(0xFF1A2D48),
+                ),
+                const SizedBox(height: 28),
+                if (isMobile || isTablet)
+                  LayoutBuilder(
+                    builder: (ctx, constraints) {
+                      final cols = isMobile ? 2 : 4;
+                      final cardW =
+                          (constraints.maxWidth - ((cols - 1) * 14)) / cols;
+                      return Wrap(
+                        spacing: 14,
+                        runSpacing: 16,
+                        children: _items
+                            .map((item) => SizedBox(
+                                  width: cardW,
+                                  child: Column(
+                                    children: [
+                                      Icon(item.icon,
+                                          color: AppTheme.white, size: 34),
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        item.label,
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          fontFamily: AppTheme.fontFamily,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xFFE2E8F0),
+                                          height: 1.35,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ))
+                            .toList(),
+                      );
+                    },
+                  )
+                else
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: _items.asMap().entries.expand((e) {
+                        final widgets = <Widget>[];
+                        if (e.key > 0) {
+                          widgets.add(Container(
+                            width: 1,
+                            height: 80,
+                            color: const Color(0xFF1E3352),
+                          ));
+                        }
+                        widgets.add(
+                          Expanded(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(e.value.icon,
+                                      color: AppTheme.white, size: 38),
+                                  const SizedBox(height: 14),
+                                  Text(
+                                    e.value.label,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFFE2E8F0),
+                                      height: 1.35,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                        return widgets;
+                      }).toList(),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EcosystemNode {
+  const _EcosystemNode({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// § 6  OUR TECHNOLOGY ROADMAP (3 phased horizontal horizon banners)
+// ─────────────────────────────────────────────────────────────────────────────
+class _TechnologyRoadmapSection extends StatelessWidget {
+  const _TechnologyRoadmapSection();
+
+  static const _phases = [
+    _RoadmapPhase(
+      title: 'Short Term',
+      horizon: '(0 - 12 Months)',
+      icon: Icons.gps_fixed_rounded,
+      headerColors: [Color(0xFFD95800), Color(0xFFFF8C00)],
+      points: [
+        'Strengthen core platforms',
+        'Integrate AI & automation',
+        'Expand digital payment ecosystem',
+      ],
+    ),
+    _RoadmapPhase(
+      title: 'Medium Term',
+      horizon: '(1 - 3 Years)',
+      icon: Icons.bar_chart_rounded,
+      headerColors: [Color(0xFF13488C), Color(0xFF1E6BC8)],
+      points: [
+        'Scale blockchain-based solutions',
+        'Industry-specific AI applications',
+        'Pilot quantum use cases (R&D)',
+      ],
+    ),
+    _RoadmapPhase(
+      title: 'Long Term',
+      horizon: '(3 - 5+ Years)',
+      icon: Icons.auto_awesome_outlined,
+      headerColors: [Color(0xFF4A2575), Color(0xFF6B3AA0)],
+      points: [
+        'Own blockchain ecosystem',
+        'Advanced AI & data intelligence',
+        'Commercial quantum applications',
+        'Next-gen digital business platforms',
+      ],
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final screenW = MediaQuery.of(context).size.width;
+    final isMobile = screenW < AppTheme.mobileBreakpoint;
+    final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1050;
+
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFF060F1E),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              _kRoadmapBg,
+              fit: BoxFit.cover,
+              alignment: Alignment.centerLeft,
+              errorBuilder: (ctx, err, stack) =>
+                  Container(color: const Color(0xFF060F1E)),
+            ),
+          ),
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
@@ -1481,255 +1326,236 @@ class _FutureVisionSection extends StatelessWidget {
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                   stops: isMobile
-                      ? const [0.0, 0.70, 1.0]
-                      : const [0.0, 0.40, 0.85, 1.0],
+                      ? const [0.0, 0.5, 1.0]
+                      : const [0.0, 0.24, 0.48, 1.0],
                   colors: isMobile
                       ? const [
-                          Color(0xF2060F1E),
-                          Color(0xCC060F1E),
-                          Color(0x66060F1E),
+                          Color(0xDD060F1E),
+                          Color(0xEC060F1E),
+                          Color(0xF5060F1E),
                         ]
-                    : const [
-                        Color(0xF5060F1E),
-                        Color(0xD9060F1E),
-                        Color(0x55060F1E),
-                        Colors.transparent,
-                      ],
+                      : const [
+                          Color(0x33060F1E),
+                          Color(0xCC060F1E),
+                          Color(0xEB060F1E),
+                          Color(0xF6060F1E),
+                        ],
                 ),
               ),
             ),
           ),
-
-          // Gentle bottom transition blending directly into CTA amber glow without solid black bar
-          Positioned.fill(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.center,
-                  stops: [0.0, 0.35, 1.0],
-                  colors: [
-                    Color(0x55050D19),
-                    Color(0x22050D19),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          // Content body
           Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-              vertical: isMobile ? 56 : 76,
+              horizontal: isMobile ? 20 : (isTablet ? 32 : 40),
+              vertical: isMobile ? 48 : 68,
             ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    // Left: Core Vision Copy
-                    Expanded(
-                      flex: 6,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 580),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Orange dash + "INNOVATION & FUTURE VISION"
-                            Wrap(
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              spacing: 10,
-                              runSpacing: 4,
-                              children: [
-                                Container(
-                                  width: 24,
-                                  height: 3,
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.orange,
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                ),
-                                Text(
-                                  'INNOVATION & FUTURE VISION',
-                                  style: TextStyle(
-                                    fontFamily: AppTheme.fontFamily,
-                                    fontSize: isMobile ? 11.5 : 14.5,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppTheme.orange,
-                                    letterSpacing: 1.8,
-                                  ),
-                                ),
-                              ],
-                            ),
-
-                            const SizedBox(height: 16),
-
-                            // Title: "Innovating Today.\nTransforming Tomorrow."
-                            Text(
-                              'Innovating Today.\nTransforming Tomorrow.',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: isMobile ? 28 : 44,
-                                fontWeight: FontWeight.w800,
-                                color: AppTheme.white,
-                                height: 1.15,
-                                letterSpacing: -0.4,
-                              ),
-                            ),
-
-                            const SizedBox(height: 14),
-
-                            // Description
-                            Text(
-                              'We are committed to advancing research, exploring emerging technologies, '
-                              'and shaping a future where innovation drives a more connected, sustainable and intelligent world.',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: isMobile ? 14.5 : 18.5,
-                                color: const Color(0xFFBAC7D5),
-                                height: 1.6,
-                              ),
-                            ),
-
-                            const SizedBox(height: 28),
-
-                            // Button: "Discover Our Vision >"
-                            _PillButton(
-                              label: 'Discover Our Vision',
-                              primary: true,
-                              icon: Icons.arrow_forward_ios_rounded,
-                              onTap: () => context.go('/about'),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    // Right: Floating holographic smart badges (desktop/tablet only)
-                    if (!isMobile) ...[
-                      const SizedBox(width: 32),
+            child: isMobile || isTablet
+                ? _buildRoadmapContent(isMobile: isMobile)
+                : Row(
+                    children: [
+                      const Expanded(flex: 24, child: SizedBox()),
                       Expanded(
-                        flex: 5,
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              _VisionFloatingBadge(
-                                icon: Icons.eco_outlined,
-                                label: 'Green Energy & Sustainability',
-                                tag: 'AI OPTIMIZED',
-                                color: const Color(0xFF10B981),
-                              ),
-                              const SizedBox(height: 14),
-                              _VisionFloatingBadge(
-                                icon: Icons.precision_manufacturing_outlined,
-                                label: 'Autonomous Systems & Robotics',
-                                tag: 'NEXT-GEN',
-                                color: const Color(0xFF38BDF8),
-                              ),
-                              const SizedBox(height: 14),
-                              _VisionFloatingBadge(
-                                icon: Icons.hub_outlined,
-                                label: 'Intelligent Connected Cities',
-                                tag: 'INFRASTRUCTURE',
-                                color: AppTheme.orange,
-                              ),
-                            ],
-                          ),
-                        ),
+                        flex: 76,
+                        child: _buildRoadmapContent(isMobile: false),
                       ),
                     ],
-                  ],
-                ),
-              ),
-            ),
+                  ),
           ),
         ],
       ),
     );
   }
+
+  Widget _buildRoadmapContent({required bool isMobile}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _Eyebrow('THE ROAD AHEAD'),
+        const SizedBox(height: 12),
+        Text(
+          'Our Technology Roadmap',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 28 : 40,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.white,
+            letterSpacing: -0.3,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          'A phased approach to build, scale and lead with emerging technologies.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 14 : 18,
+            color: const Color(0xFFB4C4DA),
+            height: 1.55,
+          ),
+        ),
+        const SizedBox(height: 32),
+        if (isMobile)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _phases.asMap().entries.map((e) {
+              return Padding(
+                padding: EdgeInsets.only(
+                    bottom: e.key == _phases.length - 1 ? 0 : 16),
+                child: _RoadmapPhaseCard(phase: e.value, isMobile: true),
+              );
+            }).toList(),
+          )
+        else
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _phases.asMap().entries.expand((e) {
+                final widgets = <Widget>[
+                  Expanded(
+                    child: _RoadmapPhaseCard(phase: e.value, isMobile: false),
+                  ),
+                ];
+                if (e.key < _phases.length - 1) {
+                  widgets.add(
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: Center(
+                        child: Icon(
+                          Icons.arrow_forward_rounded,
+                          color: Color(0xFF9FB1C8),
+                          size: 24,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                return widgets;
+              }).toList(),
+            ),
+          ),
+      ],
+    );
+  }
 }
 
-class _VisionFloatingBadge extends StatelessWidget {
-  const _VisionFloatingBadge({
+class _RoadmapPhase {
+  const _RoadmapPhase({
+    required this.title,
+    required this.horizon,
     required this.icon,
-    required this.label,
-    required this.tag,
-    required this.color,
+    required this.headerColors,
+    required this.points,
   });
 
+  final String title;
+  final String horizon;
   final IconData icon;
-  final String label;
-  final String tag;
-  final Color color;
+  final List<Color> headerColors;
+  final List<String> points;
+}
+
+class _RoadmapPhaseCard extends StatelessWidget {
+  const _RoadmapPhaseCard({
+    required this.phase,
+    required this.isMobile,
+  });
+
+  final _RoadmapPhase phase;
+  final bool isMobile;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(maxWidth: 310),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xCC09182E),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withValues(alpha: 0.35),
-          width: 1.2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.15),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: const Color(0xDD0B1A30),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF1E3554)),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: isMobile ? MainAxisSize.min : MainAxisSize.max,
         children: [
           Container(
-            width: 34,
-            height: 34,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(8),
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: phase.headerColors,
+              ),
             ),
-            child: Icon(icon, color: color, size: 18),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+            child: Row(
               children: [
-                Text(
-                  tag,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w700,
-                    color: color,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  label,
-                  style: const TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.white,
+                Icon(phase.icon, color: AppTheme.white, size: 28),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        phase.title,
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: isMobile ? 16 : 18,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.white,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        phase.horizon,
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: isMobile ? 12.5 : 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.white.withValues(alpha: 0.9),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: phase.points
+                  .map(
+                    (pt) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(top: 2),
+                            child: Icon(
+                              Icons.check_rounded,
+                              color: AppTheme.orange,
+                              size: 18,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              pt,
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: isMobile ? 13.5 : 15,
+                                color: const Color(0xFFD6E2F0),
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
         ],
       ),
     );
@@ -1737,236 +1563,136 @@ class _VisionFloatingBadge extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// § 6  CLOSING CTA (Let's Build the Future Together)
+// § 7  THE IMPACT WE CREATE ("Sustainable & Inclusive Future")
 // ─────────────────────────────────────────────────────────────────────────────
-class _ClosingCtaSection extends StatelessWidget {
-  const _ClosingCtaSection();
+class _FutureImpactBannerSection extends StatelessWidget {
+  const _FutureImpactBannerSection();
 
   @override
   Widget build(BuildContext context) {
     final screenW = MediaQuery.of(context).size.width;
-    final isMobile = screenW < AppTheme.tabletBreakpoint;
+    final isMobile = screenW < AppTheme.mobileBreakpoint;
+    final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1050;
 
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFF050D19),
-      child: Stack(
-        children: [
-          // Amber wave texture spanning the entire CTA section
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0.60,
+    if (isMobile) {
+      return Container(
+        width: double.infinity,
+        color: const Color(0xFF060F1E),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AspectRatio(
+              aspectRatio: 16 / 9,
               child: Image.asset(
-                _kLightwaveCtaBg,
+                _kImpactBg,
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
-                errorBuilder: (ctx, err, stack) => const SizedBox.shrink(),
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF081428)),
               ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 44),
+              child: _buildCopy(context, isMobile: true),
+            ),
+          ],
+        ),
+      );
+    }
 
-          // Subtle top gradient blending smoothly with the Section 5 skyline
-          Positioned.fill(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.0, 0.5, 1.0],
-                  colors: [
-                    Color(0x33050D19),
-                    Colors.transparent,
-                    Color(0x22050D19),
-                  ],
-                ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 380),
+      child: SizedBox(
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.loose,
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                _kImpactBg,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerLeft,
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF060F1E)),
               ),
             ),
-          ),
-
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 20 : 56,
-              vertical: isMobile ? 48 : 56,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                child: isMobile
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            "Let's Build the Future Together.",
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 26,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.white,
-                              letterSpacing: -0.3,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'Partner with MCKTECHNICA to turn innovative ideas into reality.',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 14,
-                              color: Color(0xFFBAC7D5),
-                              height: 1.5,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          _PillButton(
-                            label: 'Contact Us',
-                            primary: true,
-                            icon: Icons.arrow_forward_ios_rounded,
-                            onTap: () => context.go('/contact'),
-                          ),
-                        ],
-                      )
-                    : Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: const [
-                                Text(
-                                  "Let's Build the Future Together.",
-                                  style: TextStyle(
-                                    fontFamily: AppTheme.fontFamily,
-                                    fontSize: 38,
-                                    fontWeight: FontWeight.w800,
-                                    color: AppTheme.white,
-                                    letterSpacing: -0.3,
-                                  ),
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  'Partner with MCKTECHNICA to turn innovative ideas into reality.',
-                                  style: TextStyle(
-                                    fontFamily: AppTheme.fontFamily,
-                                    fontSize: 18,
-                                    color: Color(0xFFBAC7D5),
-                                    height: 1.55,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 32),
-                          _PillButton(
-                            label: 'Contact Us',
-                            primary: true,
-                            icon: Icons.arrow_forward_ios_rounded,
-                            onTap: () => context.go('/contact'),
-                          ),
-                        ],
-                      ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Reusable Pill Button Widget
-// ─────────────────────────────────────────────────────────────────────────────
-class _PillButton extends StatefulWidget {
-  const _PillButton({
-    required this.label,
-    required this.onTap,
-    this.primary = true,
-    this.compact = false,
-    this.icon,
-  });
-
-  final String label;
-  final VoidCallback onTap;
-  final bool primary;
-  final bool compact;
-  final IconData? icon;
-
-  @override
-  State<_PillButton> createState() => _PillButtonState();
-}
-
-class _PillButtonState extends State<_PillButton> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final primary = widget.primary;
-    final compact = widget.compact || AppTheme.isMobile(context);
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 18 : 24,
-            vertical: compact ? 10 : 13,
-          ),
-          decoration: BoxDecoration(
-            color: primary
-                ? (_hovered ? AppTheme.orangeLight : AppTheme.orange)
-                : (_hovered
-                    ? const Color(0xFF16253B)
-                    : const Color(0x990A1628)),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: primary
-                  ? Colors.transparent
-                  : (_hovered ? AppTheme.orange : const Color(0xFF4A5D78)),
-              width: 1.5,
-            ),
-            boxShadow: primary
-                ? [
-                    BoxShadow(
-                      color: AppTheme.orange
-                          .withValues(alpha: _hovered ? 0.40 : 0.25),
-                      blurRadius: 14,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : [],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: compact ? 13 : 15.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.white,
-                    letterSpacing: 0.2,
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    stops: [0.0, 0.38, 0.60, 1.0],
+                    colors: [
+                      Color(0x18060F1E),
+                      Color(0xAA060F1E),
+                      Color(0xEE060F1E),
+                      Color(0xFA060F1E),
+                    ],
                   ),
                 ),
               ),
-              if (widget.icon != null) ...[
-                const SizedBox(width: 8),
-                Icon(
-                  widget.icon,
-                  color: AppTheme.white,
-                  size: compact ? 13 : 14,
-                ),
-              ],
-            ],
-          ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: isTablet ? 32 : 40,
+                vertical: 64,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Expanded(flex: 52, child: SizedBox()),
+                  Expanded(
+                    flex: 48,
+                    child: _buildCopy(context, isMobile: false),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildCopy(BuildContext context, {required bool isMobile}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const _Eyebrow('THE IMPACT WE CREATE'),
+        const SizedBox(height: 12),
+        Text(
+          'Technology for a\nSustainable & Inclusive Future',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 26 : 38,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.white,
+            height: 1.18,
+            letterSpacing: -0.3,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          'We use innovation not just to build businesses, but to create '
+          'meaningful, long-term value for people, industries and society.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 14 : 18,
+            color: const Color(0xFFC4D2E4),
+            height: 1.6,
+          ),
+        ),
+        const SizedBox(height: 26),
+        _PillButton(
+          label: 'Partner With Us',
+          primary: true,
+          compact: isMobile,
+          onTap: () => context.go('/investment-partnerships'),
+        ),
+      ],
     );
   }
 }
