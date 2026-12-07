@@ -120,7 +120,132 @@ class _InvestmentHero extends StatelessWidget {
         final w = constraints.maxWidth;
         final isMobile = w < AppTheme.mobileBreakpoint;
         final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
-        final double heroH = isMobile ? 520.0 : (w * 0.42).clamp(480.0, 620.0);
+
+        if (isMobile) {
+          return Container(
+            width: double.infinity,
+            color: const Color(0xFF060F1E),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        _kHeroBg,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.centerRight,
+                        errorBuilder: (ctx, err, stack) =>
+                            Container(color: const Color(0xFF060F1E)),
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0.0, 0.6, 1.0],
+                            colors: [
+                              Color(0x18060F1E),
+                              Color(0x66060F1E),
+                              Color(0xFF060F1E),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 24,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: AppTheme.orange,
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Text(
+                            'INVESTMENT & PARTNERSHIPS',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.orange,
+                              letterSpacing: 1.8,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      RichText(
+                        text: const TextSpan(
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 29,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.15,
+                            letterSpacing: -0.4,
+                          ),
+                          children: [
+                            TextSpan(text: 'Invest, Partner and\n'),
+                            TextSpan(
+                              text: 'Build the Next Chapter',
+                              style: TextStyle(color: AppTheme.orange),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Collaborate with MCKTECHNICA to develop scalable businesses, '
+                        'create long-term value and unlock opportunities across multiple '
+                        'high-growth sectors.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 14,
+                          color: Color(0xFFC4D2E4),
+                          height: 1.6,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          _HeroActionButton(
+                            label: 'Explore Investment Opportunities',
+                            isPrimary: true,
+                            onTap: onExploreOpportunities,
+                          ),
+                          _HeroActionButton(
+                            label: 'Become a Strategic Partner',
+                            isPrimary: false,
+                            onTap: onBecomePartner,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final double heroH = (w * 0.42).clamp(480.0, 620.0);
 
         return SizedBox(
           width: double.infinity,
@@ -139,131 +264,127 @@ class _InvestmentHero extends StatelessWidget {
 
               // 2. High-contrast gradient overlay (keeps text legible on left)
               Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
-                    stops: isMobile
-                        ? const [0.0, 0.75, 1.0]
-                        : const [0.0, 0.42, 0.78, 1.0],
-                    colors: isMobile
-                        ? const [
-                            Color(0xF6060F1E),
-                            Color(0xD9060F1E),
-                            Color(0x77060F1E),
-                          ]
-                        : const [
-                            Color(0xF6060F1E),
-                            Color(0xDD060F1E),
-                            Color(0x66060F1E),
-                            Color(0x22060F1E),
-                          ],
+                    stops: [0.0, 0.42, 0.78, 1.0],
+                    colors: [
+                      Color(0xF6060F1E),
+                      Color(0xDD060F1E),
+                      Color(0x66060F1E),
+                      Color(0x22060F1E),
+                    ],
                   ),
                 ),
               ),
 
-              // 3. Content
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-                  ),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 640),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Orange dash line + text
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
+              // 3. Content aligned with maxContentWidth
+              Center(
+                child: ConstrainedBox(
+                  constraints:
+                      const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isTablet ? 32 : 48,
+                      ),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 660),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              width: 28,
-                              height: 3,
-                              decoration: BoxDecoration(
-                                color: AppTheme.orange,
-                                borderRadius: BorderRadius.circular(2),
+                            // Orange dash line + text
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 28,
+                                  height: 3,
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.orange,
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                const Text(
+                                  'INVESTMENT & PARTNERSHIPS',
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppTheme.orange,
+                                    letterSpacing: 1.8,
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            // Headline
+                            RichText(
+                              text: const TextSpan(
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 48,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppTheme.white,
+                                  height: 1.15,
+                                  letterSpacing: -0.4,
+                                ),
+                                children: [
+                                  TextSpan(text: 'Invest, Partner and\n'),
+                                  TextSpan(
+                                    text: 'Build the Next Chapter',
+                                    style: TextStyle(color: AppTheme.orange),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(width: 10),
-                            const Text(
-                              'INVESTMENT & PARTNERSHIPS',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.orange,
-                                letterSpacing: 1.8,
+
+                            const SizedBox(height: 16),
+
+                            // Subtitle
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 580),
+                              child: const Text(
+                                'Collaborate with MCKTECHNICA to develop scalable businesses, '
+                                'create long-term value and unlock opportunities across multiple '
+                                'high-growth sectors.',
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 16.5,
+                                  color: Color(0xFFC4D2E4),
+                                  height: 1.6,
+                                ),
                               ),
+                            ),
+
+                            const SizedBox(height: 30),
+
+                            // Dual Action Buttons
+                            Wrap(
+                              spacing: 14,
+                              runSpacing: 12,
+                              children: [
+                                _HeroActionButton(
+                                  label: 'Explore Investment Opportunities',
+                                  isPrimary: true,
+                                  onTap: onExploreOpportunities,
+                                ),
+                                _HeroActionButton(
+                                  label: 'Become a Strategic Partner',
+                                  isPrimary: false,
+                                  onTap: onBecomePartner,
+                                ),
+                              ],
                             ),
                           ],
                         ),
-
-                        const SizedBox(height: 20),
-
-                        // Headline
-                        RichText(
-                          text: TextSpan(
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: isMobile ? 30 : 44,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.white,
-                              height: 1.15,
-                              letterSpacing: -0.4,
-                            ),
-                            children: const [
-                              TextSpan(text: 'Invest, Partner and\n'),
-                              TextSpan(
-                                text: 'Build the Next Chapter',
-                                style: TextStyle(color: AppTheme.orange),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // Subtitle
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 560),
-                          child: Text(
-                            'Collaborate with MCKTECHNICA to develop scalable businesses, '
-                            'create long-term value and unlock opportunities across multiple '
-                            'high-growth sectors.',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: isMobile ? 14 : 15.5,
-                              color: const Color(0xFFBAC7D5),
-                              height: 1.6,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 28),
-
-                        // Dual Action Buttons
-                        Wrap(
-                          spacing: 14,
-                          runSpacing: 12,
-                          children: [
-                            // Primary button
-                            _HeroActionButton(
-                              label: 'Explore Investment Opportunities',
-                              isPrimary: true,
-                              onTap: onExploreOpportunities,
-                            ),
-                            // Secondary button
-                            _HeroActionButton(
-                              label: 'Become a Strategic Partner',
-                              isPrimary: false,
-                              onTap: onBecomePartner,
-                            ),
-                          ],
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
@@ -297,6 +418,7 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
   @override
   Widget build(BuildContext context) {
     final primary = widget.isPrimary;
+    final isMobile = AppTheme.isMobile(context);
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hov = true),
@@ -306,7 +428,10 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 16 : 24,
+            vertical: isMobile ? 10 : 14,
+          ),
           decoration: BoxDecoration(
             color: primary
                 ? (_hov ? AppTheme.orangeLight : AppTheme.orange)
@@ -333,16 +458,18 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                  color: primary
-                      ? AppTheme.white
-                      : (_hov ? AppTheme.orange : AppTheme.white),
-                  letterSpacing: 0.2,
+              Flexible(
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: isMobile ? 12.5 : 14.5,
+                    fontWeight: FontWeight.w700,
+                    color: primary
+                        ? AppTheme.white
+                        : (_hov ? AppTheme.orange : AppTheme.white),
+                    letterSpacing: 0.2,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -783,7 +910,7 @@ class _OpportunitiesGrid extends StatelessWidget {
             crossAxisCount: cols,
             crossAxisSpacing: spacing,
             mainAxisSpacing: spacing,
-            childAspectRatio: 0.86,
+            childAspectRatio: cols == 1 ? 1.5 : (cols == 2 ? 0.92 : 0.86),
           ),
           itemBuilder: (ctx, i) => _OpportunityCard(item: _opps[i]),
         );

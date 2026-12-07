@@ -156,9 +156,56 @@ class _ContactHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = AppTheme.isMobile(context);
+
+    if (isMobile) {
+      return Container(
+        width: double.infinity,
+        color: AppTheme.navyDark,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    _kHeroBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: AppTheme.navyDark),
+                  ),
+                  Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.6, 1.0],
+                        colors: [
+                          Color(0x180A1628),
+                          Color(0x660A1628),
+                          Color(0xFF0A1628),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+              child: _HeroText(onEnquiry: onEnquiry),
+            ),
+          ],
+        ),
+      );
+    }
+
     return SizedBox(
       width: double.infinity,
-      height: isMobile ? 420 : 500,
+      height: 500,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -185,19 +232,23 @@ class _ContactHero extends StatelessWidget {
               ),
             ),
           ),
-          // Content
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 24 : 56,
-                vertical: isMobile ? 36 : 56,
-              ),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 540),
-                child: isMobile
-                    ? _HeroContentMobile(onEnquiry: onEnquiry)
-                    : _HeroContentDesktop(onEnquiry: onEnquiry),
+          // Content aligned inside maxContentWidth
+          Center(
+            child: ConstrainedBox(
+              constraints:
+                  const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 48,
+                    vertical: 56,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 580),
+                    child: _HeroContentDesktop(onEnquiry: onEnquiry),
+                  ),
+                ),
               ),
             ),
           ),
@@ -214,20 +265,6 @@ class _HeroContentDesktop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _HeroText(onEnquiry: onEnquiry);
-  }
-}
-
-class _HeroContentMobile extends StatelessWidget {
-  const _HeroContentMobile({required this.onEnquiry});
-  final VoidCallback onEnquiry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_HeroText(onEnquiry: onEnquiry)],
-    );
   }
 }
 
@@ -254,11 +291,11 @@ class _HeroText extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'CONTACT US',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 11,
+                fontSize: isMobile ? 11.5 : 12.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 2.0,
@@ -266,13 +303,13 @@ class _HeroText extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         // Headline
         RichText(
           text: TextSpan(
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: isMobile ? 30 : 42,
+              fontSize: isMobile ? 29 : 48,
               fontWeight: FontWeight.w800,
               height: 1.15,
               letterSpacing: -0.5,
@@ -289,22 +326,22 @@ class _HeroText extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 18),
-        const Text(
+        const SizedBox(height: 14),
+        Text(
           'We are here to answer your questions, explore opportunities '
           'and discuss how we can work together to create real impact.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: isMobile ? 14 : 16.5,
             fontWeight: FontWeight.w400,
-            color: Color(0xFFB0BEC8),
+            color: const Color(0xFFC4D2E4),
             height: 1.65,
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 24),
         Wrap(
-          spacing: 12,
-          runSpacing: 12,
+          spacing: isMobile ? 10 : 14,
+          runSpacing: 10,
           children: [
             _HeroButton(
               label: 'Send an Enquiry',
@@ -342,6 +379,8 @@ class _HeroButtonState extends State<_HeroButton> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hov = true),
@@ -350,7 +389,10 @@ class _HeroButtonState extends State<_HeroButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 16 : 24,
+            vertical: isMobile ? 10 : 13,
+          ),
           decoration: BoxDecoration(
             color: widget.filled
                 ? (_hov ? AppTheme.orangeLight : AppTheme.orange)
@@ -368,17 +410,17 @@ class _HeroButtonState extends State<_HeroButton> {
             children: [
               Text(
                 widget.label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
+                  fontSize: isMobile ? 13 : 14.5,
                   fontWeight: FontWeight.w600,
                   color: AppTheme.white,
                   letterSpacing: 0.2,
                 ),
               ),
               const SizedBox(width: 6),
-              const Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: 15),
+              Icon(Icons.arrow_forward_rounded,
+                  color: AppTheme.white, size: isMobile ? 14 : 15),
             ],
           ),
         ),

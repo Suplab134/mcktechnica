@@ -81,7 +81,84 @@ class _PortfolioHero extends StatelessWidget {
       final w        = constraints.maxWidth;
       final isMobile = w < AppTheme.mobileBreakpoint;
       final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
-      final height   = isMobile ? 320.0 : (w * 0.28).clamp(280.0, 380.0);
+
+      if (isMobile) {
+        return Container(
+          width: double.infinity,
+          color: AppTheme.navyDark,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      _kGlobeBg,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.centerRight,
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: AppTheme.navyDark),
+                    ),
+                    Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.6, 1.0],
+                          colors: [
+                            Color(0x180A1628),
+                            Color(0x660A1628),
+                            Color(0xFF0A1628),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: const [
+                    _Eyebrow('OUR BUSINESS PORTFOLIO'),
+                    SizedBox(height: 12),
+                    Text(
+                      'Our Business Portfolio',
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.white,
+                        height: 1.12,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    SizedBox(height: 12),
+                    Text(
+                      'A growing collection of digital products, technology-enabled '
+                      'business initiatives and strategic ventures across multiple industries.',
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xFFB8C8DC),
+                        height: 1.65,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      final height = (w * 0.28).clamp(300.0, 400.0);
 
       return SizedBox(
         width: double.infinity,
@@ -113,46 +190,52 @@ class _PortfolioHero extends StatelessWidget {
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 24 : (isTablet ? 32 : 56),
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: isMobile ? double.infinity : (w * 0.52).clamp(0, 580),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _Eyebrow('OUR BUSINESS PORTFOLIO'),
-                      const SizedBox(height: 14),
-                      Text(
-                        'Our Business\nPortfolio',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: isMobile ? 32 : (isTablet ? 42 : 50),
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.white,
-                          height: 1.1,
-                          letterSpacing: -0.5,
-                        ),
+            Center(
+              child: ConstrainedBox(
+                constraints:
+                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isTablet ? 32 : 48,
+                    ),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: isTablet ? 580 : 620,
                       ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'A growing collection of digital products, technology-enabled '
-                        'business initiatives and strategic ventures across multiple industries.',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w400,
-                          color: Color(0xFFB0BEC8),
-                          height: 1.65,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _Eyebrow('OUR BUSINESS PORTFOLIO'),
+                          const SizedBox(height: 14),
+                          Text(
+                            'Our Business\nPortfolio',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: isTablet ? 42 : 50,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.white,
+                              height: 1.1,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const Text(
+                            'A growing collection of digital products, technology-enabled '
+                            'business initiatives and strategic ventures across multiple industries.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 16.5,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFFC4D2E4),
+                              height: 1.65,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -1156,8 +1239,8 @@ class _CTAMobile extends StatelessWidget {
         const SizedBox(height: 16),
         const Text('Explore our portfolio of digital products, upcoming initiatives and technology-led business ventures.',
             style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14, fontWeight: FontWeight.w400, color: Color(0xFF8898B2), height: 1.65)),
-        const SizedBox(height: 24),
-        SizedBox(width: double.infinity, child: _GetInTouchButton(fullWidth: true)),
+        const SizedBox(height: 22),
+        _GetInTouchButton(fullWidth: false),
       ],
     );
   }

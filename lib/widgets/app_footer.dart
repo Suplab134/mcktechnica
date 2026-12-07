@@ -257,9 +257,9 @@ class _BrandColumn extends StatelessWidget {
           'technology-enabled business initiatives across industries.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: FontWeight.w400,
-            color: Color(0xFFB0BEC8),  // brighter — was 0xFF7888A8
+            color: Color(0xFFB0BEC8),
             height: 1.65,
           ),
         ),
@@ -339,10 +339,10 @@ class _NavColumn extends StatelessWidget {
           title,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 13.5,
+            fontSize: 14.5,
             fontWeight: FontWeight.w700,
             color: AppTheme.white,
-            letterSpacing: 0.5,
+            letterSpacing: 0.4,
           ),
         ),
         const SizedBox(height: 14),
@@ -381,10 +381,10 @@ class _NavLinkState extends State<_NavLink> {
             duration: const Duration(milliseconds: 140),
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 13,
+              fontSize: 14,
               fontWeight: FontWeight.w400,
               color: _hov ? AppTheme.orange : const Color(0xFFB0BEC8),
-              height: 1.4,
+              height: 1.45,
             ),
             child: Text(widget.link.label),
           ),

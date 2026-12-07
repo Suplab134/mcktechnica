@@ -147,10 +147,137 @@ class _TechnologyHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = AppTheme.isMobile(context);
-    final heroHeight = isMobile ? 480.0 : 560.0;
+
+    if (isMobile) {
+      return Container(
+        width: double.infinity,
+        color: const Color(0xFF071426),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    _kHeroBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: const Color(0xFF071426)),
+                  ),
+                  Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.6, 1.0],
+                        colors: [
+                          Color(0x18071426),
+                          Color(0x66071426),
+                          Color(0xFF071426),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 10,
+                    runSpacing: 4,
+                    children: [
+                      Container(
+                        width: 24,
+                        height: 3,
+                        decoration: BoxDecoration(
+                          color: AppTheme.orange,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const Text(
+                        'TECHNOLOGY & INNOVATION',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.orange,
+                          letterSpacing: 1.8,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  RichText(
+                    text: const TextSpan(
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        height: 1.12,
+                        letterSpacing: -0.5,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: 'Technology &\n',
+                          style: TextStyle(color: AppTheme.white),
+                        ),
+                        TextSpan(
+                          text: 'Innovation',
+                          style: TextStyle(color: AppTheme.orange),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Engineering Ideas Into Impact.',
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.white,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Leveraging cutting-edge technologies to create smarter solutions, '
+                    'drive digital transformation, and build a more connected future.',
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 14,
+                      color: Color(0xFFC4D2E4),
+                      height: 1.6,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  _PillButton(
+                    label: 'Explore Our Innovations',
+                    primary: true,
+                    compact: true,
+                    icon: Icons.arrow_forward_ios_rounded,
+                    onTap: onExploreInnovations,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
 
     return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: heroHeight),
+      constraints: const BoxConstraints(minHeight: 540),
       child: SizedBox(
         width: double.infinity,
         child: Stack(
@@ -170,132 +297,133 @@ class _TechnologyHero extends StatelessWidget {
             // Multi-layer dark navy overlay with orange glow accent
             Positioned.fill(
               child: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
-                    stops: isMobile
-                        ? const [0.0, 0.70, 1.0]
-                        : const [0.0, 0.42, 0.82, 1.0],
-                    colors: isMobile
-                        ? const [
-                            Color(0xF8050D19),
-                            Color(0xE0050D19),
-                            Color(0x66050D19),
-                          ]
-                        : const [
-                            Color(0xF9050D19),
-                            Color(0xED050D19),
-                            Color(0x77071324),
-                            Color(0x2A071324),
-                          ],
+                    stops: [0.0, 0.42, 0.82, 1.0],
+                    colors: [
+                      Color(0xF9050D19),
+                      Color(0xED050D19),
+                      Color(0x77071324),
+                      Color(0x2A071324),
+                    ],
                   ),
                 ),
               ),
             ),
 
-            // Left-aligned Hero Content matching reference
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 20 : 56,
-                vertical: isMobile ? 48 : 64,
-              ),
+            // Left-aligned Hero Content aligned inside maxContentWidth
+            Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 620),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Orange accent dash line + text
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 10,
-                      runSpacing: 4,
-                      children: [
-                        Container(
-                          width: 26,
-                          height: 3,
-                          decoration: BoxDecoration(
-                            color: AppTheme.orange,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        const Text(
-                          'TECHNOLOGY & INNOVATION',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppTheme.orange,
-                            letterSpacing: 1.8,
-                          ),
-                        ),
-                      ],
+                constraints:
+                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 48,
+                      vertical: 64,
                     ),
-
-                    const SizedBox(height: 18),
-
-                    // Main Headline: "Technology &" (white) \n "Innovation" (orange)
-                    RichText(
-                      text: TextSpan(
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: isMobile ? 36 : 52,
-                          fontWeight: FontWeight.w800,
-                          height: 1.1,
-                          letterSpacing: -0.5,
-                        ),
-                        children: const [
-                          TextSpan(
-                            text: 'Technology &\n',
-                            style: TextStyle(color: AppTheme.white),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 640),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Orange accent dash line + text
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 10,
+                            runSpacing: 4,
+                            children: [
+                              Container(
+                                width: 26,
+                                height: 3,
+                                decoration: BoxDecoration(
+                                  color: AppTheme.orange,
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                              const Text(
+                                'TECHNOLOGY & INNOVATION',
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.orange,
+                                  letterSpacing: 1.8,
+                                ),
+                              ),
+                            ],
                           ),
-                          TextSpan(
-                            text: 'Innovation',
-                            style: TextStyle(color: AppTheme.orange),
+
+                          const SizedBox(height: 18),
+
+                          // Main Headline: "Technology &" (white) \n "Innovation" (orange)
+                          RichText(
+                            text: const TextSpan(
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 52,
+                                fontWeight: FontWeight.w800,
+                                height: 1.1,
+                                letterSpacing: -0.5,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: 'Technology &\n',
+                                  style: TextStyle(color: AppTheme.white),
+                                ),
+                                TextSpan(
+                                  text: 'Innovation',
+                                  style: TextStyle(color: AppTheme.orange),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          const SizedBox(height: 14),
+
+                          // Subtitle: "Engineering Ideas Into Impact."
+                          const Text(
+                            'Engineering Ideas Into Impact.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.white,
+                              letterSpacing: -0.2,
+                            ),
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          // Description matching reference
+                          const Text(
+                            'Leveraging cutting-edge technologies to create smarter solutions, '
+                            'drive digital transformation, and build a more connected future.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 16,
+                              color: Color(0xFFC4D2E4),
+                              height: 1.6,
+                            ),
+                          ),
+
+                          const SizedBox(height: 28),
+
+                          // Single CTA Button matching reference: "Explore Our Innovations >"
+                          _PillButton(
+                            label: 'Explore Our Innovations',
+                            primary: true,
+                            icon: Icons.arrow_forward_ios_rounded,
+                            onTap: onExploreInnovations,
                           ),
                         ],
                       ),
                     ),
-
-                    const SizedBox(height: 14),
-
-                    // Subtitle: "Engineering Ideas Into Impact."
-                    const Text(
-                      'Engineering Ideas Into Impact.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.white,
-                        letterSpacing: -0.2,
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    // Description matching reference
-                    const Text(
-                      'Leveraging cutting-edge technologies to create smarter solutions, '
-                      'drive digital transformation, and build a more connected future.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 14.5,
-                        color: Color(0xFFBAC7D5),
-                        height: 1.55,
-                      ),
-                    ),
-
-                    const SizedBox(height: 28),
-
-                    // Single CTA Button matching reference: "Explore Our Innovations >"
-                    _PillButton(
-                      label: 'Explore Our Innovations',
-                      primary: true,
-                      icon: Icons.arrow_forward_ios_rounded,
-                      onTap: onExploreInnovations,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -1760,12 +1888,14 @@ class _PillButton extends StatefulWidget {
     required this.label,
     required this.onTap,
     this.primary = true,
+    this.compact = false,
     this.icon,
   });
 
   final String label;
   final VoidCallback onTap;
   final bool primary;
+  final bool compact;
   final IconData? icon;
 
   @override
@@ -1778,6 +1908,7 @@ class _PillButtonState extends State<_PillButton> {
   @override
   Widget build(BuildContext context) {
     final primary = widget.primary;
+    final compact = widget.compact || AppTheme.isMobile(context);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -1787,7 +1918,10 @@ class _PillButtonState extends State<_PillButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 18 : 24,
+            vertical: compact ? 10 : 13,
+          ),
           decoration: BoxDecoration(
             color: primary
                 ? (_hovered ? AppTheme.orangeLight : AppTheme.orange)
@@ -1815,14 +1949,16 @@ class _PillButtonState extends State<_PillButton> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                widget.label,
-                style: const TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
-                  letterSpacing: 0.2,
+              Flexible(
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: compact ? 13 : 14.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                    letterSpacing: 0.2,
+                  ),
                 ),
               ),
               if (widget.icon != null) ...[
@@ -1830,7 +1966,7 @@ class _PillButtonState extends State<_PillButton> {
                 Icon(
                   widget.icon,
                   color: AppTheme.white,
-                  size: 13,
+                  size: compact ? 13 : 14,
                 ),
               ],
             ],

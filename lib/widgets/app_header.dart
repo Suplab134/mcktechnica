@@ -285,18 +285,18 @@ class _NavLinks extends StatelessWidget {
     final double px;
 
     if (screenW >= 1560) {
-      fs = 13.5;
-      px = 10.0;
+      fs = 14.5;
+      px = 11.0;
     } else if (screenW >= 1400) {
-      fs = 13.0;
-      px = 7.5;
+      fs = 14.0;
+      px = 8.5;
     } else if (screenW >= 1260) {
-      fs = 12.0;
-      px = 5.5;
+      fs = 13.0;
+      px = 6.5;
     } else {
       // 1160–1259 px
-      fs = 11.5;
-      px = 4.5;
+      fs = 12.5;
+      px = 5.0;
     }
 
     return Row(

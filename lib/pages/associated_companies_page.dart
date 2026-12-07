@@ -105,105 +105,104 @@ class _AssociatedHero extends StatelessWidget {
         final w = constraints.maxWidth;
         final isMobile = w < AppTheme.mobileBreakpoint;
         if (isMobile) {
-          return ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 300),
-            child: SizedBox(
-              width: double.infinity,
-              child: Stack(
-                fit: StackFit.loose,
-                children: [
-                  Positioned.fill(
-                    child: Image.asset(
-                      _kHeroBg,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.centerRight,
-                      errorBuilder: (ctx, err, stack) =>
-                          Container(color: const Color(0xFF060F1E)),
-                    ),
-                  ),
-                  Positioned.fill(
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          stops: [0.0, 0.75, 1.0],
-                          colors: [
-                            Color(0xF6060F1E),
-                            Color(0xCC060F1E),
-                            Color(0x66060F1E),
-                          ],
+          return Container(
+            width: double.infinity,
+            color: const Color(0xFF060F1E),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        _kHeroBg,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.center,
+                        errorBuilder: (ctx, err, stack) =>
+                            Container(color: const Color(0xFF060F1E)),
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0.0, 0.6, 1.0],
+                            colors: [
+                              Color(0x18060F1E),
+                              Color(0x66060F1E),
+                              Color(0xFF060F1E),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 48,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 28,
-                              height: 3,
-                              decoration: BoxDecoration(
-                                color: AppTheme.orange,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 24,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: AppTheme.orange,
+                              borderRadius: BorderRadius.circular(2),
                             ),
-                            const SizedBox(width: 10),
-                            const Text(
-                              'ASSOCIATED COMPANIES',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.orange,
-                                letterSpacing: 1.8,
-                              ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Text(
+                            'ASSOCIATED COMPANIES',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.orange,
+                              letterSpacing: 1.8,
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-                        const Text(
-                          'Associated\nCompanies',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 32,
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.white,
-                            height: 1.12,
-                            letterSpacing: -0.5,
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Associated Companies',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 28,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.white,
+                          height: 1.15,
+                          letterSpacing: -0.4,
                         ),
-                        const SizedBox(height: 14),
-                        const Text(
-                          'Strategic businesses within the MCKTECHNICA ecosystem, '
-                          'each with a distinct market focus and brand identity.',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 13.5,
-                            color: Color(0xFFBAC7D5),
-                            height: 1.55,
-                          ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Strategic businesses within the MCKTECHNICA ecosystem, '
+                        'each with a distinct market focus and brand identity.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 14.5,
+                          color: Color(0xFFC4D2E4),
+                          height: 1.6,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           );
         }
 
-        final height = (w * 0.28).clamp(280.0, 380.0);
+        final height = (w * 0.28).clamp(300.0, 400.0);
 
         return SizedBox(
           width: double.infinity,
@@ -237,77 +236,80 @@ class _AssociatedHero extends StatelessWidget {
                 ),
               ),
 
-              // Content
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 56,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 620),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Orange dash line + text
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
+              // Content aligned to maxContentWidth
+              Center(
+                child: ConstrainedBox(
+                  constraints:
+                      const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 48,
+                      ),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 640),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              width: 28,
-                              height: 3,
-                              decoration: BoxDecoration(
-                                color: AppTheme.orange,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 28,
+                                  height: 3,
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.orange,
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                const Text(
+                                  'ASSOCIATED COMPANIES',
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppTheme.orange,
+                                    letterSpacing: 1.8,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 10),
+
+                            const SizedBox(height: 18),
+
                             const Text(
-                              'ASSOCIATED COMPANIES',
+                              'Associated\nCompanies',
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.orange,
-                                letterSpacing: 1.8,
+                                fontSize: 48,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.white,
+                                height: 1.12,
+                                letterSpacing: -0.5,
+                              ),
+                            ),
+
+                            const SizedBox(height: 14),
+
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 560),
+                              child: const Text(
+                                'Strategic businesses within the MCKTECHNICA ecosystem, '
+                                'each with a distinct market focus and brand identity.',
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 16.5,
+                                  color: Color(0xFFC4D2E4),
+                                  height: 1.6,
+                                ),
                               ),
                             ),
                           ],
                         ),
-
-                        const SizedBox(height: 20),
-
-                        // Main Headline
-                        const Text(
-                          'Associated\nCompanies',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 44,
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.white,
-                            height: 1.12,
-                            letterSpacing: -0.5,
-                          ),
-                        ),
-
-                        const SizedBox(height: 14),
-
-                        // Subtitle
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 520),
-                          child: const Text(
-                            'Strategic businesses within the MCKTECHNICA ecosystem, '
-                            'each with a distinct market focus and brand identity.',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 15,
-                              color: Color(0xFFBAC7D5),
-                              height: 1.55,
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),

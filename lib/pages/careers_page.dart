@@ -159,6 +159,8 @@ class _OrangeButtonState extends State<_OrangeButton> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hov = true),
@@ -168,7 +170,10 @@ class _OrangeButtonState extends State<_OrangeButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           width: widget.fullWidth ? double.infinity : null,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 18 : 24,
+            vertical: isMobile ? 10 : 13,
+          ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
             borderRadius: BorderRadius.circular(24),
@@ -226,6 +231,8 @@ class _OutlineButtonState extends State<_OutlineButton> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hov = true),
@@ -235,7 +242,10 @@ class _OutlineButtonState extends State<_OutlineButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           width: widget.fullWidth ? double.infinity : null,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 18 : 24,
+            vertical: isMobile ? 10 : 13,
+          ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.white.withValues(alpha: 0.08) : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
@@ -287,7 +297,58 @@ class _CareersHero extends StatelessWidget {
     return LayoutBuilder(builder: (context, constraints) {
       final w        = constraints.maxWidth;
       final isMobile = w < AppTheme.mobileBreakpoint;
-      final height   = isMobile ? 500.0 : (w * 0.40).clamp(480.0, 640.0);
+
+      if (isMobile) {
+        return Container(
+          width: double.infinity,
+          color: AppTheme.navyDark,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      _kHeroBg,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: AppTheme.navyDark),
+                    ),
+                    Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.6, 1.0],
+                          colors: [
+                            Color(0x180A1628),
+                            Color(0x660A1628),
+                            Color(0xFF0A1628),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+                child: _HeroText(
+                  isMobile: true,
+                  onViewPositions: onViewPositions,
+                  onWhyWorkWithUs: onWhyWorkWithUs,
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      final height = (w * 0.40).clamp(480.0, 640.0);
 
       return SizedBox(
         width: double.infinity,
@@ -303,43 +364,39 @@ class _CareersHero extends StatelessWidget {
                   Container(color: AppTheme.navyDark),
             ),
             Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
-                  stops: isMobile
-                      ? const [0.0, 0.7, 1.0]
-                      : const [0.0, 0.45, 0.80, 1.0],
-                  colors: isMobile
-                      ? const [
-                          Color(0xF2060F1E),
-                          Color(0xDD060F1E),
-                          Color(0x99060F1E),
-                        ]
-                      : const [
-                          Color(0xF5060F1E),
-                          Color(0xCC060F1E),
-                          Color(0x66060F1E),
-                          Color(0x22060F1E),
-                        ],
+                  stops: [0.0, 0.45, 0.80, 1.0],
+                  colors: [
+                    Color(0xF5060F1E),
+                    Color(0xCC060F1E),
+                    Color(0x66060F1E),
+                    Color(0x22060F1E),
+                  ],
                 ),
               ),
             ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 20 : 56,
-                  vertical: isMobile ? 36 : 56,
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: isMobile ? double.infinity : (w * 0.52).clamp(0, 580),
-                  ),
-                  child: _HeroText(
-                    isMobile: isMobile,
-                    onViewPositions: onViewPositions,
-                    onWhyWorkWithUs: onWhyWorkWithUs,
+            Center(
+              child: ConstrainedBox(
+                constraints:
+                    const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 48,
+                      vertical: 56,
+                    ),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 620),
+                      child: _HeroText(
+                        isMobile: false,
+                        onViewPositions: onViewPositions,
+                        onWhyWorkWithUs: onWhyWorkWithUs,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -363,14 +420,14 @@ class _HeroText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double fs = isMobile ? 30 : 44;
+    final double fs = isMobile ? 29 : 50;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const _Eyebrow('CAREERS AT MCKTECHNICA'),
-        const SizedBox(height: 18),
+        SizedBox(height: isMobile ? 12 : 18),
         Text(
           'Build. Innovate.\nCreate Real Impact.',
           style: TextStyle(
@@ -382,31 +439,31 @@ class _HeroText extends StatelessWidget {
             letterSpacing: -0.5,
           ),
         ),
-        const SizedBox(height: 18),
-        const Text(
+        SizedBox(height: isMobile ? 12 : 18),
+        Text(
           'Be part of a technology-led enterprise that is building digital products, '
           'businesses and solutions for a more connected and inclusive future.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: isMobile ? 14 : 16.5,
             fontWeight: FontWeight.w400,
-            color: Color(0xFFB8C8DC),
+            color: const Color(0xFFC4D2E4),
             height: 1.65,
           ),
         ),
-        const SizedBox(height: 32),
+        SizedBox(height: isMobile ? 22 : 32),
         Wrap(
-          spacing: 14,
-          runSpacing: 12,
+          spacing: isMobile ? 10 : 14,
+          runSpacing: 10,
           children: [
             _OrangeButton(
               label: 'View Open Positions',
-              fullWidth: isMobile,
+              fullWidth: false,
               onTap: onViewPositions,
             ),
             _OutlineButton(
               label: 'Why Work With Us',
-              fullWidth: isMobile,
+              fullWidth: false,
               onTap: onWhyWorkWithUs,
             ),
           ],
@@ -1912,10 +1969,10 @@ class _CTAMobile extends StatelessWidget {
             height: 1.6,
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 22),
         _OrangeButton(
           label: 'View Open Positions',
-          fullWidth: true,
+          fullWidth: false,
           onTap: () => CareersPage._scrollTo(_positionsKey),
         ),
       ],

@@ -63,7 +63,7 @@ class StatisticsSection extends StatelessWidget {
           ),
         ),
         padding: EdgeInsets.symmetric(
-          vertical:   isMobile ? 24 : 20,
+          vertical:   isMobile ? 24 : 30,
           horizontal: isMobile ? 0  : 48,
         ),
         child: Center(
@@ -120,17 +120,26 @@ class _MobileStrip extends StatelessWidget {
       builder: (context, constraints) {
         final w = constraints.maxWidth;
         final cols = w >= 340 ? 2 : 1;
-        final itemW = cols == 2 ? (w - 40 - 16) / 2 : (w - 40);
+        final itemW = cols == 2 ? (w - 40 - 10) / 2 : (w - 40);
 
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Wrap(
-            spacing: 16,
-            runSpacing: 16,
+            spacing: 10,
+            runSpacing: 10,
             alignment: WrapAlignment.start,
             children: stats
-                .map((s) => SizedBox(
+                .map((s) => Container(
                       width: itemW,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0B192E),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xFF1A2D48)),
+                      ),
                       child: _StatCell(stat: s, isMobile: true),
                     ))
                 .toList(),
@@ -154,8 +163,8 @@ class _StatCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(
-        vertical: isMobile ? 6 : 16,
-        horizontal: isMobile ? 2 : 8,
+        vertical: isMobile ? 2 : 12,
+        horizontal: isMobile ? 0 : 8,
       ),
       child: Row(
         mainAxisAlignment:
@@ -167,10 +176,10 @@ class _StatCell extends StatelessWidget {
           Icon(
             stat.icon,
             color: AppTheme.orange,
-            size: isMobile ? 36 : 48,
+            size: isMobile ? 28 : 44,
           ),
 
-          const SizedBox(width: 10),
+          SizedBox(width: isMobile ? 10 : 12),
 
           // Value + two-line label (Flexible prevents any right overflow)
           Flexible(
@@ -184,33 +193,33 @@ class _StatCell extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
                     fontSize: _isNumeric(stat.value)
-                        ? (isMobile ? 20 : 22)
-                        : (isMobile ? 16 : 18),
+                        ? (isMobile ? 20 : 26)
+                        : (isMobile ? 15 : 20),
                     fontWeight: FontWeight.w800,
                     color: _isNumeric(stat.value)
                         ? AppTheme.white
                         : AppTheme.orange,
-                    height: 1.1,
+                    height: 1.15,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Text(
                   stat.line1,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 11,
+                    fontSize: isMobile ? 11.5 : 13,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFF8898B2),
+                    color: const Color(0xFF93A5C0),
                     height: 1.3,
                   ),
                 ),
                 Text(
                   stat.line2,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 11,
+                    fontSize: isMobile ? 11.5 : 13,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFF8898B2),
+                    color: const Color(0xFF93A5C0),
                     height: 1.3,
                   ),
                 ),

@@ -64,20 +64,20 @@ class _DesktopStrip extends StatelessWidget {
   _StripScale _scale() {
     if (availableW >= 1500) {
       return const _StripScale(
-          iconSize: 36, containerSize: 60, fontSize: 14, subFontSize: 12,
-          vPad: 26, hPad: 12, gap: 16);
+          iconSize: 34, containerSize: 58, fontSize: 15.5, subFontSize: 13.5,
+          vPad: 28, hPad: 12, gap: 16);
     } else if (availableW >= 1200) {
       return const _StripScale(
-          iconSize: 32, containerSize: 54, fontSize: 13, subFontSize: 11.5,
-          vPad: 24, hPad: 8, gap: 14);
+          iconSize: 32, containerSize: 54, fontSize: 15, subFontSize: 13,
+          vPad: 26, hPad: 10, gap: 14);
     } else if (availableW >= 1000) {
       return const _StripScale(
-          iconSize: 28, containerSize: 48, fontSize: 12.5, subFontSize: 11,
-          vPad: 22, hPad: 6, gap: 12);
+          iconSize: 28, containerSize: 48, fontSize: 14, subFontSize: 12,
+          vPad: 24, hPad: 8, gap: 12);
     } else {
       // 768–999 px (tablet in desktop branch)
       return const _StripScale(
-          iconSize: 26, containerSize: 44, fontSize: 12, subFontSize: 10.5,
+          iconSize: 26, containerSize: 44, fontSize: 13, subFontSize: 11.5,
           vPad: 20, hPad: 4, gap: 10);
     }
   }
@@ -182,7 +182,7 @@ class _DesktopCell extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile strip — horizontally scrollable
+// Mobile strip — clean 2-column capability tiles (no hidden offscreen scroll)
 // ─────────────────────────────────────────────────────────────────────────────
 class _MobileStrip extends StatelessWidget {
   const _MobileStrip({required this.items});
@@ -190,22 +190,77 @@ class _MobileStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Fixed scale for mobile scroll
-    const s = _StripScale(
-        iconSize: 26, containerSize: 44, fontSize: 13, subFontSize: 11,
-        vPad: 18, hPad: 0, gap: 12);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final cols = w >= 340 ? 2 : 1;
+        final tileW = cols == 2 ? (w - 40 - 10) / 2 : (w - 40);
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(
-        children: items
-            .map((item) => Padding(
-                  padding: const EdgeInsets.only(right: 28),
-                  child: _DesktopCell(item: item, scale: s),
-                ))
-            .toList(),
-      ),
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: items.map((item) {
+              return Container(
+                width: tileW,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B192E),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF1A2D48)),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: AppTheme.orange.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(item.icon, color: AppTheme.orange, size: 18),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            item.action,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.white,
+                              height: 1.15,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            item.subject,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFF94A3B8),
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        );
+      },
     );
   }
 }

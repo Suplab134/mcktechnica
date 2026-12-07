@@ -33,109 +33,107 @@ class TechnologySection extends StatelessWidget {
         final w        = constraints.maxWidth;
         final isMobile = w < AppTheme.mobileBreakpoint;
 
-        // Desktop/Tablet use responsive proportional height; Mobile expands naturally to never clip/overflow
         if (isMobile) {
-          return ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 540),
-            child: SizedBox(
-              width: double.infinity,
-              child: Stack(
-                fit: StackFit.loose,
-                children: [
-                  Positioned.fill(
-                    child: Image.asset(
-                      _kTechBg,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.center,
-                      errorBuilder: (context, error, stackTrace) =>
-                          Container(color: const Color(0xFF060D1A)),
-                    ),
-                  ),
-                  Positioned.fill(
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.0, 0.45, 1.0],
-                          colors: [
-                            Color(0xBB060D1A),
-                            Color(0xCC060D1A),
-                            Color(0xEE060D1A),
-                          ],
+          return Container(
+            width: double.infinity,
+            color: const Color(0xFF060D1A),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        _kTechBg,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.center,
+                        errorBuilder: (context, error, stackTrace) =>
+                            Container(color: const Color(0xFF060D1A)),
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0.0, 0.6, 1.0],
+                            colors: [
+                              Color(0x18060D1A),
+                              Color(0x77060D1A),
+                              Color(0xFF060D1A),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 44,
-                    ),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                            maxWidth: AppTheme.maxContentWidth),
-                        child: _TechContent(techs: _techs),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+                  child: _TechContent(techs: _techs),
+                ),
+              ],
             ),
           );
         }
 
-        // Responsive section height for Tablet & Desktop
-        final double sectionH = (w * 0.40).clamp(420.0, 560.0);
+        // Responsive minimum height for Tablet & Desktop so larger typography always breathes
+        final double minH = (w * 0.42).clamp(460.0, 600.0);
 
-        return SizedBox(
-          width:  double.infinity,
-          height: sectionH,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // ── 1. Full-width AI chip image — entire background ─────
-              Image.asset(
-                _kTechBg,
-                fit: BoxFit.cover,
-                // Centre on the chip for best visual on all widths
-                alignment: Alignment.center,
-                errorBuilder: (context, error, stackTrace) =>
-                    Container(color: const Color(0xFF060D1A)),
-              ),
-
-              // ── 2. Dark overlay — reduced opacity so image shows through ──
-              Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end:   Alignment.centerRight,
-                    stops: [0.0, 0.42, 1.0],
-                    colors: [
-                      Color(0x88060D1A), // lighter left — chip art visible
-                      Color(0x77060D1A), // mid
-                      Color(0xBB060D1A), // slightly darker right — text readable
-                    ],
+        return ConstrainedBox(
+          constraints: BoxConstraints(minHeight: minH),
+          child: SizedBox(
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.loose,
+              children: [
+                // ── 1. Full-width AI chip image — entire background ─────
+                Positioned.fill(
+                  child: Image.asset(
+                    _kTechBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (context, error, stackTrace) =>
+                        Container(color: const Color(0xFF060D1A)),
                   ),
                 ),
-              ),
 
-              // ── 3. Content — right-aligned column over the image ────
-              Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                      maxWidth: AppTheme.maxContentWidth),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 48,
-                      vertical:   0,
+                // ── 2. Dark overlay — reduced opacity so image shows through ──
+                Positioned.fill(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        stops: [0.0, 0.42, 1.0],
+                        colors: [
+                          Color(0x88060D1A),
+                          Color(0x77060D1A),
+                          Color(0xCC060D1A),
+                        ],
+                      ),
                     ),
-                    child: _DesktopRow(techs: _techs),
                   ),
                 ),
-              ),
-            ],
+
+                // ── 3. Content — right-aligned column over the image ────
+                Center(
+                  child: ConstrainedBox(
+                    constraints:
+                        const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 48,
+                        vertical: 56,
+                      ),
+                      child: _DesktopRow(techs: _techs),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -196,11 +194,11 @@ class _TechContent extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text(
+            Text(
               'TECHNOLOGY & INNOVATION',
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 10,
+                fontSize: isMobile ? 11 : 12.5,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.orange,
                 letterSpacing: 1.8,
@@ -215,7 +213,7 @@ class _TechContent extends StatelessWidget {
           'Exploring Technologies That\nShape What Comes Next.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: isMobile ? 26 : 36,
+            fontSize: isMobile ? 25 : 38,
             fontWeight: FontWeight.w800,
             color: AppTheme.white,
             height: 1.2,
@@ -225,15 +223,15 @@ class _TechContent extends StatelessWidget {
 
         const SizedBox(height: 14),
 
-        const Text(
+        Text(
           'Present the technology domains that inform MCKTECHNICA\'s '
           'interests and future direction.',
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
+            fontSize: isMobile ? 14 : 16.5,
             fontWeight: FontWeight.w400,
-            color: Color(0xFF8898B2),
-            height: 1.6,
+            color: const Color(0xFFAAB8CE),
+            height: 1.65,
           ),
         ),
 
@@ -243,7 +241,7 @@ class _TechContent extends StatelessWidget {
 
         const SizedBox(height: 28),
 
-        const _ExploreCTA(),
+        _ExploreCTA(compact: isMobile),
       ],
     );
   }
@@ -260,27 +258,72 @@ class _TechItemsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isMobile) {
-      return Wrap(
-        spacing: 20,
-        runSpacing: 20,
-        children: techs
-            .map((t) => SizedBox(width: 90, child: _TechItem(tech: t)))
-            .toList(),
+      return LayoutBuilder(
+        builder: (ctx, constraints) {
+          final w = constraints.maxWidth;
+          final cols = w >= 320 ? 2 : 1;
+          final cardW = cols == 2 ? (w - 10) / 2 : w;
+
+          return Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: techs.map((t) {
+              return Container(
+                width: cardW,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B192E),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF1A2D48)),
+                ),
+                child: Row(
+                  children: [
+                    Icon(t.icon, color: AppTheme.orange, size: 26),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            t.name,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.white,
+                              height: 1.15,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            t.label.replaceAll('\n', ' '),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 11.5,
+                              color: Color(0xFF94A3B8),
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          );
+        },
       );
     }
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: techs.asMap().entries.map((e) {
-        final isLast = e.key == techs.length - 1;
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _TechItem(tech: e.value),
-            if (!isLast) const SizedBox(width: 32),
-          ],
-        );
-      }).toList(),
+    return Wrap(
+      spacing: 28,
+      runSpacing: 20,
+      children: techs.map((t) => _TechItem(tech: t)).toList(),
     );
   }
 }
@@ -294,28 +337,28 @@ class _TechItem extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(tech.icon, color: AppTheme.orange, size: 48),
+        Icon(tech.icon, color: AppTheme.orange, size: 46),
         const SizedBox(height: 10),
         Text(
           tech.name,
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 14,
+            fontSize: 15.5,
             fontWeight: FontWeight.w700,
             color: AppTheme.white,
             height: 1.2,
           ),
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: 4),
         Text(
           tech.label,
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: FontWeight.w400,
-            color: Color(0xFF7888AA),
+            color: Color(0xFF93A5C0),
             height: 1.3,
           ),
         ),
@@ -328,7 +371,9 @@ class _TechItem extends StatelessWidget {
 // CTA
 // ─────────────────────────────────────────────────────────────────────────────
 class _ExploreCTA extends StatefulWidget {
-  const _ExploreCTA();
+  const _ExploreCTA({this.compact = false});
+  final bool compact;
+
   @override
   State<_ExploreCTA> createState() => _ExploreCTAState();
 }
@@ -346,7 +391,10 @@ class _ExploreCTAState extends State<_ExploreCTA> {
         onTap: () => context.go('/technology-innovation'),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: widget.compact ? 18 : 24,
+            vertical: widget.compact ? 10 : 13,
+          ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orange : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
@@ -360,7 +408,7 @@ class _ExploreCTAState extends State<_ExploreCTA> {
                   'Explore Technology & Innovation',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 13,
+                    fontSize: widget.compact ? 13 : 14.5,
                     fontWeight: FontWeight.w700,
                     color: _hov ? AppTheme.white : AppTheme.orange,
                     letterSpacing: 0.3,
@@ -369,7 +417,8 @@ class _ExploreCTAState extends State<_ExploreCTA> {
               ),
               const SizedBox(width: 8),
               Icon(Icons.arrow_forward_rounded,
-                  color: _hov ? AppTheme.white : AppTheme.orange, size: 15),
+                  color: _hov ? AppTheme.white : AppTheme.orange,
+                  size: widget.compact ? 14 : 16),
             ],
           ),
         ),

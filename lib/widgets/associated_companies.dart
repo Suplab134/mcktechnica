@@ -19,7 +19,7 @@ class AssociatedCompanies extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: isMobile ? 20 : 48,
-              vertical:   isMobile ? 40 : 48,
+              vertical:   isMobile ? 44 : 64,
             ),
             child: isMobile
                 ? const _MobileLayout()
@@ -67,7 +67,7 @@ class _DesktopLayout extends StatelessWidget {
                       'ASSOCIATED COMPANIES',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 11,
+                        fontSize: 12.5,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.orange,
                         letterSpacing: 1.8,
@@ -80,25 +80,25 @@ class _DesktopLayout extends StatelessWidget {
                   'Our Associated Companies',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 32,
+                    fontSize: 36,
                     fontWeight: FontWeight.w800,
                     color: Color(0xFF0A1628),
                     letterSpacing: -0.4,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 const Text(
                   'Strategic businesses within the MCKTECHNICA ecosystem.',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 14.5,
+                    fontSize: 16,
                     fontWeight: FontWeight.w400,
                     color: Color(0xFF5A6880),
                   ),
                 ),
               ],
             ),
-            const _ExploreAllButton(),
+            const _ExploreAllButton(compact: false),
           ],
         ),
 
@@ -182,7 +182,7 @@ class _MobileLayout extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        const _ExploreAllButton(),
+        const _ExploreAllButton(compact: true),
         const SizedBox(height: 24),
         _CompanyCard(company: _clotree),
         const SizedBox(height: 16),
@@ -196,7 +196,8 @@ class _MobileLayout extends StatelessWidget {
 // Explore All Button
 // ─────────────────────────────────────────────────────────────────────────────
 class _ExploreAllButton extends StatefulWidget {
-  const _ExploreAllButton();
+  const _ExploreAllButton({this.compact = false});
+  final bool compact;
 
   @override
   State<_ExploreAllButton> createState() => _ExploreAllButtonState();
@@ -215,7 +216,10 @@ class _ExploreAllButtonState extends State<_ExploreAllButton> {
         onTap: () => context.go('/associated-companies'),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
+          padding: EdgeInsets.symmetric(
+            horizontal: widget.compact ? 16 : 22,
+            vertical: widget.compact ? 9.5 : 12,
+          ),
           decoration: BoxDecoration(
             color: _hovered ? AppTheme.orange : Colors.transparent,
             borderRadius: BorderRadius.circular(24),
@@ -240,7 +244,7 @@ class _ExploreAllButtonState extends State<_ExploreAllButton> {
                 'Explore All Associated Companies',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
+                  fontSize: widget.compact ? 12.5 : 14,
                   fontWeight: FontWeight.w700,
                   color: _hovered ? AppTheme.white : AppTheme.orange,
                   letterSpacing: 0.2,
@@ -250,7 +254,7 @@ class _ExploreAllButtonState extends State<_ExploreAllButton> {
               Icon(
                 Icons.arrow_forward_rounded,
                 color: _hovered ? AppTheme.white : AppTheme.orange,
-                size: 15,
+                size: widget.compact ? 14 : 15,
               ),
             ],
           ),
@@ -342,7 +346,9 @@ class _CompanyCardState extends State<_CompanyCard> {
             onTap: () => context.go(c.profileRoute),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
-              height: useStacked ? null : 190,
+              constraints: useStacked
+                  ? null
+                  : const BoxConstraints(minHeight: 205),
               decoration: BoxDecoration(
                 color: AppTheme.white,
                 borderRadius: BorderRadius.circular(16),
@@ -373,27 +379,28 @@ class _CompanyCardState extends State<_CompanyCard> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                          padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 child: Container(
-                                  width: 72,
-                                  height: 84,
-                                  color: const Color(0xFFF9FAFB),
+                                  width: 56,
+                                  height: 56,
+                                  padding: const EdgeInsets.all(4),
+                                  color: const Color(0xFFF8FAFC),
                                   child: Image.asset(
                                     c.logoAsset,
                                     fit: BoxFit.contain,
                                     errorBuilder: (ctx, err, stack) => Container(
                                       color: AppTheme.orange.withValues(alpha: 0.12),
-                                      child: const Icon(Icons.business, color: AppTheme.orange, size: 30),
+                                      child: const Icon(Icons.business, color: AppTheme.orange, size: 26),
                                     ),
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 14),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
@@ -429,7 +436,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                           ),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    const SizedBox(height: 6),
                                     _StatusBadge(
                                       label: c.badgeLabel,
                                       bgColor: c.badgeColor,
@@ -438,12 +445,17 @@ class _CompanyCardState extends State<_CompanyCard> {
                                   ],
                                 ),
                               ),
+                              const Icon(
+                                Icons.chevron_right_rounded,
+                                color: AppTheme.orange,
+                                size: 22,
+                              ),
                             ],
                           ),
                         ),
                         const Divider(height: 1, color: Color(0xFFE2E8F0)),
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                          padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
@@ -455,7 +467,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                   fontSize: 13.5,
                                   fontWeight: FontWeight.w400,
                                   color: Color(0xFF5A6880),
-                                  height: 1.55,
+                                  height: 1.5,
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -489,17 +501,17 @@ class _CompanyCardState extends State<_CompanyCard> {
                       children: [
                         // ── Left section: logo + name + badge (horizontal) ───────
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              // Logo — 86×108
+                              // Logo — 88×110
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(12),
                                 child: Container(
-                                  width: 86,
-                                  height: 108,
+                                  width: 88,
+                                  height: 110,
                                   color: const Color(0xFFF9FAFB),
                                   child: Image.asset(
                                     c.logoAsset,
@@ -511,7 +523,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 14),
+                              const SizedBox(width: 16),
                               // Name + trademark + badge (vertical)
                               Column(
                                 mainAxisSize: MainAxisSize.min,
@@ -525,7 +537,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                         c.name,
                                         style: const TextStyle(
                                           fontFamily: AppTheme.fontFamily,
-                                          fontSize: 16,
+                                          fontSize: 18,
                                           fontWeight: FontWeight.w800,
                                           color: Color(0xFF0A1628),
                                           letterSpacing: 0.2,
@@ -538,7 +550,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                             '®',
                                             style: TextStyle(
                                               fontFamily: AppTheme.fontFamily,
-                                              fontSize: 8,
+                                              fontSize: 9,
                                               color: Color(0xFF8898B2),
                                             ),
                                           ),
@@ -558,12 +570,12 @@ class _CompanyCardState extends State<_CompanyCard> {
                         ),
 
                         // ── Divider ──────────────────────────────────────────────
-                        Container(width: 1, height: 100, color: const Color(0xFFE2E8F0)),
+                        Container(width: 1, height: 110, color: const Color(0xFFE2E8F0)),
 
                         // ── Centre column: description + View Profile CTA ──────
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -575,13 +587,13 @@ class _CompanyCardState extends State<_CompanyCard> {
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontFamily: AppTheme.fontFamily,
-                                    fontSize: 13.5,
+                                    fontSize: 15,
                                     fontWeight: FontWeight.w400,
                                     color: Color(0xFF5A6880),
                                     height: 1.55,
                                   ),
                                 ),
-                                const SizedBox(height: 10),
+                                const SizedBox(height: 12),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: const [
@@ -589,7 +601,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                       'View Profile',
                                       style: TextStyle(
                                         fontFamily: AppTheme.fontFamily,
-                                        fontSize: 12.5,
+                                        fontSize: 13.5,
                                         fontWeight: FontWeight.w700,
                                         color: AppTheme.orange,
                                       ),
@@ -597,7 +609,7 @@ class _CompanyCardState extends State<_CompanyCard> {
                                     SizedBox(width: 5),
                                     Icon(
                                       Icons.arrow_forward_rounded,
-                                      size: 14,
+                                      size: 15,
                                       color: AppTheme.orange,
                                     ),
                                   ],

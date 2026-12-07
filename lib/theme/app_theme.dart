@@ -56,7 +56,7 @@ class AppTheme {
 
   static const TextStyle displayMedium = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 40,
+    fontSize: 42,
     fontWeight: FontWeight.w700,
     color: black,
     letterSpacing: -0.3,
@@ -65,7 +65,7 @@ class AppTheme {
 
   static const TextStyle headlineLarge = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 32,
+    fontSize: 34,
     fontWeight: FontWeight.w700,
     color: black,
     height: 1.25,
@@ -73,7 +73,7 @@ class AppTheme {
 
   static const TextStyle headlineMedium = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: FontWeight.w600,
     color: black,
     height: 1.3,
@@ -81,7 +81,7 @@ class AppTheme {
 
   static const TextStyle titleLarge = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 20,
+    fontSize: 21,
     fontWeight: FontWeight.w600,
     color: black,
     height: 1.4,
@@ -89,23 +89,23 @@ class AppTheme {
 
   static const TextStyle bodyLarge = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 16,
+    fontSize: 16.5,
     fontWeight: FontWeight.w400,
     color: midGrey,
-    height: 1.6,
+    height: 1.65,
   );
 
   static const TextStyle bodyMedium = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: FontWeight.w400,
     color: midGrey,
-    height: 1.6,
+    height: 1.65,
   );
 
   static const TextStyle labelLarge = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
     color: white,
     letterSpacing: 1.2,
@@ -113,7 +113,7 @@ class AppTheme {
 
   static const TextStyle navLink = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: FontWeight.w500,
     color: white,
     letterSpacing: 0.2,
@@ -121,7 +121,7 @@ class AppTheme {
 
   static const TextStyle navLinkActive = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
     color: white,
     letterSpacing: 0.2,
@@ -129,7 +129,7 @@ class AppTheme {
 
   static const TextStyle sectionEyebrow = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 11,
+    fontSize: 12.5,
     fontWeight: FontWeight.w700,
     color: orange,
     letterSpacing: 2.0,
@@ -137,7 +137,7 @@ class AppTheme {
 
   static const TextStyle sectionHeadingDark = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 30,
+    fontSize: 34,
     fontWeight: FontWeight.w800,
     color: Color(0xFF0A1628),
     height: 1.2,
@@ -146,7 +146,7 @@ class AppTheme {
 
   static const TextStyle sectionHeadingLight = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 30,
+    fontSize: 34,
     fontWeight: FontWeight.w800,
     color: white,
     height: 1.2,

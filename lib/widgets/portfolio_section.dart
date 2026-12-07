@@ -7,7 +7,6 @@ const _kPortfolioBg =
     'assets/images/Neon Earth Horizon with Orbital Arcs.webp';
 
 // ─── Card geometry ─────────────────────────────────────────────────────────
-const double _kCardPad    = 16.0;
 const double _kCardRadius = 12.0;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -92,13 +91,13 @@ class PortfolioSection extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: isMobile ? 20 : 48,
-                vertical:   isMobile ? 48 : 64,
+                vertical:   isMobile ? 44 : 76,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _PortfolioHeader(isMobile: isMobile),
-                  const SizedBox(height: 40),
+                  SizedBox(height: isMobile ? 28 : 44),
                   _PortfolioCardsGrid(
                     projects: _projects,
                     isMobile: isMobile,
@@ -135,13 +134,13 @@ class _PortfolioHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _eyebrow(),
-          const SizedBox(height: 14),
-          _title(),
-          const SizedBox(height: 14),
-          _description(),
-          const SizedBox(height: 20),
-          const _ViewFullPortfolioButton(),
+          _eyebrow(true),
+          const SizedBox(height: 12),
+          _title(true),
+          const SizedBox(height: 12),
+          _description(true),
+          const SizedBox(height: 18),
+          const _ViewFullPortfolioButton(compact: true),
         ],
       );
     }
@@ -152,27 +151,27 @@ class _PortfolioHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         // Row 1 — eyebrow
-        _eyebrow(),
+        _eyebrow(false),
         const SizedBox(height: 14),
 
         // Row 2 — title left, spacer, button far-right
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            _title(),
+            _title(false),
             const Spacer(),
-            const _ViewFullPortfolioButton(),
+            const _ViewFullPortfolioButton(compact: false),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
 
         // Row 3 — description
-        _description(),
+        _description(false),
       ],
     );
   }
 
-  Widget _eyebrow() => Row(
+  Widget _eyebrow(bool isMobile) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
@@ -183,11 +182,11 @@ class _PortfolioHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          const Text(
+          Text(
             'OUR PORTFOLIO',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 11,
+              fontSize: isMobile ? 11 : 12.5,
               fontWeight: FontWeight.w700,
               color: AppTheme.orange,
               letterSpacing: 2.0,
@@ -196,11 +195,11 @@ class _PortfolioHeader extends StatelessWidget {
         ],
       );
 
-  Widget _title() => const Text(
+  Widget _title(bool isMobile) => Text(
         'Our Business Portfolio',
         style: TextStyle(
           fontFamily: AppTheme.fontFamily,
-          fontSize: 32,
+          fontSize: isMobile ? 25 : 36,
           fontWeight: FontWeight.w800,
           color: AppTheme.white,
           height: 1.2,
@@ -208,16 +207,19 @@ class _PortfolioHeader extends StatelessWidget {
         ),
       );
 
-  Widget _description() => const Text(
-        'Our portfolio includes selected digital products and technology-enabled '
-        'initiatives at different stages of development. We present each project '
-        'according to its current approved status.',
-        style: TextStyle(
-          fontFamily: AppTheme.fontFamily,
-          fontSize: 14.5,
-          fontWeight: FontWeight.w400,
-          color: Color(0xFF9CA8BE),
-          height: 1.6,
+  Widget _description(bool isMobile) => ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 760),
+        child: Text(
+          'Our portfolio includes selected digital products and technology-enabled '
+          'initiatives at different stages of development. We present each project '
+          'according to its current approved status.',
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: isMobile ? 14 : 16,
+            fontWeight: FontWeight.w400,
+            color: const Color(0xFFAAB8CE),
+            height: 1.65,
+          ),
         ),
       );
 }
@@ -238,16 +240,15 @@ class _PortfolioCardsGrid extends StatelessWidget {
     final isTablet = AppTheme.isTablet(context);
 
     if (!isMobile && !isTablet) {
-      // Desktop — five equal-width square cards in a single row.
-      // AspectRatio(1) makes each card a perfect square regardless of width.
+      // Desktop — five equal-width slightly taller cards so 15.5px/13px typography breathes
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: projects
             .map((p) => Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
                     child: AspectRatio(
-                      aspectRatio: 1,
+                      aspectRatio: 0.84,
                       child: _PortfolioCard(project: p),
                     ),
                   ),
@@ -349,112 +350,188 @@ class _PortfolioCardState extends State<_PortfolioCard> {
               ),
           ],
         ),
-        padding: const EdgeInsets.all(_kCardPad),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center, // centre everything
-          mainAxisSize: widget.isMobileList ? MainAxisSize.min : MainAxisSize.max,
-          children: [
-            // ── Icon — bare orange icon, no background, no border ────
-            Icon(
-              widget.project.icon,
-              color: AppTheme.orange,
-              size: 44,
-            ),
-
-            const SizedBox(height: 10),
-
-            // ── Status badge ─────────────────────────────────────────
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: const Color(0xFF0A1830),
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: const Color(0xFF2A4060), width: 1),
-              ),
-              child: Text(
-                widget.project.status,
-                style: const TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 9.5,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF7A9AB8),
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            // ── Title — centred ───────────────────────────────────────
-            Text(
-              widget.project.title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: 13.5,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.white,
-                height: 1.25,
-              ),
-            ),
-
-            const SizedBox(height: 6),
-
-            // ── Description — centred, flexible on desktop square cards ──
-            if (widget.isMobileList)
-              Text(
-                widget.project.description,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: Color(0xFF7888AA),
-                  height: 1.5,
-                ),
+        padding: EdgeInsets.all(widget.isMobileList ? 14 : 18),
+        child: widget.isMobileList
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: AppTheme.orange.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: AppTheme.orange.withValues(alpha: 0.35),
+                      ),
+                    ),
+                    child: Icon(
+                      widget.project.icon,
+                      color: AppTheme.orange,
+                      size: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              widget.project.title,
+                              style: const TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.white,
+                                height: 1.2,
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF0A1830),
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(
+                                  color: const Color(0xFF2A4060),
+                                  width: 1,
+                                ),
+                              ),
+                              child: Text(
+                                widget.project.status,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF8FB0D0),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          widget.project.description,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xFF93A5C0),
+                            height: 1.45,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppTheme.orange,
+                    size: 22,
+                  ),
+                ],
               )
-            else
-              Expanded(
-                child: Text(
-                  widget.project.description,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.fade,
-                  style: const TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0xFF7888AA),
-                    height: 1.5,
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Icon(
+                    widget.project.icon,
+                    color: AppTheme.orange,
+                    size: 40,
                   ),
-                ),
+
+                  const SizedBox(height: 12),
+
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF0A1830),
+                      borderRadius: BorderRadius.circular(4),
+                      border:
+                          Border.all(color: const Color(0xFF2A4060), width: 1),
+                    ),
+                    child: Text(
+                      widget.project.status,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF8FB0D0),
+                        letterSpacing: 0.4,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  Text(
+                    widget.project.title,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.white,
+                      height: 1.25,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Expanded(
+                    child: Text(
+                      widget.project.description,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.fade,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: Color(0xFF93A5C0),
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'More Info',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: _hov ? AppTheme.orange : const Color(0xFF7B9AC0),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 14,
+                        color: _hov ? AppTheme.orange : const Color(0xFF7B9AC0),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-
-            const SizedBox(height: 10),
-
-            // ── More Info link ───────────────────────────────────────
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'More Info',
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: _hov ? AppTheme.orange : const Color(0xFF5A78A0),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 13,
-                  color: _hov ? AppTheme.orange : const Color(0xFF5A78A0),
-                ),
-              ],
-            ),
-          ],
-        ),
       ),
       ),
     );
@@ -465,7 +542,8 @@ class _PortfolioCardState extends State<_PortfolioCard> {
 // "View Full Portfolio" — pill-shaped solid orange button
 // ─────────────────────────────────────────────────────────────────────────────
 class _ViewFullPortfolioButton extends StatefulWidget {
-  const _ViewFullPortfolioButton();
+  const _ViewFullPortfolioButton({this.compact = false});
+  final bool compact;
 
   @override
   State<_ViewFullPortfolioButton> createState() =>
@@ -487,10 +565,12 @@ class _ViewFullPortfolioButtonState extends State<_ViewFullPortfolioButton> {
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+          padding: EdgeInsets.symmetric(
+            horizontal: widget.compact ? 18 : 24,
+            vertical: widget.compact ? 10 : 14,
+          ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
-            // Pill-shaped
             borderRadius: BorderRadius.circular(24),
             boxShadow: _hov
                 ? [
@@ -502,24 +582,24 @@ class _ViewFullPortfolioButtonState extends State<_ViewFullPortfolioButton> {
                   ]
                 : [],
           ),
-          child: const Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 'View Full Portfolio',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
+                  fontSize: widget.compact ? 13 : 14.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
                   letterSpacing: 0.3,
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Icon(
                 Icons.arrow_forward_rounded,
                 color: AppTheme.white,
-                size: 15,
+                size: widget.compact ? 14 : 16,
               ),
             ],
           ),

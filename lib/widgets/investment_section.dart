@@ -60,8 +60,8 @@ class InvestmentSection extends StatelessWidget {
                   const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 24 : 48,
-                  vertical:   isMobile ? 48 : 56,
+                  horizontal: isMobile ? 20 : 48,
+                  vertical:   isMobile ? 42 : 68,
                 ),
                 child: isMobile
                     ? const _MobileLayout()
@@ -116,26 +116,27 @@ class _MobileLayout extends StatelessWidget {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Heading(),
-        SizedBox(height: 20),
-        _Description(),
-        SizedBox(height: 28),
-        _CTAButton(fullWidth: true),
+        _Heading(isMobile: true),
+        SizedBox(height: 14),
+        _Description(isMobile: true),
+        SizedBox(height: 22),
+        _CTAButton(compact: true),
       ],
     );
   }
 }
 
 class _Heading extends StatelessWidget {
-  const _Heading();
+  const _Heading({this.isMobile = false});
+  final bool isMobile;
 
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    return Text(
       'Building Opportunities Through\nStrategic Collaboration',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 28,
+        fontSize: isMobile ? 24 : 34,
         fontWeight: FontWeight.w800,
         color: AppTheme.white,
         height: 1.2,
@@ -146,19 +147,20 @@ class _Heading extends StatelessWidget {
 }
 
 class _Description extends StatelessWidget {
-  const _Description();
+  const _Description({this.isMobile = false});
+  final bool isMobile;
 
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    return Text(
       'MCKTECHNICA is open to engaging with suitable investors, funding partners, '
       'strategic collaborators and enterprise organisations interested in exploring '
       'technology-led business opportunities.',
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 14.5,
+        fontSize: isMobile ? 14 : 16,
         fontWeight: FontWeight.w400,
-        color: Color(0xFF8898B2),
+        color: const Color(0xFFAAB8CE),
         height: 1.65,
       ),
     );
@@ -166,8 +168,8 @@ class _Description extends StatelessWidget {
 }
 
 class _CTAButton extends StatefulWidget {
-  const _CTAButton({this.fullWidth = false});
-  final bool fullWidth;
+  const _CTAButton({this.compact = false});
+  final bool compact;
 
   @override
   State<_CTAButton> createState() => _CTAButtonState();
@@ -186,8 +188,10 @@ class _CTAButtonState extends State<_CTAButton> {
         onTap: () => context.go('/investment-partnerships'),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          width: widget.fullWidth ? double.infinity : null,
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 15),
+          padding: EdgeInsets.symmetric(
+            horizontal: widget.compact ? 18 : 26,
+            vertical: widget.compact ? 11 : 15,
+          ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
             borderRadius: BorderRadius.circular(24),
@@ -202,25 +206,26 @@ class _CTAButtonState extends State<_CTAButton> {
                 : [],
           ),
           child: Row(
-            mainAxisSize:
-                widget.fullWidth ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: widget.fullWidth
-                ? MainAxisAlignment.center
-                : MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Explore Investment & Partnerships',
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
-                  letterSpacing: 0.3,
+              Flexible(
+                child: Text(
+                  'Explore Investment & Partnerships',
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: widget.compact ? 13 : 14.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                    letterSpacing: 0.3,
+                  ),
                 ),
               ),
-              const SizedBox(width: 10),
-              const Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: 16),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: AppTheme.white,
+                size: widget.compact ? 14 : 16,
+              ),
             ],
           ),
         ),
