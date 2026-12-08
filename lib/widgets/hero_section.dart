@@ -32,32 +32,52 @@ class HeroSection extends StatelessWidget {
         final isTablet  = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
 
         if (isMobile) {
-          return Container(
-            width: double.infinity,
-            color: AppTheme.primaryDark,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Fit 3:1 panoramic skyline cleanly in a 16:9 top visual frame
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.asset(
-                    _kHeroBg,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
-                    errorBuilder: (context, error, stackTrace) =>
-                        Container(color: AppTheme.primaryDark),
+          return ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 380),
+            child: SizedBox(
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.loose,
+                children: [
+                  // ── 1. Background image behind text ───────────────────
+                  Positioned.fill(
+                    child: Image.asset(
+                      _kHeroBg,
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0.55, 0.0),
+                      errorBuilder: (context, error, stackTrace) =>
+                          Container(color: AppTheme.primaryDark),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
-                  child: _HeroTextBlock(
-                    isMobile: true,
-                    isTablet: false,
+
+                  // ── 2. Light gradient overlay for crisp text contrast ──
+                  Positioned.fill(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          stops: [0.0, 0.55, 1.0],
+                          colors: [
+                            Color(0xCC060F1E),
+                            Color(0x8C060F1E),
+                            Color(0x3D060F1E),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+
+                  // ── 3. Text & side-by-side CTA buttons on top ─────────
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 40, 18, 44),
+                    child: _HeroTextBlock(
+                      isMobile: true,
+                      isTablet: false,
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         }
@@ -257,18 +277,42 @@ class _HeroCTA extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isMobile) {
+      return Row(
+        children: [
+          Expanded(
+            child: _SolidOrangeButton(
+              label: 'Explore Our Portfolio',
+              compact: true,
+              expand: true,
+              onTap: () => context.go('/portfolio'),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _OutlinedWhiteButton(
+              label: 'Investment Opportunities',
+              compact: true,
+              expand: true,
+              onTap: () => context.go('/investment-partnerships'),
+            ),
+          ),
+        ],
+      );
+    }
+
     return Wrap(
-      spacing: isMobile ? 10 : 14,
+      spacing: 14,
       runSpacing: 10,
       children: [
         _SolidOrangeButton(
           label: 'Explore Our Portfolio',
-          compact: isMobile,
+          compact: false,
           onTap: () => context.go('/portfolio'),
         ),
         _OutlinedWhiteButton(
           label: 'Investment Opportunities',
-          compact: isMobile,
+          compact: false,
           onTap: () => context.go('/investment-partnerships'),
         ),
       ],
@@ -284,10 +328,12 @@ class _SolidOrangeButton extends StatefulWidget {
     required this.label,
     required this.onTap,
     this.compact = false,
+    this.expand = false,
   });
   final String label;
   final VoidCallback onTap;
   final bool compact;
+  final bool expand;
 
   @override
   State<_SolidOrangeButton> createState() => _SolidOrangeButtonState();
@@ -298,6 +344,31 @@ class _SolidOrangeButtonState extends State<_SolidOrangeButton> {
 
   @override
   Widget build(BuildContext context) {
+    final content = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            widget.label,
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: widget.compact ? 12.5 : 15.5,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.white,
+              letterSpacing: widget.compact ? 0.1 : 0.3,
+            ),
+          ),
+          SizedBox(width: widget.compact ? 5 : 8),
+          Icon(
+            Icons.arrow_forward_rounded,
+            color: AppTheme.white,
+            size: widget.compact ? 13.5 : 17,
+          ),
+        ],
+      ),
+    );
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hov = true),
@@ -306,13 +377,18 @@ class _SolidOrangeButtonState extends State<_SolidOrangeButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
+          width: widget.expand ? double.infinity : null,
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 28,
-            vertical: widget.compact ? 10 : 15,
+            horizontal: widget.compact ? 10 : 28,
+            vertical: widget.compact ? 11 : 14,
           ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
             borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: Colors.transparent,
+              width: 1.5,
+            ),
             boxShadow: _hov
                 ? [
                     BoxShadow(
@@ -323,24 +399,7 @@ class _SolidOrangeButtonState extends State<_SolidOrangeButton> {
                   ]
                 : [],
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 13 : 15.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
-                  letterSpacing: 0.3,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: widget.compact ? 14 : 17),
-            ],
-          ),
+          child: widget.expand ? Center(child: content) : content,
         ),
       ),
     );
@@ -355,10 +414,12 @@ class _OutlinedWhiteButton extends StatefulWidget {
     required this.label,
     required this.onTap,
     this.compact = false,
+    this.expand = false,
   });
   final String label;
   final VoidCallback onTap;
   final bool compact;
+  final bool expand;
 
   @override
   State<_OutlinedWhiteButton> createState() => _OutlinedWhiteButtonState();
@@ -369,6 +430,31 @@ class _OutlinedWhiteButtonState extends State<_OutlinedWhiteButton> {
 
   @override
   Widget build(BuildContext context) {
+    final content = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            widget.label,
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: widget.compact ? 12.5 : 15.5,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.white,
+              letterSpacing: widget.compact ? 0.1 : 0.3,
+            ),
+          ),
+          SizedBox(width: widget.compact ? 5 : 8),
+          Icon(
+            Icons.arrow_forward_rounded,
+            color: AppTheme.white,
+            size: widget.compact ? 13.5 : 17,
+          ),
+        ],
+      ),
+    );
+
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hov = true),
@@ -377,38 +463,28 @@ class _OutlinedWhiteButtonState extends State<_OutlinedWhiteButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
+          width: widget.expand ? double.infinity : null,
           padding: EdgeInsets.symmetric(
-            horizontal: widget.compact ? 18 : 28,
-            vertical: widget.compact ? 9.5 : 14,
+            horizontal: widget.compact ? 10 : 28,
+            vertical: widget.compact ? 11 : 14,
           ),
           decoration: BoxDecoration(
             color: _hov
-                ? AppTheme.white.withValues(alpha: 0.08)
-                : Colors.transparent,
+                ? AppTheme.white.withValues(alpha: 0.10)
+                : (widget.compact
+                    ? const Color(0x66060F1E)
+                    : Colors.transparent),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: _hov ? AppTheme.white : const Color(0xFF4A617E),
+              color: _hov
+                  ? AppTheme.white
+                  : (widget.compact
+                      ? const Color(0xFF7A91B0)
+                      : const Color(0xFF4A617E)),
               width: 1.5,
             ),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: widget.compact ? 13 : 15.5,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.white,
-                  letterSpacing: 0.3,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: widget.compact ? 14 : 17),
-            ],
-          ),
+          child: widget.expand ? Center(child: content) : content,
         ),
       ),
     );
