@@ -5,7 +5,8 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Confirmed assets ─────────────────────────────────────────────────────────
-const _kOfficeBg      = 'assets/images/Modern Office at Sunset.webp';
+const _kOfficeBg       = 'assets/images/Modern Office at Sunset.webp';
+const _kMobileOfficeBg = 'assets/images/Sunset Reflections at Modern Headquarters.png';
 const _kBlueWaveBg    = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 const _kLogoCityBg    = 'assets/images/Futuristic Metallic Logo Cityscape.webp';
 
@@ -63,72 +64,95 @@ class _AboutHero extends StatelessWidget {
         final isMobile = w < AppTheme.mobileBreakpoint;
         final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
         if (isMobile) {
-          return Container(
-            width: double.infinity,
-            color: AppTheme.navyDark,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.asset(
-                    _kOfficeBg,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.center,
-                    errorBuilder: (ctx, err, stack) =>
-                        Container(color: AppTheme.navyDark),
+          final mobileMinH = (w * 1.25).clamp(420.0, 520.0).toDouble();
+          return ConstrainedBox(
+            constraints: BoxConstraints(minHeight: mobileMinH),
+            child: SizedBox(
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.loose,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      _kMobileOfficeBg,
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0.0, 0.25),
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: AppTheme.navyDark),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(mainAxisSize: MainAxisSize.min, children: [
-                        Container(
-                            width: 24,
-                            height: 3,
-                            decoration: BoxDecoration(
-                                color: AppTheme.orange,
-                                borderRadius: BorderRadius.circular(2))),
-                        const SizedBox(width: 10),
-                        const Text('ABOUT US',
-                            style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.orange,
-                                letterSpacing: 2.0)),
-                      ]),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'About Us',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.white,
-                          height: 1.1,
-                          letterSpacing: -0.5,
+                  Positioned.fill(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.46, 0.70, 1.0],
+                          colors: [
+                            Color(0xC8060F1E),
+                            Color(0x9E060F1E),
+                            Color(0x28060F1E),
+                            Color(0x00060F1E),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'A technology-led enterprise developing digital products, '
-                        'building technology-driven businesses and creating opportunities across industries.',
-                        style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w400,
-                            color: Color(0xFFB8C8DC),
-                            height: 1.65),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      32,
+                      20,
+                      (mobileMinH * 0.48).clamp(200.0, 250.0),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(mainAxisSize: MainAxisSize.min, children: [
+                          Container(
+                              width: 24,
+                              height: 3,
+                              decoration: BoxDecoration(
+                                  color: AppTheme.orange,
+                                  borderRadius: BorderRadius.circular(2))),
+                          const SizedBox(width: 10),
+                          const Text('ABOUT US',
+                              style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.orange,
+                                  letterSpacing: 2.0)),
+                        ]),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'About Us',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.1,
+                            letterSpacing: -0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'A technology-led enterprise developing digital products, '
+                          'building technology-driven businesses and creating opportunities across industries.',
+                          style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFFD6E2F0),
+                              height: 1.6),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         }

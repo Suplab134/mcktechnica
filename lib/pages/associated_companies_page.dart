@@ -6,6 +6,7 @@ import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
 const _kHeroBg       = 'assets/images/Modern Office at Sunset.webp';
+const _kMobileHeroBg = 'assets/images/Sunset Reflections at Modern Headquarters.png';
 const _kClotreeLogo  = 'assets/images/Clotree.webp';
 const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.webp';
 const _kAssuredLogo  = 'assets/images/Assured.webp';
@@ -99,80 +100,103 @@ class _AssociatedHero extends StatelessWidget {
         final w = constraints.maxWidth;
         final isMobile = w < AppTheme.mobileBreakpoint;
         if (isMobile) {
-          return Container(
-            width: double.infinity,
-            color: const Color(0xFF060F1E),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.asset(
-                    _kHeroBg,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.center,
-                    errorBuilder: (ctx, err, stack) =>
-                        Container(color: const Color(0xFF060F1E)),
+          final mobileMinH = (w * 1.25).clamp(420.0, 520.0).toDouble();
+          return ConstrainedBox(
+            constraints: BoxConstraints(minHeight: mobileMinH),
+            child: SizedBox(
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.loose,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      _kMobileHeroBg,
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0.0, 0.25),
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: const Color(0xFF060F1E)),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 24,
-                            height: 3,
-                            decoration: BoxDecoration(
-                              color: AppTheme.orange,
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          const Text(
-                            'ASSOCIATED COMPANIES',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.orange,
-                              letterSpacing: 1.8,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Associated Companies',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.white,
-                          height: 1.15,
-                          letterSpacing: -0.4,
+                  Positioned.fill(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.46, 0.70, 1.0],
+                          colors: [
+                            Color(0xC8060F1E),
+                            Color(0x9E060F1E),
+                            Color(0x28060F1E),
+                            Color(0x00060F1E),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Strategic businesses within the MCKTECHNICA ecosystem, '
-                        'each with a distinct market focus and brand identity.',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 14.5,
-                          color: Color(0xFFC4D2E4),
-                          height: 1.6,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      32,
+                      20,
+                      (mobileMinH * 0.48).clamp(200.0, 250.0),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 24,
+                              height: 3,
+                              decoration: BoxDecoration(
+                                color: AppTheme.orange,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            const Text(
+                              'ASSOCIATED COMPANIES',
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.orange,
+                                letterSpacing: 1.8,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Associated Companies',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.15,
+                            letterSpacing: -0.4,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Strategic businesses within the MCKTECHNICA ecosystem, '
+                          'each with a distinct market focus and brand identity.',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 14.5,
+                            color: Color(0xFFD6E2F0),
+                            height: 1.6,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         }
