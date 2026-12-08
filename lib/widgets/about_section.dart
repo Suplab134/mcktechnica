@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
 const _kAboutImage = 'assets/images/Modern Office at Sunset.webp';
+const _kMobileAboutImage = 'assets/images/Sunset Reflections at Modern Headquarters.png';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// About MCKTECHNICA section.
@@ -27,7 +28,7 @@ class AboutSection extends StatelessWidget {
             w < AppTheme.tabletBreakpoint;
 
         return isMobile
-            ? _MobileAbout()
+            ? _MobileAbout(screenW: w)
             : _DesktopAbout(screenW: w, isTablet: isTablet);
       },
     );
@@ -106,15 +107,18 @@ class _DesktopAbout extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile — building photograph fills the background behind left-aligned copy
+// Mobile — portrait headquarters photograph with top-scrimmed copy above building
 // ─────────────────────────────────────────────────────────────────────────────
 class _MobileAbout extends StatelessWidget {
-  const _MobileAbout();
+  const _MobileAbout({required this.screenW});
+  final double screenW;
 
   @override
   Widget build(BuildContext context) {
+    final mobileMinH = (screenW * 1.44).clamp(520.0, 620.0).toDouble();
+
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 360),
+      constraints: BoxConstraints(minHeight: mobileMinH),
       child: SizedBox(
         width: double.infinity,
         child: Stack(
@@ -122,9 +126,9 @@ class _MobileAbout extends StatelessWidget {
           children: [
             Positioned.fill(
               child: Image.asset(
-                _kAboutImage,
+                _kMobileAboutImage,
                 fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
+                alignment: const Alignment(0.0, 0.15),
                 errorBuilder: (context, error, stackTrace) =>
                     Container(color: AppTheme.navyDark),
               ),
@@ -133,21 +137,27 @@ class _MobileAbout extends StatelessWidget {
               child: Container(
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    stops: [0.0, 0.55, 1.0],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.0, 0.48, 0.72, 1.0],
                     colors: [
-                      Color(0xD8060F1E),
-                      Color(0x9C060F1E),
-                      Color(0x24060F1E),
+                      Color(0xC8060F1E),
+                      Color(0x9E060F1E),
+                      Color(0x28060F1E),
+                      Color(0x00060F1E),
                     ],
                   ),
                 ),
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(18, 40, 18, 44),
-              child: _AboutTextBlock(onDark: true, isMobile: true),
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                18,
+                30,
+                18,
+                (mobileMinH * 0.40).clamp(205.0, 250.0),
+              ),
+              child: const _AboutTextBlock(onDark: true, isMobile: true),
             ),
           ],
         ),

@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
 const _kHeroBg = 'assets/images/Neon Ribbon Skyline at Night.webp';
+const _kMobileHeroBg = 'assets/images/Futuristic Neon M Cityscape.png';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Full-width hero banner.
@@ -32,36 +33,37 @@ class HeroSection extends StatelessWidget {
         final isTablet  = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
 
         if (isMobile) {
+          final mobileMinH = (w * 1.45).clamp(520.0, 630.0).toDouble();
           return ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 380),
+            constraints: BoxConstraints(minHeight: mobileMinH),
             child: SizedBox(
               width: double.infinity,
               child: Stack(
                 fit: StackFit.loose,
                 children: [
-                  // ── 1. Background image behind text ───────────────────
+                  // ── 1. Portrait mobile cityscape background ───────────
                   Positioned.fill(
                     child: Image.asset(
-                      _kHeroBg,
+                      _kMobileHeroBg,
                       fit: BoxFit.cover,
-                      alignment: const Alignment(0.75, 0.0),
+                      alignment: Alignment.center,
                       errorBuilder: (context, error, stackTrace) =>
                           Container(color: AppTheme.primaryDark),
                     ),
                   ),
 
-                  // ── 2. Light gradient overlay for crisp text contrast ──
+                  // ── 2. Light top scrim so sky copy pops & lower M stays bright ──
                   Positioned.fill(
                     child: Container(
                       decoration: const BoxDecoration(
                         gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          stops: [0.0, 0.45, 0.72, 1.0],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.42, 0.68, 1.0],
                           colors: [
-                            Color(0xCC060F1E),
-                            Color(0x88060F1E),
-                            Color(0x24060F1E),
+                            Color(0x9E060F1E),
+                            Color(0x70060F1E),
+                            Color(0x18060F1E),
                             Color(0x00060F1E),
                           ],
                         ),
@@ -69,10 +71,15 @@ class HeroSection extends StatelessWidget {
                     ),
                   ),
 
-                  // ── 3. Text & side-by-side CTA buttons on top ─────────
+                  // ── 3. Text & side-by-side CTA buttons above skyline ──
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 40, 18, 44),
-                    child: _HeroTextBlock(
+                    padding: EdgeInsets.fromLTRB(
+                      18,
+                      30,
+                      18,
+                      (mobileMinH * 0.44).clamp(220.0, 270.0),
+                    ),
+                    child: const _HeroTextBlock(
                       isMobile: true,
                       isTablet: false,
                     ),
