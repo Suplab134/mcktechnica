@@ -5,7 +5,7 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Asset Constants ─────────────────────────────────────────────────────────
-const _kHeroBg = 'assets/images/Connected Earth Global Network.webp';
+const _kHeroBg = 'assets/images/Rotated MCKTECHNICA Chip Over Asia.png';
 const _kAiChipBg = 'assets/images/Futuristic AI Microchip on Circuit Board.webp';
 const _kBlockchainBg = 'assets/images/Glowing Blockchain Network Cubes.webp';
 const _kQuantumBg = 'assets/images/Futuristic Quantum Computer Chamber.webp';
@@ -346,12 +346,12 @@ class _TechnologyHero extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
-                    stops: [0.0, 0.42, 0.78, 1.0],
+                    stops: [0.0, 0.34, 0.56, 1.0],
                     colors: [
-                      Color(0xF9050D19),
-                      Color(0xEB050D19),
-                      Color(0x70071324),
+                      Color(0xDF050D19),
+                      Color(0x99050D19),
                       Color(0x28071324),
+                      Color(0x00071324),
                     ],
                   ),
                 ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
@@ -12,11 +11,6 @@ const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.webp';
 const _kAssuredLogo  = 'assets/images/Assured.webp';
 const _kAssuredReal  = 'assets/images/Sunlit Modern Residential Boulevard.webp';
 const _kEcosystemBg  = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
-
-// ─── External URLs ────────────────────────────────────────────────────────────
-// TODO: Replace with live production URLs once published.
-const String? _kClotreeUrl = null;
-const String? _kAssuredUrl = null;
 
 // GlobalKey to scroll to showcase section
 final _showcaseKey = GlobalKey();
@@ -574,8 +568,6 @@ class _ShowcaseSection extends StatelessWidget {
                       'A digital commerce platform for modern lifestyles, offering '
                       'fashion, apparel and everyday lifestyle products through a '
                       'seamless and customer-focused experience.',
-                  buttonLabel: 'Visit Website',
-                  url: _kClotreeUrl,
                   imageAsset: _kClotreeStore,
                   imageAlt: 'Luxury boutique store interior with clothing racks',
                 ),
@@ -598,8 +590,6 @@ class _ShowcaseSection extends StatelessWidget {
                       'A real estate business focused on developing and delivering '
                       'property solutions, including residential, commercial and '
                       'mixed-use projects with a focus on quality, value and long-term growth.',
-                  buttonLabel: 'Visit Website',
-                  url: _kAssuredUrl,
                   imageAsset: _kAssuredReal,
                   imageAlt: 'Sunlit modern residential boulevard',
                 ),
@@ -624,8 +614,6 @@ class _CompanySplitCard extends StatefulWidget {
     required this.companyName,
     this.companySub,
     required this.description,
-    required this.buttonLabel,
-    required this.url,
     required this.imageAsset,
     required this.imageAlt,
   });
@@ -640,8 +628,6 @@ class _CompanySplitCard extends StatefulWidget {
   final String companyName;
   final String? companySub;
   final String description;
-  final String buttonLabel;
-  final String? url;
   final String imageAsset;
   final String imageAlt;
 
@@ -651,23 +637,6 @@ class _CompanySplitCard extends StatefulWidget {
 
 class _CompanySplitCardState extends State<_CompanySplitCard> {
   bool _hov = false;
-
-  Future<void> _handleUrl(BuildContext ctx) async {
-    final rawUrl = widget.url;
-    if (rawUrl == null || rawUrl.isEmpty) {
-      ScaffoldMessenger.of(ctx).showSnackBar(
-        SnackBar(
-          content: Text('${widget.companyName} website will be launched soon.'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-      return;
-    }
-    final uri = Uri.parse(rawUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -834,23 +803,11 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
 
                             const SizedBox(height: 20),
 
-                            // CTA Buttons
-                            Wrap(
-                              spacing: 12,
-                              runSpacing: 8,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                _VisitButton(
-                                  label: 'Explore Profile',
-                                  primary: true,
-                                  onTap: () => context.go(widget.profileRoute),
-                                ),
-                                _VisitButton(
-                                  label: widget.buttonLabel,
-                                  primary: false,
-                                  onTap: () => _handleUrl(context),
-                                ),
-                              ],
+                            // CTA Button
+                            _VisitButton(
+                              label: 'Explore Profile',
+                              primary: true,
+                              onTap: () => context.go(widget.profileRoute),
                             ),
                           ],
                         ),
@@ -988,22 +945,10 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
 
                         const SizedBox(height: 18),
 
-                        Wrap(
-                          spacing: 12,
-                          runSpacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            _VisitButton(
-                              label: 'Explore Profile',
-                              primary: true,
-                              onTap: () => context.go(widget.profileRoute),
-                            ),
-                            _VisitButton(
-                              label: widget.buttonLabel,
-                              primary: false,
-                              onTap: () => _handleUrl(context),
-                            ),
-                          ],
+                        _VisitButton(
+                          label: 'Explore Profile',
+                          primary: true,
+                          onTap: () => context.go(widget.profileRoute),
                         ),
                       ],
                     ),
