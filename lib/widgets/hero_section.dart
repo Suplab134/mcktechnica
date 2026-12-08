@@ -81,7 +81,24 @@ class HeroSection extends StatelessWidget {
                     Container(color: AppTheme.primaryDark),
               ),
 
-              // ── 2. Text + CTA left-aligned ────────────────────────────────
+              // ── 2. Light gradient overlay for left-side text legibility ──
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    stops: [0.0, 0.38, 0.68, 1.0],
+                    colors: [
+                      Color(0x9E060F1E),
+                      Color(0x66060F1E),
+                      Color(0x1C060F1E),
+                      Color(0x00060F1E),
+                    ],
+                  ),
+                ),
+              ),
+
+              // ── 3. Text + CTA left-aligned ────────────────────────────────
               Align(
                 alignment: Alignment.centerLeft,
                 child: Padding(

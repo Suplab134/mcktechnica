@@ -190,21 +190,21 @@ class _ContactHero extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // Background image
+          // Background image — anchor building on the left so text sits over dark sky on right
           Image.asset(
             _kHeroBg,
             fit: BoxFit.cover,
-            alignment: Alignment.center,
+            alignment: Alignment.centerLeft,
             errorBuilder: (ctx, err, stack) =>
                 Container(color: AppTheme.navyDark),
           ),
-          // Content aligned inside maxContentWidth
+          // Content aligned to right side inside maxContentWidth
           Center(
             child: ConstrainedBox(
               constraints:
                   const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: Alignment.centerRight,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 48,

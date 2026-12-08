@@ -194,6 +194,23 @@ class _AssociatedHero extends StatelessWidget {
                     Container(color: const Color(0xFF060F1E)),
               ),
 
+              // Light gradient overlay for left-side text legibility
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    stops: [0.0, 0.38, 0.68, 1.0],
+                    colors: [
+                      Color(0x9E060F1E),
+                      Color(0x66060F1E),
+                      Color(0x1C060F1E),
+                      Color(0x00060F1E),
+                    ],
+                  ),
+                ),
+              ),
+
               // Content aligned to maxContentWidth
               Center(
                 child: ConstrainedBox(
