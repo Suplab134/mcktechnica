@@ -200,11 +200,11 @@ class _AssociatedHero extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
-                    stops: [0.0, 0.38, 0.68, 1.0],
+                    stops: [0.0, 0.42, 0.72, 1.0],
                     colors: [
-                      Color(0x9E060F1E),
-                      Color(0x66060F1E),
-                      Color(0x1C060F1E),
+                      Color(0xEB060F1E),
+                      Color(0xBD060F1E),
+                      Color(0x45060F1E),
                       Color(0x00060F1E),
                     ],
                   ),
