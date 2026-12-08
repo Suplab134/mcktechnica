@@ -42,31 +42,12 @@ class HeroSection extends StatelessWidget {
                 // Fit 3:1 panoramic skyline cleanly in a 16:9 top visual frame
                 AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(
-                        _kHeroBg,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.centerRight,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Container(color: AppTheme.primaryDark),
-                      ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0.0, 0.6, 1.0],
-                            colors: [
-                              Color(0x1808111F),
-                              Color(0x6608111F),
-                              Color(0xFF08111F),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                  child: Image.asset(
+                    _kHeroBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    errorBuilder: (context, error, stackTrace) =>
+                        Container(color: AppTheme.primaryDark),
                   ),
                 ),
                 Padding(
@@ -100,24 +81,7 @@ class HeroSection extends StatelessWidget {
                     Container(color: AppTheme.primaryDark),
               ),
 
-              // ── 2. Gradient overlay ─────────────────────────────────────
-              Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    stops: [0.0, 0.42, 0.72, 1.0],
-                    colors: [
-                      Color(0xF2060F1E),
-                      Color(0xCC060F1E),
-                      Color(0x550A1628),
-                      Color(0x200A1628),
-                    ],
-                  ),
-                ),
-              ),
-
-              // ── 3. Text + CTA left-aligned ────────────────────────────────
+              // ── 2. Text + CTA left-aligned ────────────────────────────────
               Align(
                 alignment: Alignment.centerLeft,
                 child: Padding(

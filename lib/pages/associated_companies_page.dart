@@ -108,31 +108,12 @@ class _AssociatedHero extends StatelessWidget {
               children: [
                 AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(
-                        _kHeroBg,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.center,
-                        errorBuilder: (ctx, err, stack) =>
-                            Container(color: const Color(0xFF060F1E)),
-                      ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0.0, 0.6, 1.0],
-                            colors: [
-                              Color(0x18060F1E),
-                              Color(0x66060F1E),
-                              Color(0xFF060F1E),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                  child: Image.asset(
+                    _kHeroBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: const Color(0xFF060F1E)),
                   ),
                 ),
                 Padding(
@@ -211,23 +192,6 @@ class _AssociatedHero extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 errorBuilder: (ctx, err, stack) =>
                     Container(color: const Color(0xFF060F1E)),
-              ),
-
-              // Gradient overlay: dark left (for text contrast) to transparent right
-              Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    stops: [0.0, 0.45, 0.85, 1.0],
-                    colors: [
-                      Color(0xF6060F1E),
-                      Color(0xDE060F1E),
-                      Color(0x55060F1E),
-                      Color(0x20060F1E),
-                    ],
-                  ),
-                ),
               ),
 
               // Content aligned to maxContentWidth

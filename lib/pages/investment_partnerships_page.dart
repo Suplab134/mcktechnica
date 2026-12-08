@@ -131,31 +131,12 @@ class _InvestmentHero extends StatelessWidget {
               children: [
                 AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(
-                        _kHeroBg,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.centerRight,
-                        errorBuilder: (ctx, err, stack) =>
-                            Container(color: const Color(0xFF060F1E)),
-                      ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0.0, 0.6, 1.0],
-                            colors: [
-                              Color(0x18060F1E),
-                              Color(0x66060F1E),
-                              Color(0xFF060F1E),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                  child: Image.asset(
+                    _kHeroBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: const Color(0xFF060F1E)),
                   ),
                 ),
                 Padding(
@@ -262,24 +243,7 @@ class _InvestmentHero extends StatelessWidget {
                     Container(color: const Color(0xFF060F1E)),
               ),
 
-              // 2. High-contrast gradient overlay (keeps text legible on left)
-              Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    stops: [0.0, 0.42, 0.78, 1.0],
-                    colors: [
-                      Color(0xF6060F1E),
-                      Color(0xDD060F1E),
-                      Color(0x66060F1E),
-                      Color(0x22060F1E),
-                    ],
-                  ),
-                ),
-              ),
-
-              // 3. Content aligned with maxContentWidth
+              // 2. Content aligned with maxContentWidth
               Center(
                 child: ConstrainedBox(
                   constraints:

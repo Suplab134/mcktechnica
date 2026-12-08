@@ -308,31 +308,12 @@ class _CareersHero extends StatelessWidget {
             children: [
               AspectRatio(
                 aspectRatio: 16 / 9,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      _kHeroBg,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.center,
-                      errorBuilder: (ctx, err, stack) =>
-                          Container(color: AppTheme.navyDark),
-                    ),
-                    Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.0, 0.6, 1.0],
-                          colors: [
-                            Color(0x180A1628),
-                            Color(0x660A1628),
-                            Color(0xFF0A1628),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                child: Image.asset(
+                  _kHeroBg,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
+                  errorBuilder: (ctx, err, stack) =>
+                      Container(color: AppTheme.navyDark),
                 ),
               ),
               Padding(
@@ -362,21 +343,6 @@ class _CareersHero extends StatelessWidget {
               alignment: Alignment.center,
               errorBuilder: (ctx, err, stack) =>
                   Container(color: AppTheme.navyDark),
-            ),
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                  stops: [0.0, 0.45, 0.80, 1.0],
-                  colors: [
-                    Color(0xF5060F1E),
-                    Color(0xCC060F1E),
-                    Color(0x66060F1E),
-                    Color(0x22060F1E),
-                  ],
-                ),
-              ),
             ),
             Center(
               child: ConstrainedBox(

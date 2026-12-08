@@ -288,31 +288,12 @@ class _TechnologyHero extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 16 / 9,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    _kHeroBg,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
-                    errorBuilder: (ctx, err, stack) =>
-                        Container(color: const Color(0xFF071426)),
-                  ),
-                  Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        stops: [0.0, 0.6, 1.0],
-                        colors: [
-                          Color(0x18071426),
-                          Color(0x66071426),
-                          Color(0xFF071426),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+              child: Image.asset(
+                _kHeroBg,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF071426)),
               ),
             ),
             Padding(
@@ -338,23 +319,6 @@ class _TechnologyHero extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 errorBuilder: (ctx, err, stack) =>
                     Container(color: const Color(0xFF071426)),
-              ),
-            ),
-            Positioned.fill(
-              child: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    stops: [0.0, 0.34, 0.56, 1.0],
-                    colors: [
-                      Color(0xDF050D19),
-                      Color(0x99050D19),
-                      Color(0x28071324),
-                      Color(0x00071324),
-                    ],
-                  ),
-                ),
               ),
             ),
             Align(

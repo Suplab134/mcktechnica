@@ -512,49 +512,6 @@ class _ProjectHero extends StatelessWidget {
               ),
             ),
 
-            // Deep gradient overlay
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    stops: isMobile ? const [0.0, 0.75, 1.0] : const [0.0, 0.50, 0.85, 1.0],
-                    colors: isMobile
-                        ? const [
-                            Color(0xF9060F1E),
-                            Color(0xE6060F1E),
-                            Color(0x99060F1E),
-                          ]
-                        : const [
-                            Color(0xFC060F1E),
-                            Color(0xF4060F1E),
-                            Color(0xAA060F1E),
-                            Color(0x44060F1E),
-                          ],
-                  ),
-                ),
-              ),
-            ),
-
-            // Bottom vertical dissolve
-            Positioned.fill(
-              child: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.center,
-                    stops: [0.0, 0.45, 1.0],
-                    colors: [
-                      Color(0xFF060F1E),
-                      Color(0x99060F1E),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
             // Hero Content
             Padding(
               padding: EdgeInsets.symmetric(

@@ -92,31 +92,12 @@ class _PortfolioHero extends StatelessWidget {
             children: [
               AspectRatio(
                 aspectRatio: 16 / 9,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      _kGlobeBg,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.centerRight,
-                      errorBuilder: (ctx, err, stack) =>
-                          Container(color: AppTheme.navyDark),
-                    ),
-                    Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.0, 0.6, 1.0],
-                          colors: [
-                            Color(0x180A1628),
-                            Color(0x660A1628),
-                            Color(0xFF0A1628),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                child: Image.asset(
+                  _kGlobeBg,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.centerRight,
+                  errorBuilder: (ctx, err, stack) =>
+                      Container(color: AppTheme.navyDark),
                 ),
               ),
               Padding(
@@ -166,29 +147,12 @@ class _PortfolioHero extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Opacity(
-              opacity: 0.85,
-              child: Image.asset(
-                _kGlobeBg,
-                fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
-                errorBuilder: (ctx, err, stack) =>
-                    Container(color: AppTheme.navyDark),
-              ),
-            ),
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                  stops: [0.0, 0.5, 1.0],
-                  colors: [
-                    Color(0xD9060F1E),
-                    Color(0x88060F1E),
-                    Color(0x1F0A1628),
-                  ],
-                ),
-              ),
+            Image.asset(
+              _kGlobeBg,
+              fit: BoxFit.cover,
+              alignment: Alignment.centerRight,
+              errorBuilder: (ctx, err, stack) =>
+                  Container(color: AppTheme.navyDark),
             ),
             Align(
               alignment: Alignment.centerLeft,
