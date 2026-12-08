@@ -122,21 +122,24 @@ class _MobileStrip extends StatelessWidget {
             spacing: 10,
             runSpacing: 10,
             alignment: WrapAlignment.start,
-            children: stats
-                .map((s) => Container(
-                      width: itemW,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 12,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0B192E),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFF1A2D48)),
-                      ),
-                      child: _StatCell(stat: s, isMobile: true),
-                    ))
-                .toList(),
+            children: stats.asMap().entries.map((entry) {
+              final isLastOdd = cols == 2 &&
+                  stats.length.isOdd &&
+                  entry.key == stats.length - 1;
+              return Container(
+                width: isLastOdd ? (w - 40) : itemW,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B192E),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF1A2D48)),
+                ),
+                child: _StatCell(stat: entry.value, isMobile: true),
+              );
+            }).toList(),
           ),
         );
       },

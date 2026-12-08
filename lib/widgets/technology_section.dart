@@ -34,44 +34,38 @@ class TechnologySection extends StatelessWidget {
         final isMobile = w < AppTheme.mobileBreakpoint;
 
         if (isMobile) {
-          return Container(
+          return SizedBox(
             width: double.infinity,
-            color: const Color(0xFF060D1A),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
+            child: Stack(
+              fit: StackFit.loose,
               children: [
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(
-                        _kTechBg,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.center,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Container(color: const Color(0xFF060D1A)),
+                Positioned.fill(
+                  child: Image.asset(
+                    _kTechBg,
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(-0.55, 0.0),
+                    errorBuilder: (context, error, stackTrace) =>
+                        Container(color: const Color(0xFF060D1A)),
+                  ),
+                ),
+                Positioned.fill(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.48, 1.0],
+                        colors: [
+                          Color(0x99060D1A),
+                          Color(0xBA060D1A),
+                          Color(0xDF060D1A),
+                        ],
                       ),
-                      Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0.0, 0.6, 1.0],
-                            colors: [
-                              Color(0x18060D1A),
-                              Color(0x77060D1A),
-                              Color(0xFF060D1A),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+                  padding: const EdgeInsets.fromLTRB(18, 40, 18, 42),
                   child: _TechContent(techs: _techs),
                 ),
               ],
@@ -271,65 +265,65 @@ class _TechItemsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isMobile) {
-      return LayoutBuilder(
-        builder: (ctx, constraints) {
-          final w = constraints.maxWidth;
-          final cols = w >= 320 ? 2 : 1;
-          final cardW = cols == 2 ? (w - 10) / 2 : w;
-
-          return Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: techs.map((t) {
-              return Container(
-                width: cardW,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0B192E),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFF1A2D48)),
-                ),
-                child: Row(
-                  children: [
-                    Icon(t.icon, color: AppTheme.orange, size: 26),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            t.name,
-                            style: const TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.white,
-                              height: 1.15,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            t.label.replaceAll('\n', ' '),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 11.5,
-                              color: Color(0xFF94A3B8),
-                              height: 1.25,
-                            ),
-                          ),
-                        ],
+      final children = <Widget>[];
+      for (int i = 0; i < techs.length; i++) {
+        if (i > 0) {
+          children.add(
+            Container(
+              width: 1,
+              height: 54,
+              color: const Color(0xFF263B59),
+            ),
+          );
+        }
+        final t = techs[i];
+        children.add(
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(t.icon, color: AppTheme.orange, size: 28),
+                  const SizedBox(height: 6),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      t.name,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.white,
+                        height: 1.15,
                       ),
                     ),
-                  ],
-                ),
-              );
-            }).toList(),
-          );
-        },
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    t.label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w400,
+                      color: Color(0xFFB4C4DA),
+                      height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
       );
     }
 
@@ -420,7 +414,11 @@ class _ExploreCTAState extends State<_ExploreCTA> {
             vertical: widget.compact ? 10 : 14,
           ),
           decoration: BoxDecoration(
-            color: _hov ? AppTheme.orange : Colors.transparent,
+            color: _hov
+                ? AppTheme.orange
+                : (widget.compact
+                    ? const Color(0x73060F1E)
+                    : Colors.transparent),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: AppTheme.orange, width: 1.5),
           ),

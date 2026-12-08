@@ -44,7 +44,7 @@ class HeroSection extends StatelessWidget {
                     child: Image.asset(
                       _kHeroBg,
                       fit: BoxFit.cover,
-                      alignment: const Alignment(0.55, 0.0),
+                      alignment: const Alignment(0.75, 0.0),
                       errorBuilder: (context, error, stackTrace) =>
                           Container(color: AppTheme.primaryDark),
                     ),
@@ -57,11 +57,12 @@ class HeroSection extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
-                          stops: [0.0, 0.55, 1.0],
+                          stops: [0.0, 0.45, 0.72, 1.0],
                           colors: [
                             Color(0xCC060F1E),
-                            Color(0x8C060F1E),
-                            Color(0x3D060F1E),
+                            Color(0x88060F1E),
+                            Color(0x24060F1E),
+                            Color(0x00060F1E),
                           ],
                         ),
                       ),

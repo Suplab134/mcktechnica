@@ -106,54 +106,51 @@ class _DesktopAbout extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile — 16:9 full building image banner above clean dark copy block
+// Mobile — building photograph fills the background behind left-aligned copy
 // ─────────────────────────────────────────────────────────────────────────────
 class _MobileAbout extends StatelessWidget {
   const _MobileAbout();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFF060F1E),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  _kAboutImage,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.center,
-                  errorBuilder: (context, error, stackTrace) =>
-                      Container(color: AppTheme.navyDark),
-                ),
-                Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: [0.0, 0.6, 1.0],
-                      colors: [
-                        Color(0x18060F1E),
-                        Color(0x66060F1E),
-                        Color(0xFF060F1E),
-                      ],
-                    ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 360),
+      child: SizedBox(
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.loose,
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                _kAboutImage,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                errorBuilder: (context, error, stackTrace) =>
+                    Container(color: AppTheme.navyDark),
+              ),
+            ),
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    stops: [0.0, 0.55, 1.0],
+                    colors: [
+                      Color(0xD8060F1E),
+                      Color(0x9C060F1E),
+                      Color(0x24060F1E),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
-          ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, 40),
-            child: _AboutTextBlock(onDark: true, isMobile: true),
-          ),
-        ],
+            const Padding(
+              padding: EdgeInsets.fromLTRB(18, 40, 18, 44),
+              child: _AboutTextBlock(onDark: true, isMobile: true),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -271,7 +268,11 @@ class _DiscoverButtonState extends State<_DiscoverButton> {
             vertical: widget.compact ? 10 : 14,
           ),
           decoration: BoxDecoration(
-            color: _hov ? AppTheme.orange : Colors.transparent,
+            color: _hov
+                ? AppTheme.orange
+                : (widget.compact
+                    ? const Color(0x73060F1E)
+                    : Colors.transparent),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: AppTheme.orange, width: 1.5),
           ),
