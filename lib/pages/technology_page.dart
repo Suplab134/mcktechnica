@@ -207,29 +207,29 @@ class _PillButtonState extends State<_PillButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: compact ? 18 : 26,
-            vertical: compact ? 11 : 14,
+            horizontal: compact ? 18 : 28,
+            vertical: compact ? 10.5 : 14.5,
           ),
           decoration: BoxDecoration(
             color: widget.primary
                 ? (_hovered ? AppTheme.orangeLight : AppTheme.orange)
                 : (_hovered
-                    ? const Color(0xFF162742)
+                    ? AppTheme.white.withValues(alpha: 0.08)
                     : const Color(0x990A1628)),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: widget.primary
                   ? Colors.transparent
-                  : (_hovered ? AppTheme.orange : const Color(0xFF4A5D78)),
+                  : (_hovered ? AppTheme.white : const Color(0xFF4A617E)),
               width: 1.5,
             ),
             boxShadow: widget.primary
                 ? [
                     BoxShadow(
                       color: AppTheme.orange
-                          .withValues(alpha: _hovered ? 0.40 : 0.25),
-                      blurRadius: 14,
-                      offset: const Offset(0, 4),
+                          .withValues(alpha: _hovered ? 0.45 : 0.25),
+                      blurRadius: _hovered ? 18 : 14,
+                      offset: Offset(0, _hovered ? 6 : 4),
                     ),
                   ]
                 : [],
@@ -244,14 +244,14 @@ class _PillButtonState extends State<_PillButton> {
                   fontSize: compact ? 13 : 15.5,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.white,
-                  letterSpacing: 0.2,
+                  letterSpacing: 0.3,
                 ),
               ),
               const SizedBox(width: 8),
               Icon(
-                Icons.arrow_forward_ios_rounded,
+                Icons.arrow_forward_rounded,
                 color: AppTheme.white,
-                size: compact ? 13 : 14,
+                size: compact ? 14 : 17,
               ),
             ],
           ),
@@ -1257,7 +1257,7 @@ class _EcosystemNode {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// § 6  OUR TECHNOLOGY ROADMAP (3 phased horizontal horizon banners)
+// § 6  OUR TECHNOLOGY ROADMAP (3 phased pointed flag banners + open bullet lists)
 // ─────────────────────────────────────────────────────────────────────────────
 class _TechnologyRoadmapSection extends StatelessWidget {
   const _TechnologyRoadmapSection();
@@ -1266,8 +1266,8 @@ class _TechnologyRoadmapSection extends StatelessWidget {
     _RoadmapPhase(
       title: 'Short Term',
       horizon: '(0 - 12 Months)',
-      icon: Icons.gps_fixed_rounded,
-      headerColors: [Color(0xFFD95800), Color(0xFFFF8C00)],
+      icon: Icons.track_changes_rounded,
+      headerColors: [Color(0xFFE87A00), Color(0xFFB54D00)],
       points: [
         'Strengthen core platforms',
         'Integrate AI & automation',
@@ -1278,7 +1278,7 @@ class _TechnologyRoadmapSection extends StatelessWidget {
       title: 'Medium Term',
       horizon: '(1 - 3 Years)',
       icon: Icons.bar_chart_rounded,
-      headerColors: [Color(0xFF13488C), Color(0xFF1E6BC8)],
+      headerColors: [Color(0xFF1967C9), Color(0xFF0E3E82)],
       points: [
         'Scale blockchain-based solutions',
         'Industry-specific AI applications',
@@ -1288,8 +1288,8 @@ class _TechnologyRoadmapSection extends StatelessWidget {
     _RoadmapPhase(
       title: 'Long Term',
       horizon: '(3 - 5+ Years)',
-      icon: Icons.auto_awesome_outlined,
-      headerColors: [Color(0xFF4A2575), Color(0xFF6B3AA0)],
+      icon: Icons.flag_rounded,
+      headerColors: [Color(0xFF7B3FE4), Color(0xFF4F1FA8)],
       points: [
         'Own blockchain ecosystem',
         'Advanced AI & data intelligence',
@@ -1304,6 +1304,7 @@ class _TechnologyRoadmapSection extends StatelessWidget {
     final screenW = MediaQuery.of(context).size.width;
     final isMobile = screenW < AppTheme.mobileBreakpoint;
     final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1050;
+    final stackPhases = screenW < 860;
 
     return Container(
       width: double.infinity,
@@ -1350,13 +1351,19 @@ class _TechnologyRoadmapSection extends StatelessWidget {
               vertical: isMobile ? 48 : 68,
             ),
             child: isMobile || isTablet
-                ? _buildRoadmapContent(isMobile: isMobile)
+                ? _buildRoadmapContent(
+                    isMobile: isMobile,
+                    stackPhases: stackPhases,
+                  )
                 : Row(
                     children: [
                       const Expanded(flex: 24, child: SizedBox()),
                       Expanded(
                         flex: 76,
-                        child: _buildRoadmapContent(isMobile: false),
+                        child: _buildRoadmapContent(
+                          isMobile: false,
+                          stackPhases: stackPhases,
+                        ),
                       ),
                     ],
                   ),
@@ -1366,7 +1373,10 @@ class _TechnologyRoadmapSection extends StatelessWidget {
     );
   }
 
-  Widget _buildRoadmapContent({required bool isMobile}) {
+  Widget _buildRoadmapContent({
+    required bool isMobile,
+    required bool stackPhases,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1393,44 +1403,41 @@ class _TechnologyRoadmapSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 32),
-        if (isMobile)
+        if (stackPhases)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: _phases.asMap().entries.map((e) {
               return Padding(
                 padding: EdgeInsets.only(
-                    bottom: e.key == _phases.length - 1 ? 0 : 16),
-                child: _RoadmapPhaseCard(phase: e.value, isMobile: true),
+                  bottom: e.key == _phases.length - 1 ? 0 : 24,
+                ),
+                child: _RoadmapPhaseColumn(phase: e.value, isMobile: isMobile),
               );
             }).toList(),
           )
         else
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: _phases.asMap().entries.expand((e) {
-                final widgets = <Widget>[
-                  Expanded(
-                    child: _RoadmapPhaseCard(phase: e.value, isMobile: false),
-                  ),
-                ];
-                if (e.key < _phases.length - 1) {
-                  widgets.add(
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Center(
-                        child: Icon(
-                          Icons.arrow_forward_rounded,
-                          color: Color(0xFF9FB1C8),
-                          size: 24,
-                        ),
-                      ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: _phases.asMap().entries.expand((e) {
+              final widgets = <Widget>[
+                Expanded(
+                  child: _RoadmapPhaseColumn(phase: e.value, isMobile: false),
+                ),
+              ];
+              if (e.key < _phases.length - 1) {
+                widgets.add(
+                  const Padding(
+                    padding: EdgeInsets.only(top: 27, left: 6, right: 6),
+                    child: Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Color(0xFFB8C7DC),
+                      size: 24,
                     ),
-                  );
-                }
-                return widgets;
-              }).toList(),
-            ),
+                  ),
+                );
+              }
+              return widgets;
+            }).toList(),
           ),
       ],
     );
@@ -1453,8 +1460,8 @@ class _RoadmapPhase {
   final List<String> points;
 }
 
-class _RoadmapPhaseCard extends StatelessWidget {
-  const _RoadmapPhaseCard({
+class _RoadmapPhaseColumn extends StatelessWidget {
+  const _RoadmapPhaseColumn({
     required this.phase,
     required this.isMobile,
   });
@@ -1464,102 +1471,166 @@ class _RoadmapPhaseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xDD0B1A30),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFF1E3554)),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: isMobile ? MainAxisSize.min : MainAxisSize.max,
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: phase.headerColors,
+    final arrowDepth = isMobile ? 16.0 : 20.0;
+    final bannerMinHeight = isMobile ? 70.0 : 78.0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CustomPaint(
+          painter: _RoadmapFlagPainter(
+            colors: phase.headerColors,
+            radius: 10,
+            arrowDepth: arrowDepth,
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: bannerMinHeight),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                18,
+                14,
+                arrowDepth + 16,
+                14,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          phase.title,
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: isMobile ? 16 : 18.5,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.15,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          phase.horizon,
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: isMobile ? 12.5 : 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.white.withValues(alpha: 0.92),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Icon(
+                    phase.icon,
+                    color: AppTheme.white,
+                    size: isMobile ? 28 : 32,
+                  ),
+                ],
               ),
             ),
-            child: Row(
-              children: [
-                Icon(phase.icon, color: AppTheme.white, size: 28),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        phase.title,
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: isMobile ? 16 : 18,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.white,
-                          height: 1.15,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        phase.horizon,
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: isMobile ? 12.5 : 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppTheme.white.withValues(alpha: 0.9),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: phase.points
-                  .map(
-                    (pt) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Padding(
-                            padding: EdgeInsets.only(top: 2),
-                            child: Icon(
-                              Icons.check_rounded,
-                              color: AppTheme.orange,
-                              size: 18,
+        ),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.only(left: 4, right: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: phase.points
+                .map(
+                  (pt) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 2),
+                          child: Icon(
+                            Icons.check_rounded,
+                            color: AppTheme.orange,
+                            size: 18,
+                          ),
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Text(
+                            pt,
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: isMobile ? 13.5 : 15,
+                              color: const Color(0xFFDCE6F4),
+                              height: 1.45,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              pt,
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: isMobile ? 13.5 : 15,
-                                color: const Color(0xFFD6E2F0),
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  )
-                  .toList(),
-            ),
+                  ),
+                )
+                .toList(),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
+}
+
+class _RoadmapFlagPainter extends CustomPainter {
+  const _RoadmapFlagPainter({
+    required this.colors,
+    required this.radius,
+    required this.arrowDepth,
+  });
+
+  final List<Color> colors;
+  final double radius;
+  final double arrowDepth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = radius.clamp(0.0, size.height / 2);
+    final shoulderX = (size.width - arrowDepth).clamp(r, size.width);
+    final midY = size.height / 2;
+
+    final path = Path()
+      ..moveTo(r, 0)
+      ..lineTo(shoulderX, 0)
+      ..lineTo(size.width, midY)
+      ..lineTo(shoulderX, size.height)
+      ..lineTo(r, size.height)
+      ..quadraticBezierTo(0, size.height, 0, size.height - r)
+      ..lineTo(0, r)
+      ..quadraticBezierTo(0, 0, r, 0)
+      ..close();
+
+    final rect = Offset.zero & size;
+    final fillPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: colors,
+      ).createShader(rect);
+
+    canvas.drawShadow(path, Colors.black.withValues(alpha: 0.45), 6, false);
+    canvas.drawPath(path, fillPaint);
+
+    final borderPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = Colors.white.withValues(alpha: 0.16);
+    canvas.drawPath(path, borderPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _RoadmapFlagPainter oldDelegate) =>
+      oldDelegate.colors != colors ||
+      oldDelegate.radius != radius ||
+      oldDelegate.arrowDepth != arrowDepth;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
