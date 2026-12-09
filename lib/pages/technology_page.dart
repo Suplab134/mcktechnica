@@ -6,6 +6,7 @@ import '../widgets/app_footer.dart';
 
 // ─── Asset Constants ─────────────────────────────────────────────────────────
 const _kHeroBg = 'assets/images/Rotated MCKTECHNICA Chip Over Asia.png';
+const _kMobileHeroBg = 'assets/images/Neon Microchip Powering a Connected Earth.png';
 const _kAiChipBg = 'assets/images/Futuristic AI Microchip on Circuit Board.webp';
 const _kBlockchainBg = 'assets/images/Glowing Blockchain Network Cubes.webp';
 const _kQuantumBg = 'assets/images/Futuristic Quantum Computer Chamber.webp';
@@ -15,6 +16,7 @@ const _kRdWorkspaceBg = 'assets/images/Refined Holographic Brain Lab Scene.png';
 const _kLightwaveBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 const _kMobileLightwaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 const _kRoadmapBg = 'assets/images/Neon Corporate Growth Pathway.webp';
+const _kMobileRoadmapBg = 'assets/images/Neon Innovation Pathway to Success.png';
 const _kImpactBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
 const _kMobileImpactBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
 
@@ -182,12 +184,14 @@ class _PillButton extends StatefulWidget {
     required this.onTap,
     this.primary = true,
     this.compact = false,
+    this.expand = false,
   });
 
   final String label;
   final VoidCallback onTap;
   final bool primary;
   final bool compact;
+  final bool expand;
 
   @override
   State<_PillButton> createState() => _PillButtonState();
@@ -209,7 +213,7 @@ class _PillButtonState extends State<_PillButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(
-            horizontal: compact ? 18 : 28,
+            horizontal: widget.expand ? 10 : (compact ? 18 : 28),
             vertical: compact ? 10.5 : 14.5,
           ),
           decoration: BoxDecoration(
@@ -237,23 +241,30 @@ class _PillButtonState extends State<_PillButton> {
                 : [],
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: widget.expand
+                ? MainAxisAlignment.center
+                : MainAxisAlignment.start,
             children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: compact ? 13 : 15.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
-                  letterSpacing: 0.3,
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: widget.expand ? 11.5 : (compact ? 13 : 15.5),
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                    letterSpacing: widget.expand ? 0.1 : 0.3,
+                  ),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: widget.expand ? 5 : 8),
               Icon(
                 Icons.arrow_forward_rounded,
                 color: AppTheme.white,
-                size: compact ? 14 : 17,
+                size: widget.expand ? 13 : (compact ? 14 : 17),
               ),
             ],
           ),
@@ -281,25 +292,42 @@ class _TechnologyHero extends StatelessWidget {
     final isTablet = AppTheme.isTablet(context);
 
     if (isMobile) {
-      return Container(
+      final screenW = MediaQuery.of(context).size.width;
+      final mobileMinH = (screenW * 1.18).clamp(420.0, 500.0).toDouble();
+      return SizedBox(
         width: double.infinity,
-        color: const Color(0xFF071426),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+        child: Stack(
+          fit: StackFit.loose,
           children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
+            Positioned.fill(
               child: Image.asset(
-                _kHeroBg,
+                _kMobileHeroBg,
                 fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
+                alignment: Alignment.center,
                 errorBuilder: (ctx, err, stack) =>
                     Container(color: const Color(0xFF071426)),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.0, 0.55, 1.0],
+                    colors: [
+                      Color(0xBB071426),
+                      Color(0x66071426),
+                      Color(0x11071426),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              constraints: BoxConstraints(minHeight: mobileMinH),
+              alignment: Alignment.topLeft,
+              padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
               child: _buildCopyColumn(isMobile: true),
             ),
           ],
@@ -382,25 +410,50 @@ class _TechnologyHero extends StatelessWidget {
             height: 1.6,
           ),
         ),
-        const SizedBox(height: 28),
-        Wrap(
-          spacing: 14,
-          runSpacing: 12,
-          children: [
-            _PillButton(
-              label: 'Explore Our Technologies',
-              primary: true,
-              compact: isMobile,
-              onTap: onExploreTech,
-            ),
-            _PillButton(
-              label: 'Our R&D Focus',
-              primary: false,
-              compact: isMobile,
-              onTap: onRdFocus,
-            ),
-          ],
-        ),
+        const SizedBox(height: 22),
+        if (isMobile)
+          Row(
+            children: [
+              Expanded(
+                child: _PillButton(
+                  label: 'Explore Technologies',
+                  primary: true,
+                  compact: true,
+                  expand: true,
+                  onTap: onExploreTech,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _PillButton(
+                  label: 'Our R&D Focus',
+                  primary: false,
+                  compact: true,
+                  expand: true,
+                  onTap: onRdFocus,
+                ),
+              ),
+            ],
+          )
+        else
+          Wrap(
+            spacing: 14,
+            runSpacing: 12,
+            children: [
+              _PillButton(
+                label: 'Explore Our Technologies',
+                primary: true,
+                compact: false,
+                onTap: onExploreTech,
+              ),
+              _PillButton(
+                label: 'Our R&D Focus',
+                primary: false,
+                compact: false,
+                onTap: onRdFocus,
+              ),
+            ],
+          ),
       ],
     );
   }
@@ -686,15 +739,23 @@ class _CoreTechnologyPillarsSection extends StatelessWidget {
           const SizedBox(height: 36),
 
           if (isMobile)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: _cards.asMap().entries.map((e) {
-                return Padding(
-                  padding: EdgeInsets.only(
-                      bottom: e.key == _cards.length - 1 ? 0 : 16),
-                  child: _CorePillarCard(data: e.value, isMobile: true),
+            LayoutBuilder(
+              builder: (ctx, constraints) {
+                final cardW = (constraints.maxWidth - 12) / 2;
+                final cardH = cardW < 180 ? 270.0 : 258.0;
+                return Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: _cards
+                      .map((c) => SizedBox(
+                            width: cardW,
+                            height: cardH,
+                            child: _CorePillarCard(data: c, isMobile: true),
+                          ))
+                      .toList(),
                 );
-              }).toList(),
+              },
             )
           else if (isTablet)
             LayoutBuilder(
@@ -790,11 +851,11 @@ class _CorePillarCardState extends State<_CorePillarCard> {
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: widget.isMobile ? MainAxisSize.min : MainAxisSize.max,
+          mainAxisSize: MainAxisSize.max,
           children: [
             // Visual header
             AspectRatio(
-              aspectRatio: 16 / 10,
+              aspectRatio: widget.isMobile ? 16 / 9 : 16 / 10,
               child: Image.asset(
                 widget.data.imagePath,
                 fit: BoxFit.cover,
@@ -808,7 +869,7 @@ class _CorePillarCardState extends State<_CorePillarCard> {
             ),
 
             Padding(
-              padding: EdgeInsets.all(widget.isMobile ? 16 : 20),
+              padding: EdgeInsets.all(widget.isMobile ? 10 : 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -817,25 +878,27 @@ class _CorePillarCardState extends State<_CorePillarCard> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Container(
-                        width: 40,
-                        height: 40,
+                        width: widget.isMobile ? 30 : 40,
+                        height: widget.isMobile ? 30 : 40,
                         decoration: BoxDecoration(
                           color: AppTheme.orange.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         child: Icon(
                           widget.data.icon,
                           color: AppTheme.orange,
-                          size: 22,
+                          size: widget.isMobile ? 17 : 22,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: widget.isMobile ? 8 : 12),
                       Expanded(
                         child: Text(
                           widget.data.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: widget.isMobile ? 16.5 : 18,
+                            fontSize: widget.isMobile ? 13.5 : 18,
                             fontWeight: FontWeight.w700,
                             color: AppTheme.white,
                             height: 1.2,
@@ -844,14 +907,16 @@ class _CorePillarCardState extends State<_CorePillarCard> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: widget.isMobile ? 8 : 14),
                   Text(
                     widget.data.desc,
+                    maxLines: widget.isMobile ? 4 : 6,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: widget.isMobile ? 13.5 : 15,
+                      fontSize: widget.isMobile ? 11.5 : 15,
                       color: const Color(0xFFA8B9CF),
-                      height: 1.55,
+                      height: widget.isMobile ? 1.4 : 1.55,
                     ),
                   ),
                 ],
@@ -1080,7 +1145,7 @@ class _ConnectedEcosystemSection extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Opacity(
-              opacity: 0.22,
+              opacity: isMobile ? 0.48 : 0.22,
               child: Image.asset(
                 isMobile ? _kMobileLightwaveBg : _kLightwaveBg,
                 fit: BoxFit.cover,
@@ -1090,7 +1155,9 @@ class _ConnectedEcosystemSection extends StatelessWidget {
             ),
           ),
           Positioned.fill(
-            child: Container(color: const Color(0xAA061122)),
+            child: Container(
+              color: isMobile ? const Color(0x66061122) : const Color(0xAA061122),
+            ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(
@@ -1128,10 +1195,68 @@ class _ConnectedEcosystemSection extends StatelessWidget {
                   color: const Color(0xFF1A2D48),
                 ),
                 const SizedBox(height: 28),
-                if (isMobile || isTablet)
+                if (isMobile)
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+                    decoration: BoxDecoration(
+                      color: const Color(0x55061122),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.14),
+                      ),
+                    ),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: _items.asMap().entries.map((e) {
+                          return Expanded(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  left: BorderSide(
+                                    color: e.key == 0
+                                        ? Colors.transparent
+                                        : Colors.white.withValues(alpha: 0.16),
+                                    width: 1,
+                                  ),
+                                ),
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    e.value.icon,
+                                    color: AppTheme.white,
+                                    size: 16,
+                                  ),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    e.value.label.replaceAll('Cloud & Scalable\nInfrastructure', 'Cloud &\nInfra'),
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 8.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFFE2E8F0),
+                                      height: 1.2,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  )
+                else if (isTablet)
                   LayoutBuilder(
                     builder: (ctx, constraints) {
-                      final cols = isMobile ? 2 : 4;
+                      const cols = 4;
                       final cardW =
                           (constraints.maxWidth - ((cols - 1) * 14)) / cols;
                       return Wrap(
@@ -1279,9 +1404,9 @@ class _TechnologyRoadmapSection extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              _kRoadmapBg,
+              isMobile ? _kMobileRoadmapBg : _kRoadmapBg,
               fit: BoxFit.cover,
-              alignment: Alignment.centerLeft,
+              alignment: isMobile ? Alignment.center : Alignment.centerLeft,
               errorBuilder: (ctx, err, stack) =>
                   Container(color: const Color(0xFF060F1E)),
             ),
@@ -1290,16 +1415,16 @@ class _TechnologyRoadmapSection extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
+                  begin: isMobile ? Alignment.topCenter : Alignment.centerLeft,
+                  end: isMobile ? Alignment.bottomCenter : Alignment.centerRight,
                   stops: isMobile
                       ? const [0.0, 0.5, 1.0]
                       : const [0.0, 0.24, 0.48, 1.0],
                   colors: isMobile
                       ? const [
-                          Color(0xDD060F1E),
-                          Color(0xEC060F1E),
-                          Color(0xF5060F1E),
+                          Color(0xAA060F1E),
+                          Color(0x88060F1E),
+                          Color(0xB8060F1E),
                         ]
                       : const [
                           Color(0x33060F1E),
@@ -1612,15 +1737,13 @@ class _FutureImpactBannerSection extends StatelessWidget {
     final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < 1050;
 
     if (isMobile) {
-      return Container(
+      final mobileMinH = (screenW * 0.95).clamp(320.0, 420.0).toDouble();
+      return SizedBox(
         width: double.infinity,
-        color: const Color(0xFF060F1E),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+        child: Stack(
+          fit: StackFit.loose,
           children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
+            Positioned.fill(
               child: Image.asset(
                 _kMobileImpactBg,
                 fit: BoxFit.cover,
@@ -1629,8 +1752,26 @@ class _FutureImpactBannerSection extends StatelessWidget {
                     Container(color: const Color(0xFF081428)),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 44),
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.0, 0.55, 1.0],
+                    colors: [
+                      Color(0xAA060F1E),
+                      Color(0x88060F1E),
+                      Color(0xCC060F1E),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              constraints: BoxConstraints(minHeight: mobileMinH),
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.fromLTRB(20, 32, 20, 36),
               child: _buildCopy(context, isMobile: true),
             ),
           ],

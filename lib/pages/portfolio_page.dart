@@ -106,11 +106,11 @@ class _PortfolioHero extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      stops: [0.0, 0.5, 1.0],
+                      stops: [0.0, 0.55, 1.0],
                       colors: [
-                        Color(0x88060F1E),
-                        Color(0xAA060F1E),
-                        Color(0x88060F1E),
+                        Color(0xBB060F1E),
+                        Color(0x66060F1E),
+                        Color(0x11060F1E),
                       ],
                     ),
                   ),
@@ -118,11 +118,8 @@ class _PortfolioHero extends StatelessWidget {
               ),
               Container(
                 constraints: BoxConstraints(minHeight: mobileMinH),
-                alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 40,
-                ),
+                alignment: Alignment.topLeft,
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,

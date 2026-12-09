@@ -460,17 +460,31 @@ class _PillarsRow extends StatelessWidget {
     ];
 
     if (isMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: pillars
-            .map((p) => Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: _PillarCard(data: p),
-                  ),
-                ))
-            .toList(),
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final cardW = (constraints.maxWidth - 12) / 2;
+          return Column(
+            children: [
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: _PillarMobileBox(data: pillars[0])),
+                    const SizedBox(width: 12),
+                    Expanded(child: _PillarMobileBox(data: pillars[1])),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: SizedBox(
+                  width: cardW,
+                  child: _PillarMobileBox(data: pillars[2]),
+                ),
+              ),
+            ],
+          );
+        },
       );
     }
 
@@ -497,6 +511,51 @@ class _PillarData {
   final IconData icon;
   final String title;
   final String desc;
+}
+
+class _PillarMobileBox extends StatelessWidget {
+  const _PillarMobileBox({required this.data});
+  final _PillarData data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(data.icon, color: AppTheme.orange, size: 26),
+          const SizedBox(height: 10),
+          Text(
+            data.title,
+            style: const TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: 13.5,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF0A1628),
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            data.desc,
+            style: const TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: 11.5,
+              color: Color(0xFF5A6880),
+              height: 1.45,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _PillarCard extends StatelessWidget {
@@ -554,53 +613,100 @@ class _ShowcaseSection extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-              vertical: isMobile ? 36 : 56,
+              horizontal: isMobile ? 14 : (isTablet ? 32 : 56),
+              vertical: isMobile ? 28 : 56,
             ),
-            child: Column(
-              children: [
-                // ── Card 1: CLOTREE ──────────────────────────────────────────
-                _CompanySplitCard(
-                  profileRoute: '/associated-companies/clotree',
-                  logoAsset: _kClotreeLogo,
-                  logoTitle: 'CLOTREE',
-                  logoTagline: 'PREMIUM FASHION. TIMELESS YOU.',
-                  badgeText: 'Lifestyle & Retail',
-                  badgeColor: const Color(0xFFFFE8D6),
-                  badgeTextColor: AppTheme.orange,
-                  companyName: 'CLOTREE Private Limited',
-                  companySub: null,
-                  description:
-                      'A digital commerce platform for modern lifestyles, offering '
-                      'fashion, apparel and everyday lifestyle products through a '
-                      'seamless and customer-focused experience.',
-                  imageAsset: _kClotreeStore,
-                  imageAlt: 'Luxury boutique store interior with clothing racks',
-                ),
+            child: isMobile
+                ? IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _CompanySplitCard(
+                            profileRoute: '/associated-companies/clotree',
+                            logoAsset: _kClotreeLogo,
+                            logoTitle: 'CLOTREE',
+                            logoTagline: 'PREMIUM FASHION. TIMELESS YOU.',
+                            badgeText: 'Lifestyle & Retail',
+                            badgeColor: const Color(0xFFFFE8D6),
+                            badgeTextColor: AppTheme.orange,
+                            companyName: 'CLOTREE Private Limited',
+                            companySub: null,
+                            description:
+                                'A digital commerce platform for modern lifestyles, offering '
+                                'fashion, apparel and everyday lifestyle products.',
+                            imageAsset: _kClotreeStore,
+                            imageAlt: 'Luxury boutique store interior with clothing racks',
+                            isMobileGrid: true,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _CompanySplitCard(
+                            profileRoute: '/associated-companies/assured',
+                            logoAsset: _kAssuredLogo,
+                            logoTitle: 'ADISHESHA',
+                            logoTagline: null,
+                            badgeText: 'Real Estate',
+                            badgeColor: const Color(0xFFFFE8D6),
+                            badgeTextColor: AppTheme.orange,
+                            companyName: 'ADI SESHA UNIFIED REAL ESTATE',
+                            companySub: '(Trading as Assured)',
+                            description:
+                                'Developing residential, commercial and mixed-use property '
+                                'solutions with quality and long-term value.',
+                            imageAsset: _kAssuredReal,
+                            imageAlt: 'Sunlit modern residential boulevard',
+                            isMobileGrid: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : Column(
+                    children: [
+                      // ── Card 1: CLOTREE ──────────────────────────────────────────
+                      _CompanySplitCard(
+                        profileRoute: '/associated-companies/clotree',
+                        logoAsset: _kClotreeLogo,
+                        logoTitle: 'CLOTREE',
+                        logoTagline: 'PREMIUM FASHION. TIMELESS YOU.',
+                        badgeText: 'Lifestyle & Retail',
+                        badgeColor: const Color(0xFFFFE8D6),
+                        badgeTextColor: AppTheme.orange,
+                        companyName: 'CLOTREE Private Limited',
+                        companySub: null,
+                        description:
+                            'A digital commerce platform for modern lifestyles, offering '
+                            'fashion, apparel and everyday lifestyle products through a '
+                            'seamless and customer-focused experience.',
+                        imageAsset: _kClotreeStore,
+                        imageAlt: 'Luxury boutique store interior with clothing racks',
+                      ),
 
-                const SizedBox(height: 36),
+                      const SizedBox(height: 36),
 
-                // ── Card 2: ADI SESHA (Assured) ──────────────────────────────
-                _CompanySplitCard(
-                  profileRoute: '/associated-companies/assured',
-                  logoAsset: _kAssuredLogo,
-                  logoTitle: 'ADISHESHA',
-                  logoTagline: null,
-                  badgeText: 'Real Estate',
-                  badgeColor: const Color(0xFFFFE8D6),
-                  badgeTextColor: AppTheme.orange,
-                  companyName:
-                      'ADI SESHA UNIFIED REAL ESTATE DEVELOPERS PRIVATE LIMITED',
-                  companySub: '(Trading as Assured)',
-                  description:
-                      'A real estate business focused on developing and delivering '
-                      'property solutions, including residential, commercial and '
-                      'mixed-use projects with a focus on quality, value and long-term growth.',
-                  imageAsset: _kAssuredReal,
-                  imageAlt: 'Sunlit modern residential boulevard',
-                ),
-              ],
-            ),
+                      // ── Card 2: ADI SESHA (Assured) ──────────────────────────────
+                      _CompanySplitCard(
+                        profileRoute: '/associated-companies/assured',
+                        logoAsset: _kAssuredLogo,
+                        logoTitle: 'ADISHESHA',
+                        logoTagline: null,
+                        badgeText: 'Real Estate',
+                        badgeColor: const Color(0xFFFFE8D6),
+                        badgeTextColor: AppTheme.orange,
+                        companyName:
+                            'ADI SESHA UNIFIED REAL ESTATE DEVELOPERS PRIVATE LIMITED',
+                        companySub: '(Trading as Assured)',
+                        description:
+                            'A real estate business focused on developing and delivering '
+                            'property solutions, including residential, commercial and '
+                            'mixed-use projects with a focus on quality, value and long-term growth.',
+                        imageAsset: _kAssuredReal,
+                        imageAlt: 'Sunlit modern residential boulevard',
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),
@@ -622,6 +728,7 @@ class _CompanySplitCard extends StatefulWidget {
     required this.description,
     required this.imageAsset,
     required this.imageAlt,
+    this.isMobileGrid = false,
   });
 
   final String profileRoute;
@@ -636,6 +743,7 @@ class _CompanySplitCard extends StatefulWidget {
   final String description;
   final String imageAsset;
   final String imageAlt;
+  final bool isMobileGrid;
 
   @override
   State<_CompanySplitCard> createState() => _CompanySplitCardState();
@@ -845,7 +953,127 @@ class _CompanySplitCardState extends State<_CompanySplitCard> {
                   ],
                 ),
               )
-            : Column(
+            : widget.isMobileGrid
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 98,
+                        width: double.infinity,
+                        child: Image.asset(
+                          widget.imageAsset,
+                          fit: BoxFit.cover,
+                          errorBuilder: (ctx, err, stack) =>
+                              Container(color: const Color(0xFF1A2634)),
+                        ),
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    width: 34,
+                                    height: 34,
+                                    padding: const EdgeInsets.all(4),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFF8F9FA),
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: const Color(0xFFE2E8F0),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Image.asset(
+                                      widget.logoAsset,
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (ctx, err, stack) => const Icon(
+                                        Icons.business_rounded,
+                                        color: AppTheme.orange,
+                                        size: 18,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: widget.badgeColor,
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Text(
+                                        widget.badgeText,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontFamily: AppTheme.fontFamily,
+                                          fontSize: 9.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: widget.badgeTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                widget.companyName,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF0A1628),
+                                  height: 1.25,
+                                ),
+                              ),
+                              if (widget.companySub != null) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  widget.companySub!,
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF4A5568),
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(height: 6),
+                              Text(
+                                widget.description,
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 11.5,
+                                  color: Color(0xFF5A6880),
+                                  height: 1.4,
+                                ),
+                              ),
+                              const Spacer(),
+                              const SizedBox(height: 12),
+                              _VisitButton(
+                                label: 'Explore Profile',
+                                primary: true,
+                                onTap: () => context.go(widget.profileRoute),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : Column(
                 // Tablet & Mobile: Stacked layout
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1078,16 +1306,22 @@ class _EcosystemSection extends StatelessWidget {
           // Deep dark gradient overlay keeping text readable
           Positioned.fill(
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
-                  stops: [0.0, 0.45, 1.0],
-                  colors: [
-                    Color(0xF2060F1E),
-                    Color(0xDD060F1E),
-                    Color(0xAA060F1E),
-                  ],
+                  stops: const [0.0, 0.45, 1.0],
+                  colors: isMobile
+                      ? const [
+                          Color(0x99060F1E),
+                          Color(0x77060F1E),
+                          Color(0x44060F1E),
+                        ]
+                      : const [
+                          Color(0xF2060F1E),
+                          Color(0xDD060F1E),
+                          Color(0xAA060F1E),
+                        ],
                 ),
               ),
             ),
@@ -1253,37 +1487,60 @@ class _EcosystemGridMobile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const items = [
-      _EcosystemPillar(icon: Icons.settings_outlined, label: 'Business Synergy'),
-      _EcosystemPillar(icon: Icons.memory_outlined, label: 'Technology Enablement'),
-      _EcosystemPillar(icon: Icons.groups_outlined, label: 'Market Expansion'),
-      _EcosystemPillar(icon: Icons.eco_outlined, label: 'Sustainable Growth'),
+      _EcosystemPillar(icon: Icons.settings_outlined, label: 'Business\nSynergy'),
+      _EcosystemPillar(icon: Icons.memory_outlined, label: 'Tech\nEnablement'),
+      _EcosystemPillar(icon: Icons.groups_outlined, label: 'Market\nExpansion'),
+      _EcosystemPillar(icon: Icons.eco_outlined, label: 'Sustainable\nGrowth'),
     ];
 
-    return Wrap(
-      spacing: 16,
-      runSpacing: 16,
-      children: items.map((item) {
-        return SizedBox(
-          width: 150,
-          child: Row(
-            children: [
-              Icon(item.icon, color: AppTheme.white, size: 22),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  item.label,
-                  style: const TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.white,
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+      decoration: BoxDecoration(
+        color: const Color(0x55060F1E),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: items.asMap().entries.map((e) {
+            return Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border(
+                    left: BorderSide(
+                      color: e.key == 0
+                          ? Colors.transparent
+                          : Colors.white.withValues(alpha: 0.18),
+                      width: 1,
+                    ),
                   ),
                 ),
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(e.value.icon, color: AppTheme.white, size: 19),
+                    const SizedBox(height: 6),
+                    Text(
+                      e.value.label,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.white,
+                        height: 1.25,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
-        );
-      }).toList(),
+            );
+          }).toList(),
+        ),
+      ),
     );
   }
 }
