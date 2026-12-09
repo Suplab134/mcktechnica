@@ -5,7 +5,8 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Assets ──────────────────────────────────────────────────────────────────
-const _kGlobeBg  = 'assets/images/Connected Earth Global Network.webp';
+const _kGlobeBg       = 'assets/images/Connected Earth Global Network.png';
+const _kMobileGlobeBg = 'assets/images/Global Connections Above Earth.png';
 const _kAmberBg  = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
 
 // ─── Filter tabs ─────────────────────────────────────────────────────────────
@@ -83,58 +84,81 @@ class _PortfolioHero extends StatelessWidget {
       final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
 
       if (isMobile) {
-        return Container(
-          width: double.infinity,
-          color: AppTheme.navyDark,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AspectRatio(
-                aspectRatio: 16 / 9,
-                child: Image.asset(
-                  _kGlobeBg,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.centerRight,
-                  errorBuilder: (ctx, err, stack) =>
-                      Container(color: AppTheme.navyDark),
+        final mobileMinH = (w * 1.25).clamp(420.0, 520.0).toDouble();
+        return ConstrainedBox(
+          constraints: BoxConstraints(minHeight: mobileMinH),
+          child: SizedBox(
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.loose,
+              children: [
+                Positioned.fill(
+                  child: Image.asset(
+                    _kMobileGlobeBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: AppTheme.navyDark),
+                  ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    _Eyebrow('OUR BUSINESS PORTFOLIO'),
-                    SizedBox(height: 12),
-                    Text(
-                      'Our Business Portfolio',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 30,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.white,
-                        height: 1.12,
-                        letterSpacing: -0.5,
+                Positioned.fill(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.45, 0.72, 1.0],
+                        colors: [
+                          Color(0xA6060F1E),
+                          Color(0x70060F1E),
+                          Color(0x14060F1E),
+                          Color(0x00060F1E),
+                        ],
                       ),
                     ),
-                    SizedBox(height: 12),
-                    Text(
-                      'A growing collection of digital products, technology-enabled '
-                      'business initiatives and strategic ventures across multiple industries.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFFB8C8DC),
-                        height: 1.65,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    32,
+                    20,
+                    (mobileMinH * 0.46).clamp(195.0, 240.0),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: const [
+                      _Eyebrow('OUR BUSINESS PORTFOLIO'),
+                      SizedBox(height: 12),
+                      Text(
+                        'Our Business Portfolio',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.white,
+                          height: 1.12,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        'A growing collection of digital products, technology-enabled '
+                        'business initiatives and strategic ventures across multiple industries.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFFD6E2F0),
+                          height: 1.6,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       }

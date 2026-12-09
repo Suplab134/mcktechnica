@@ -5,7 +5,8 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
-const _kHeroBg       = 'assets/images/Connected Earth Global Network.webp';
+const _kHeroBg            = 'assets/images/Connected Earth Global Network.png';
+const _kMobileHeroBg      = 'assets/images/Global Connections Above Earth.png';
 const _kProcessBg       = 'assets/images/India Futuristic Skyline at Sunset.webp';
 const _kMobileProcessBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
 const _kBottomCtaBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
@@ -124,106 +125,134 @@ class _InvestmentHero extends StatelessWidget {
         final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
 
         if (isMobile) {
-          return Container(
-            width: double.infinity,
-            color: const Color(0xFF060F1E),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Image.asset(
-                    _kHeroBg,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
-                    errorBuilder: (ctx, err, stack) =>
-                        Container(color: const Color(0xFF060F1E)),
+          final mobileMinH = (w * 1.44).clamp(510.0, 610.0).toDouble();
+          return ConstrainedBox(
+            constraints: BoxConstraints(minHeight: mobileMinH),
+            child: SizedBox(
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.loose,
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      _kMobileHeroBg,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                      errorBuilder: (ctx, err, stack) =>
+                          Container(color: const Color(0xFF060F1E)),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 24,
-                            height: 3,
-                            decoration: BoxDecoration(
-                              color: AppTheme.orange,
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          const Text(
-                            'INVESTMENT & PARTNERSHIPS',
-                            style: TextStyle(
-                              fontFamily: AppTheme.fontFamily,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.orange,
-                              letterSpacing: 1.8,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      RichText(
-                        text: const TextSpan(
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 29,
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.white,
-                            height: 1.15,
-                            letterSpacing: -0.4,
-                          ),
-                          children: [
-                            TextSpan(text: 'Invest, Partner and\n'),
-                            TextSpan(
-                              text: 'Build the Next Chapter',
-                              style: TextStyle(color: AppTheme.orange),
-                            ),
+                  Positioned.fill(
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.45, 0.72, 1.0],
+                          colors: [
+                            Color(0xA6060F1E),
+                            Color(0x70060F1E),
+                            Color(0x14060F1E),
+                            Color(0x00060F1E),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Collaborate with MCKTECHNICA to develop scalable businesses, '
-                        'create long-term value and unlock opportunities across multiple '
-                        'high-growth sectors.',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 14,
-                          color: Color(0xFFC4D2E4),
-                          height: 1.6,
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          _HeroActionButton(
-                            label: 'Explore Investment Opportunities',
-                            isPrimary: true,
-                            onTap: onExploreOpportunities,
-                          ),
-                          _HeroActionButton(
-                            label: 'Become a Strategic Partner',
-                            isPrimary: false,
-                            onTap: onBecomePartner,
-                          ),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      18,
+                      30,
+                      18,
+                      (mobileMinH * 0.43).clamp(210.0, 260.0),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 24,
+                              height: 3,
+                              decoration: BoxDecoration(
+                                color: AppTheme.orange,
+                                borderRadius: BorderRadius.circular(2),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            const Text(
+                              'INVESTMENT & PARTNERSHIPS',
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.orange,
+                                letterSpacing: 1.8,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        RichText(
+                          text: const TextSpan(
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: 29,
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.white,
+                              height: 1.15,
+                              letterSpacing: -0.4,
+                            ),
+                            children: [
+                              TextSpan(text: 'Invest, Partner and\n'),
+                              TextSpan(
+                                text: 'Build the Next Chapter',
+                                style: TextStyle(color: AppTheme.orange),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Collaborate with MCKTECHNICA to develop scalable businesses, '
+                          'create long-term value and unlock opportunities across multiple '
+                          'high-growth sectors.',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 14,
+                            color: Color(0xFFD6E2F0),
+                            height: 1.6,
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _HeroActionButton(
+                                label: 'Explore Investment Opportunities',
+                                isPrimary: true,
+                                expand: true,
+                                onTap: onExploreOpportunities,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: _HeroActionButton(
+                                label: 'Become a Strategic Partner',
+                                isPrimary: false,
+                                expand: true,
+                                onTap: onBecomePartner,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         }
@@ -368,11 +397,13 @@ class _HeroActionButton extends StatefulWidget {
     required this.label,
     required this.isPrimary,
     required this.onTap,
+    this.expand = false,
   });
 
   final String label;
   final bool isPrimary;
   final VoidCallback onTap;
+  final bool expand;
 
   @override
   State<_HeroActionButton> createState() => _HeroActionButtonState();
@@ -386,6 +417,35 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
     final primary = widget.isPrimary;
     final isMobile = AppTheme.isMobile(context);
 
+    final row = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            widget.label,
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: isMobile ? 12 : 15.5,
+              fontWeight: FontWeight.w700,
+              color: primary
+                  ? AppTheme.white
+                  : (_hov ? AppTheme.orange : AppTheme.white),
+              letterSpacing: 0.2,
+            ),
+          ),
+          SizedBox(width: isMobile ? 5 : 8),
+          Icon(
+            Icons.arrow_forward_rounded,
+            size: isMobile ? 13.5 : 17,
+            color: primary
+                ? AppTheme.white
+                : (_hov ? AppTheme.orange : AppTheme.white),
+          ),
+        ],
+      ),
+    );
+
     return MouseRegion(
       onEnter: (_) => setState(() => _hov = true),
       onExit:  (_) => setState(() => _hov = false),
@@ -394,9 +454,10 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
+          width: widget.expand ? double.infinity : null,
           padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 16 : 24,
-            vertical: isMobile ? 10 : 14,
+            horizontal: isMobile ? 10 : 24,
+            vertical: isMobile ? 11 : 14,
           ),
           decoration: BoxDecoration(
             color: primary
@@ -421,33 +482,7 @@ class _HeroActionButtonState extends State<_HeroActionButton> {
                   ]
                 : [],
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 12.5 : 15.5,
-                    fontWeight: FontWeight.w700,
-                    color: primary
-                        ? AppTheme.white
-                        : (_hov ? AppTheme.orange : AppTheme.white),
-                    letterSpacing: 0.2,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.chevron_right_rounded,
-                size: 18,
-                color: primary
-                    ? AppTheme.white
-                    : (_hov ? AppTheme.orange : AppTheme.white),
-              ),
-            ],
-          ),
+          child: widget.expand ? Center(child: row) : row,
         ),
       ),
     );
@@ -580,16 +615,25 @@ class _WhyPartnerPillars extends StatelessWidget {
 
     if (isMobile) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: pillars
-            .map((p) => Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: _ValPillarWidget(p: p),
-                  ),
-                ))
-            .toList(),
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _ValPillarWidget(p: pillars[0])),
+              const SizedBox(width: 16),
+              Expanded(child: _ValPillarWidget(p: pillars[1])),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _ValPillarWidget(p: pillars[2])),
+              const SizedBox(width: 16),
+              Expanded(child: _ValPillarWidget(p: pillars[3])),
+            ],
+          ),
+        ],
       );
     }
 
@@ -1501,27 +1545,62 @@ class _ProcessCards extends StatelessWidget {
   Widget build(BuildContext context) {
     if (isMobile) {
       return Column(
-        children: _steps.asMap().entries.expand((e) {
-          final widgets = <Widget>[
-            _ProcessStepCard(
-              step: e.value,
-              isHighlight: e.key == 2,
-            ),
-          ];
-          if (e.key < _steps.length - 1) {
-            widgets.add(
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 8),
-                child: Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: Color(0xFF5A7090),
-                  size: 22,
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _ProcessStepCard(step: _steps[0], isHighlight: false),
                 ),
-              ),
-            );
-          }
-          return widgets;
-        }).toList(),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 6),
+                  child: Center(
+                    child: Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppTheme.orange,
+                      size: 18,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: _ProcessStepCard(step: _steps[1], isHighlight: false),
+                ),
+              ],
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 10),
+            child: Icon(
+              Icons.arrow_downward_rounded,
+              color: AppTheme.orange,
+              size: 20,
+            ),
+          ),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _ProcessStepCard(step: _steps[2], isHighlight: true),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 6),
+                  child: Center(
+                    child: Icon(
+                      Icons.arrow_forward_rounded,
+                      color: AppTheme.orange,
+                      size: 18,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: _ProcessStepCard(step: _steps[3], isHighlight: false),
+                ),
+              ],
+            ),
+          ),
+        ],
       );
     }
 
@@ -1543,8 +1622,8 @@ class _ProcessCards extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 10),
                 child: Center(
                   child: Icon(
-                    Icons.chevron_right_rounded,
-                    color: Color(0xFF5A7090),
+                    Icons.arrow_forward_rounded,
+                    color: AppTheme.orange,
                     size: 22,
                   ),
                 ),
@@ -1686,19 +1765,25 @@ class _LetsBuildTogetherBanner extends StatelessWidget {
             ),
           ),
 
-          // Navy overlay
+          // Navy overlay — lighter on mobile so Luminous Blue & Orange Wave Ribbons shows cleanly
           Positioned.fill(
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
-                  stops: [0.0, 0.45, 1.0],
-                  colors: [
-                    Color(0xF2060F1E),
-                    Color(0xDD060F1E),
-                    Color(0xAA060F1E),
-                  ],
+                  stops: const [0.0, 0.45, 1.0],
+                  colors: isMobile
+                      ? const [
+                          Color(0x9E060F1E),
+                          Color(0x66060F1E),
+                          Color(0x22060F1E),
+                        ]
+                      : const [
+                          Color(0xF2060F1E),
+                          Color(0xDD060F1E),
+                          Color(0xAA060F1E),
+                        ],
                 ),
               ),
             ),
