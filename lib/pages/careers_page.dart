@@ -5,11 +5,13 @@ import '../widgets/app_footer.dart';
 
 // ─── Background image assets ──────────────────────────────────────────────────
 // PRESENT — used as hero background
-const _kHeroBg      = 'assets/images/Modern Teamwork with MCKTECHNICA Branding.webp';
+const _kHeroBg       = 'assets/images/Modern Teamwork with MCKTECHNICA Branding.webp';
+const _kMobileHeroBg = 'assets/images/Collaborative Tech Team at Work.png';
 // PRESENT — used for culture split-panel image
-const _kCultureImg  = 'assets/images/Modern Corporate Lobby with Metallic Emblem.webp';
+const _kCultureImg   = 'assets/images/Modern Corporate Lobby with Metallic Emblem.webp';
 // PRESENT — used for the closing CTA background
-const _kCtaBg       = 'assets/images/Lone Hiker Over Misty Mountain Sunrise.webp';
+const _kCtaBg        = 'assets/images/Lone Hiker Over Misty Mountain Sunrise.webp';
+const _kMobileCtaBg  = 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.webp';
 
 // MISSING IMAGE ASSETS — create these for the best visual result:
 // 'assets/images/Careers Team Collaboration.png'
@@ -171,8 +173,8 @@ class _OrangeButtonState extends State<_OrangeButton> {
           duration: const Duration(milliseconds: 160),
           width: widget.fullWidth ? double.infinity : null,
           padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 18 : 24,
-            vertical: isMobile ? 10 : 13,
+            horizontal: (widget.fullWidth && isMobile) ? 10 : (isMobile ? 18 : 24),
+            vertical: isMobile ? 10.5 : 13,
           ),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orangeLight : AppTheme.orange,
@@ -191,18 +193,28 @@ class _OrangeButtonState extends State<_OrangeButton> {
                 ? MainAxisAlignment.center
                 : MainAxisAlignment.start,
             children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 13.5 : 15.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
-                  letterSpacing: 0.2,
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: (widget.fullWidth && isMobile)
+                        ? 12
+                        : (isMobile ? 13.5 : 15.5),
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.white,
+                    letterSpacing: (widget.fullWidth && isMobile) ? 0.1 : 0.2,
+                  ),
                 ),
               ),
-              const SizedBox(width: 8),
-              Icon(Icons.arrow_forward_rounded, color: AppTheme.white, size: 16),
+              SizedBox(width: (widget.fullWidth && isMobile) ? 5 : 8),
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: AppTheme.white,
+                size: (widget.fullWidth && isMobile) ? 13 : 16,
+              ),
             ],
           ),
         ),
@@ -243,11 +255,13 @@ class _OutlineButtonState extends State<_OutlineButton> {
           duration: const Duration(milliseconds: 160),
           width: widget.fullWidth ? double.infinity : null,
           padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 18 : 24,
-            vertical: isMobile ? 10 : 13,
+            horizontal: (widget.fullWidth && isMobile) ? 10 : (isMobile ? 18 : 24),
+            vertical: isMobile ? 10.5 : 13,
           ),
           decoration: BoxDecoration(
-            color: _hov ? AppTheme.white.withValues(alpha: 0.08) : Colors.transparent,
+            color: _hov
+                ? AppTheme.white.withValues(alpha: 0.08)
+                : const Color(0x66060F1E),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
               color: _hov ? AppTheme.white : AppTheme.white.withValues(alpha: 0.6),
@@ -260,19 +274,28 @@ class _OutlineButtonState extends State<_OutlineButton> {
                 ? MainAxisAlignment.center
                 : MainAxisAlignment.start,
             children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 13.5 : 15.5,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.white,
-                  letterSpacing: 0.2,
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: (widget.fullWidth && isMobile)
+                        ? 12
+                        : (isMobile ? 13.5 : 15.5),
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.white,
+                    letterSpacing: (widget.fullWidth && isMobile) ? 0.1 : 0.2,
+                  ),
                 ),
               ),
-              const SizedBox(width: 8),
-              const Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: 16),
+              SizedBox(width: (widget.fullWidth && isMobile) ? 5 : 8),
+              Icon(
+                Icons.arrow_forward_rounded,
+                color: AppTheme.white,
+                size: (widget.fullWidth && isMobile) ? 13 : 16,
+              ),
             ],
           ),
         ),
@@ -299,25 +322,41 @@ class _CareersHero extends StatelessWidget {
       final isMobile = w < AppTheme.mobileBreakpoint;
 
       if (isMobile) {
-        return Container(
+        final mobileMinH = (w * 1.15).clamp(400.0, 480.0).toDouble();
+        return SizedBox(
           width: double.infinity,
-          color: AppTheme.navyDark,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+          child: Stack(
+            fit: StackFit.loose,
             children: [
-              AspectRatio(
-                aspectRatio: 16 / 9,
+              Positioned.fill(
                 child: Image.asset(
-                  _kHeroBg,
+                  _kMobileHeroBg,
                   fit: BoxFit.cover,
                   alignment: Alignment.center,
                   errorBuilder: (ctx, err, stack) =>
                       Container(color: AppTheme.navyDark),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+              Positioned.fill(
+                child: Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0.0, 0.55, 1.0],
+                      colors: [
+                        Color(0xBB060F1E),
+                        Color(0x66060F1E),
+                        Color(0x11060F1E),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Container(
+                constraints: BoxConstraints(minHeight: mobileMinH),
+                alignment: Alignment.topLeft,
+                padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
                 child: _HeroText(
                   isMobile: true,
                   onViewPositions: onViewPositions,
@@ -433,22 +472,43 @@ class _HeroText extends StatelessWidget {
           ),
         ),
         SizedBox(height: isMobile ? 22 : 32),
-        Wrap(
-          spacing: isMobile ? 10 : 14,
-          runSpacing: 10,
-          children: [
-            _OrangeButton(
-              label: 'View Open Positions',
-              fullWidth: false,
-              onTap: onViewPositions,
-            ),
-            _OutlineButton(
-              label: 'Why Work With Us',
-              fullWidth: false,
-              onTap: onWhyWorkWithUs,
-            ),
-          ],
-        ),
+        if (isMobile)
+          Row(
+            children: [
+              Expanded(
+                child: _OrangeButton(
+                  label: 'View Open Positions',
+                  fullWidth: true,
+                  onTap: onViewPositions,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _OutlineButton(
+                  label: 'Why Work With Us',
+                  fullWidth: true,
+                  onTap: onWhyWorkWithUs,
+                ),
+              ),
+            ],
+          )
+        else
+          Wrap(
+            spacing: 14,
+            runSpacing: 10,
+            children: [
+              _OrangeButton(
+                label: 'View Open Positions',
+                fullWidth: false,
+                onTap: onViewPositions,
+              ),
+              _OutlineButton(
+                label: 'Why Work With Us',
+                fullWidth: false,
+                onTap: onWhyWorkWithUs,
+              ),
+            ],
+          ),
       ],
     );
   }
@@ -539,11 +599,28 @@ class _PeopleStrengthMobile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const _PeopleText(),
-        const SizedBox(height: 28),
-        ...highlights.map((h) => Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: _HighlightCard(h: h),
-        )),
+        const SizedBox(height: 24),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _HighlightCard(h: highlights[0])),
+              const SizedBox(width: 12),
+              Expanded(child: _HighlightCard(h: highlights[1])),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _HighlightCard(h: highlights[2])),
+              const SizedBox(width: 12),
+              Expanded(child: _HighlightCard(h: highlights[3])),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -611,7 +688,7 @@ class _HighlightCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(isMobile ? 20 : 24),
+      padding: EdgeInsets.all(isMobile ? 14 : 24),
       decoration: BoxDecoration(
         color: const Color(0xFFF8F9FA),
         borderRadius: BorderRadius.circular(12),
@@ -1226,14 +1303,23 @@ class _DepartmentCards extends StatelessWidget {
                 const SizedBox(height: 32),
                 // Department cards
                 isMobile
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: _kDepartments
-                            .map((d) => Padding(
-                                  padding: const EdgeInsets.only(bottom: 14),
-                                  child: _DeptCard(dept: d),
-                                ))
-                            .toList(),
+                    ? LayoutBuilder(
+                        builder: (ctx, constraints) {
+                          final cardW = (constraints.maxWidth - 12) / 2;
+                          final cardH = cardW < 180 ? 278.0 : 266.0;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 12,
+                            alignment: WrapAlignment.center,
+                            children: _kDepartments
+                                .map((d) => SizedBox(
+                                      width: cardW,
+                                      height: cardH,
+                                      child: _DeptCard(dept: d),
+                                    ))
+                                .toList(),
+                          );
+                        },
                       )
                     : isTablet
                         ? LayoutBuilder(
@@ -1386,11 +1472,11 @@ class _DeptCardState extends State<_DeptCard> {
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: AppTheme.isMobile(context) ? MainAxisSize.max : MainAxisSize.min,
           children: [
             // Image — landscape ratio so cards stay compact in one row
             AspectRatio(
-              aspectRatio: 1.4,
+              aspectRatio: AppTheme.isMobile(context) ? 16 / 9 : 1.4,
               child: widget.dept.image != null
                   ? Image.asset(
                       widget.dept.image!,
@@ -1403,49 +1489,62 @@ class _DeptCardState extends State<_DeptCard> {
                     )
                   : _DeptIconPlaceholder(icon: widget.dept.icon, hov: _hov),
             ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    widget.dept.title,
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: AppTheme.isMobile(context) ? 13.5 : 16.5,
-                      fontWeight: FontWeight.w700,
-                      color: _hov ? AppTheme.white : const Color(0xFF0A1628),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    widget.dept.desc,
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: AppTheme.isMobile(context) ? 12 : 14,
-                      color: _hov ? const Color(0xFF8898B2) : const Color(0xFF5A6880),
-                      height: 1.45,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Text(
-                        'View Opportunities',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: AppTheme.isMobile(context) ? 12 : 13.5,
-                          fontWeight: FontWeight.w600,
-                          color: AppTheme.orange,
-                        ),
+            Expanded(
+              flex: AppTheme.isMobile(context) ? 1 : 0,
+              child: Padding(
+                padding: EdgeInsets.all(AppTheme.isMobile(context) ? 10 : 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: AppTheme.isMobile(context)
+                      ? MainAxisSize.max
+                      : MainAxisSize.min,
+                  children: [
+                    Text(
+                      widget.dept.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: AppTheme.isMobile(context) ? 13 : 16.5,
+                        fontWeight: FontWeight.w700,
+                        color: _hov ? AppTheme.white : const Color(0xFF0A1628),
+                        height: 1.25,
                       ),
-                      const SizedBox(width: 3),
-                      const Icon(Icons.arrow_forward_rounded,
-                          color: AppTheme.orange, size: 12),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      widget.dept.desc,
+                      maxLines: AppTheme.isMobile(context) ? 3 : 5,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: AppTheme.isMobile(context) ? 11.5 : 14,
+                        color: _hov ? const Color(0xFF8898B2) : const Color(0xFF5A6880),
+                        height: 1.4,
+                      ),
+                    ),
+                    if (AppTheme.isMobile(context))
+                      const Spacer()
+                    else
+                      const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Text(
+                          'View Opportunities',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: AppTheme.isMobile(context) ? 11.5 : 13.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.orange,
+                          ),
+                        ),
+                        const SizedBox(width: 3),
+                        const Icon(Icons.arrow_forward_rounded,
+                            color: AppTheme.orange, size: 12),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -1590,7 +1689,7 @@ class _HiringFlow extends StatelessWidget {
 
         if (w >= 960) {
           cols = 4;
-        } else if (w >= 540) {
+        } else if (w >= 340) {
           cols = 2;
         } else {
           cols = 1;
@@ -1635,23 +1734,30 @@ class _HiringFlow extends StatelessWidget {
           );
         }
 
-        // cols == 2 (tablet 2x2)
+        // cols == 2 (mobile & tablet 2x2)
+        const double gridGap = 12.0;
         return Column(
           children: [
-            Row(
-              children: [
-                Expanded(child: _StepCard(step: steps[0], index: 0, total: 4)),
-                const SizedBox(width: spacing),
-                Expanded(child: _StepCard(step: steps[1], index: 1, total: 4)),
-              ],
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _StepCard(step: steps[0], index: 0, total: 4)),
+                  const SizedBox(width: gridGap),
+                  Expanded(child: _StepCard(step: steps[1], index: 1, total: 4)),
+                ],
+              ),
             ),
-            const SizedBox(height: spacing),
-            Row(
-              children: [
-                Expanded(child: _StepCard(step: steps[2], index: 2, total: 4)),
-                const SizedBox(width: spacing),
-                Expanded(child: _StepCard(step: steps[3], index: 3, total: 4)),
-              ],
+            const SizedBox(height: gridGap),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _StepCard(step: steps[2], index: 2, total: 4)),
+                  const SizedBox(width: gridGap),
+                  Expanded(child: _StepCard(step: steps[3], index: 3, total: 4)),
+                ],
+              ),
             ),
           ],
         );
@@ -1859,7 +1965,7 @@ class _CareersCTA extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              _kCtaBg,
+              isMobile ? _kMobileCtaBg : _kCtaBg,
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (ctx, err, stack) =>
