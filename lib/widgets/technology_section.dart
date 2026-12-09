@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
 const _kTechBg = 'assets/images/Futuristic AI Microchip Circuitboard.webp';
+const _kMobileTechBg = 'assets/images/Glowing AI Chip Circuitry.png';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation section.
@@ -41,9 +42,9 @@ class TechnologySection extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: Image.asset(
-                    _kTechBg,
+                    _kMobileTechBg,
                     fit: BoxFit.cover,
-                    alignment: const Alignment(-0.55, 0.0),
+                    alignment: const Alignment(0.0, 0.25),
                     errorBuilder: (context, error, stackTrace) =>
                         Container(color: const Color(0xFF060D1A)),
                   ),

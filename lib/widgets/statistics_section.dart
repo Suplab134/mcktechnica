@@ -63,7 +63,7 @@ class StatisticsSection extends StatelessWidget {
           ),
         ),
         padding: EdgeInsets.symmetric(
-          vertical:   isMobile ? 24 : 36,
+          vertical:   isMobile ? 10 : 36,
           horizontal: isMobile ? 0  : 40,
         ),
         child: isMobile
@@ -102,47 +102,79 @@ class _DesktopStrip extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile — responsive 2-column grid (no fixed narrow widths, no text clipping)
+// Mobile — compact 5-column horizontal divider strip (matches CapabilityStrip)
 // ─────────────────────────────────────────────────────────────────────────────
 class _MobileStrip extends StatelessWidget {
   const _MobileStrip({required this.stats});
   final List<_Stat> stats;
 
+  bool _isNumeric(String v) =>
+      v.isNotEmpty && v.codeUnitAt(0) >= 48 && v.codeUnitAt(0) <= 57;
+
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final w = constraints.maxWidth;
-        final cols = w >= 340 ? 2 : 1;
-        final itemW = cols == 2 ? (w - 40 - 10) / 2 : (w - 40);
-
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            alignment: WrapAlignment.start,
-            children: stats.asMap().entries.map((entry) {
-              final isLastOdd = cols == 2 &&
-                  stats.length.isOdd &&
-                  entry.key == stats.length - 1;
-              return Container(
-                width: isLastOdd ? (w - 40) : itemW,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0B192E),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFF1A2D48)),
-                ),
-                child: _StatCell(stat: entry.value, isMobile: true),
-              );
-            }).toList(),
+    final children = <Widget>[];
+    for (int i = 0; i < stats.length; i++) {
+      if (i > 0) {
+        children.add(
+          Container(
+            width: 1,
+            height: 52,
+            color: const Color(0xFF1E3050),
           ),
         );
-      },
+      }
+      final s = stats[i];
+      final numeric = _isNumeric(s.value);
+      children.add(
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(s.icon, color: AppTheme.orange, size: 22),
+                const SizedBox(height: 5),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    s.value,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: numeric ? 14 : 11.5,
+                      fontWeight: FontWeight.w800,
+                      color: numeric ? AppTheme.white : AppTheme.orange,
+                      height: 1.15,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${s.line1}\n${s.line2}',
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  style: const TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 8.8,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xFFAABBD2),
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: children,
+      ),
     );
   }
 }
@@ -152,31 +184,29 @@ class _MobileStrip extends StatelessWidget {
 // Matches the reference: large orange icon on the left, text on the right
 // ─────────────────────────────────────────────────────────────────────────────
 class _StatCell extends StatelessWidget {
-  const _StatCell({required this.stat, this.isMobile = false});
+  const _StatCell({required this.stat});
   final _Stat stat;
-  final bool  isMobile;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: isMobile ? 2 : 12,
-        horizontal: isMobile ? 0 : 8,
+      padding: const EdgeInsets.symmetric(
+        vertical: 12,
+        horizontal: 8,
       ),
       child: Row(
-        mainAxisAlignment:
-            isMobile ? MainAxisAlignment.start : MainAxisAlignment.center,
-        mainAxisSize: isMobile ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // Large orange icon — no background container
           Icon(
             stat.icon,
             color: AppTheme.orange,
-            size: isMobile ? 28 : 44,
+            size: 44,
           ),
 
-          SizedBox(width: isMobile ? 10 : 12),
+          const SizedBox(width: 12),
 
           // Value + two-line label (Flexible prevents any right overflow)
           Flexible(
@@ -189,9 +219,7 @@ class _StatCell extends StatelessWidget {
                   stat.value,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: _isNumeric(stat.value)
-                        ? (isMobile ? 20 : 30)
-                        : (isMobile ? 15 : 23),
+                    fontSize: _isNumeric(stat.value) ? 30 : 23,
                     fontWeight: FontWeight.w800,
                     color: _isNumeric(stat.value)
                         ? AppTheme.white
@@ -202,21 +230,21 @@ class _StatCell extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   stat.line1,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 11.5 : 15,
+                    fontSize: 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFFAABBD2),
+                    color: Color(0xFFAABBD2),
                     height: 1.35,
                   ),
                 ),
                 Text(
                   stat.line2,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: isMobile ? 11.5 : 15,
+                    fontSize: 15,
                     fontWeight: FontWeight.w400,
-                    color: const Color(0xFFAABBD2),
+                    color: Color(0xFFAABBD2),
                     height: 1.35,
                   ),
                 ),

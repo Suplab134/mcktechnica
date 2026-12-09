@@ -11,7 +11,8 @@ const _kClotreeLogo  = 'assets/images/Clotree.webp';
 const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.webp';
 const _kAssuredLogo  = 'assets/images/Assured.webp';
 const _kAssuredReal  = 'assets/images/Sunlit Modern Residential Boulevard.webp';
-const _kEcosystemBg  = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kEcosystemBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kMobileEcosystemBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 
 // GlobalKey to scroll to showcase section
 final _showcaseKey = GlobalKey();
@@ -1066,7 +1067,7 @@ class _EcosystemSection extends StatelessWidget {
           // Background wave
           Positioned.fill(
             child: Image.asset(
-              _kEcosystemBg,
+              isMobile ? _kMobileEcosystemBg : _kEcosystemBg,
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (ctx, err, stack) =>

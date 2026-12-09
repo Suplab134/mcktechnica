@@ -7,7 +7,8 @@ import '../widgets/app_footer.dart';
 // ─── Image assets ─────────────────────────────────────────────────────────────
 const _kHeroBg       = 'assets/images/Connected Earth Global Network.webp';
 const _kProcessBg    = 'assets/images/India Futuristic Skyline at Sunset.webp';
-const _kBottomCtaBg  = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kBottomCtaBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kMobileBottomCtaBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 
 // Product visuals for the 8 investment opportunity cards
 const _kImgMckPay     = 'assets/images/MCK Pay Product Visual.webp';
@@ -1676,7 +1677,7 @@ class _LetsBuildTogetherBanner extends StatelessWidget {
           // Background glowing wave
           Positioned.fill(
             child: Image.asset(
-              _kBottomCtaBg,
+              isMobile ? _kMobileBottomCtaBg : _kBottomCtaBg,
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (ctx, err, stack) =>

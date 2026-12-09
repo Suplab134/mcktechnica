@@ -178,9 +178,37 @@ class _MobileLayout extends StatelessWidget {
         const SizedBox(height: 20),
         const _ExploreAllButton(compact: true),
         const SizedBox(height: 24),
-        _CompanyCard(company: _clotree),
-        const SizedBox(height: 16),
-        _CompanyCard(company: _assured),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cardW = (constraints.maxWidth - 12) / 2;
+            return IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: cardW),
+                      child: _CompanyCard(
+                        company: _clotree,
+                        isMobileSquare: true,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: cardW),
+                      child: _CompanyCard(
+                        company: _assured,
+                        isMobileSquare: true,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -314,8 +342,12 @@ final _assured = _Company(
 // Company card — links to /associated-companies/<key> profile page
 // ─────────────────────────────────────────────────────────────────────────────
 class _CompanyCard extends StatefulWidget {
-  const _CompanyCard({required this.company});
+  const _CompanyCard({
+    required this.company,
+    this.isMobileSquare = false,
+  });
   final _Company company;
+  final bool isMobileSquare;
 
   @override
   State<_CompanyCard> createState() => _CompanyCardState();
@@ -330,7 +362,7 @@ class _CompanyCardState extends State<_CompanyCard> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final useStacked = constraints.maxWidth < 460;
+        final useStacked = !widget.isMobileSquare && constraints.maxWidth < 460;
 
         return MouseRegion(
           cursor: SystemMouseCursors.click,
@@ -340,7 +372,7 @@ class _CompanyCardState extends State<_CompanyCard> {
             onTap: () => context.go(c.profileRoute),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
-              constraints: useStacked
+              constraints: (useStacked || widget.isMobileSquare)
                   ? null
                   : const BoxConstraints(minHeight: 205),
               decoration: BoxDecoration(
@@ -367,7 +399,120 @@ class _CompanyCardState extends State<_CompanyCard> {
                 ],
               ),
               clipBehavior: Clip.antiAlias,
-              child: useStacked
+              child: widget.isMobileSquare
+                  ? Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      padding: const EdgeInsets.all(3),
+                                      color: const Color(0xFFF8FAFC),
+                                      child: Image.asset(
+                                        c.logoAsset,
+                                        fit: BoxFit.contain,
+                                        errorBuilder: (ctx, err, stack) => Container(
+                                          color: AppTheme.orange.withValues(alpha: 0.12),
+                                          child: const Icon(Icons.business, color: AppTheme.orange, size: 22),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: [
+                                        Flexible(
+                                          child: FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            alignment: Alignment.centerLeft,
+                                            child: Text(
+                                              c.name,
+                                              style: const TextStyle(
+                                                fontFamily: AppTheme.fontFamily,
+                                                fontSize: 14.5,
+                                                fontWeight: FontWeight.w800,
+                                                color: Color(0xFF0A1628),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        if (c.trademark)
+                                          const Padding(
+                                            padding: EdgeInsets.only(left: 1, bottom: 2),
+                                            child: Text(
+                                              '®',
+                                              style: TextStyle(
+                                                fontFamily: AppTheme.fontFamily,
+                                                fontSize: 7.5,
+                                                color: Color(0xFF8898B2),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              _StatusBadge(
+                                label: c.badgeLabel,
+                                bgColor: c.badgeColor,
+                                textColor: c.badgeTextColor,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                c.description,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFF5A6880),
+                                  height: 1.4,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: const [
+                              Text(
+                                'View Profile',
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.orange,
+                                ),
+                              ),
+                              SizedBox(width: 4),
+                              Icon(
+                                Icons.arrow_forward_rounded,
+                                size: 13,
+                                color: AppTheme.orange,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    )
+                  : useStacked
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       mainAxisSize: MainAxisSize.min,

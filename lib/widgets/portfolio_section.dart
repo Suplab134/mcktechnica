@@ -260,14 +260,23 @@ class _PortfolioCardsGrid extends StatelessWidget {
     }
 
     if (isMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: projects.asMap().entries.map((e) {
-          return Padding(
-            padding: EdgeInsets.only(bottom: e.key == projects.length - 1 ? 0 : 12),
-            child: _PortfolioCard(project: e.value, isMobileList: true),
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          final cardW = (constraints.maxWidth - 12) / 2;
+          return Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: projects.map((p) {
+              return SizedBox(
+                width: cardW,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: cardW),
+                  child: _PortfolioCard(project: p, isMobileGrid: true),
+                ),
+              );
+            }).toList(),
           );
-        }).toList(),
+        },
       );
     }
 
@@ -308,9 +317,14 @@ class _PortfolioCardsGrid extends StatelessWidget {
 // icon container's own border, no separate surrounding border element.
 // ─────────────────────────────────────────────────────────────────────────────
 class _PortfolioCard extends StatefulWidget {
-  const _PortfolioCard({required this.project, this.isMobileList = false});
+  const _PortfolioCard({
+    required this.project,
+    this.isMobileList = false,
+    this.isMobileGrid = false,
+  });
   final _Project project;
   final bool isMobileList;
+  final bool isMobileGrid;
 
   @override
   State<_PortfolioCard> createState() => _PortfolioCardState();
@@ -352,8 +366,104 @@ class _PortfolioCardState extends State<_PortfolioCard> {
               ),
           ],
         ),
-        padding: EdgeInsets.all(widget.isMobileList ? 14 : 18),
-        child: widget.isMobileList
+        padding: EdgeInsets.all(
+          widget.isMobileGrid ? 12 : (widget.isMobileList ? 14 : 18),
+        ),
+        child: widget.isMobileGrid
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisSize: MainAxisSize.max,
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        widget.project.icon,
+                        color: AppTheme.orange,
+                        size: 28,
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2.5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0A1830),
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(
+                            color: const Color(0xFF2A4060),
+                            width: 1,
+                          ),
+                        ),
+                        child: Text(
+                          widget.project.status,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF9DBAD8),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        widget.project.title,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.white,
+                          height: 1.2,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        widget.project.description,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFFAABBD2),
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'More Info',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: _hov ? AppTheme.orange : const Color(0xFF8AA8CE),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 13,
+                        color: _hov ? AppTheme.orange : const Color(0xFF8AA8CE),
+                      ),
+                    ],
+                  ),
+                ],
+              )
+            : widget.isMobileList
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [

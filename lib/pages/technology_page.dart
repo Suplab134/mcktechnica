@@ -13,6 +13,7 @@ const _kCyberBg = 'assets/images/Neon Cybersecurity Shield and Lock.webp';
 const _kFintechBg = 'assets/images/Neon Contactless FinTech Smartphone.webp';
 const _kRdWorkspaceBg = 'assets/images/Refined Holographic Brain Lab Scene.png';
 const _kLightwaveBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kMobileLightwaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 const _kRoadmapBg = 'assets/images/Neon Corporate Growth Pathway.webp';
 const _kImpactBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
 
@@ -1080,7 +1081,7 @@ class _ConnectedEcosystemSection extends StatelessWidget {
             child: Opacity(
               opacity: 0.22,
               child: Image.asset(
-                _kLightwaveBg,
+                isMobile ? _kMobileLightwaveBg : _kLightwaveBg,
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
                 errorBuilder: (ctx, err, stack) => const SizedBox.shrink(),

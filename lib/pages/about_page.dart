@@ -7,7 +7,8 @@ import '../widgets/app_footer.dart';
 // ─── Confirmed assets ─────────────────────────────────────────────────────────
 const _kOfficeBg       = 'assets/images/Modern Office at Sunset.webp';
 const _kMobileOfficeBg = 'assets/images/Sunset Reflections at Modern Headquarters.png';
-const _kBlueWaveBg    = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kBlueWaveBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kMobileBlueWaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 const _kLogoCityBg    = 'assets/images/Futuristic Metallic Logo Cityscape.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -833,7 +834,7 @@ class _FocusAreas extends StatelessWidget {
             // ── 1. Blue wave background image — low opacity ─────────────
             Positioned.fill(
               child: Image.asset(
-                _kBlueWaveBg,
+                isMobile ? _kMobileBlueWaveBg : _kBlueWaveBg,
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
                 errorBuilder: (ctx, err, stack) =>

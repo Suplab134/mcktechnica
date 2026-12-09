@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
 const _kInvestBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
+const _kMobileInvestBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Investment & Strategic Partnerships CTA section.
@@ -27,7 +28,7 @@ class InvestmentSection extends StatelessWidget {
           // ── 1. Background image — full width ───────────────────────────
           Positioned.fill(
             child: Image.asset(
-              _kInvestBg,
+              isMobile ? _kMobileInvestBg : _kInvestBg,
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (context, error, stackTrace) =>
