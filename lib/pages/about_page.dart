@@ -995,7 +995,7 @@ class _FocusDesktop extends StatelessWidget {
   }
 }
 
-// ── Mobile — 2-column grid ────────────────────────────────────────────────────
+// ── Mobile — 2-column grid (centered odd card) ────────────────────────────────
 class _FocusMobile extends StatelessWidget {
   const _FocusMobile({required this.areas});
   final List<_Area> areas;
@@ -1012,26 +1012,27 @@ class _FocusMobile extends StatelessWidget {
           style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 24, fontWeight: FontWeight.w800, color: AppTheme.white, height: 1.2),
         ),
         const SizedBox(height: 22),
-        if (areas.length >= 2)
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: _AreaCard(area: areas[0])),
-                const SizedBox(width: 12),
-                Expanded(child: _AreaCard(area: areas[1])),
-              ],
-            ),
-          ),
-        if (areas.length > 2) ...[
-          const SizedBox(height: 12),
-          ...areas.skip(2).map(
-                (a) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _AreaCard(area: a),
-                ),
-              ),
-        ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cardW = (constraints.maxWidth - 12) / 2;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              alignment: WrapAlignment.center,
+              children: areas
+                  .map(
+                    (a) => SizedBox(
+                      width: cardW,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: cardW),
+                        child: _AreaCard(area: a),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            );
+          },
+        ),
       ],
     );
   }
@@ -1227,12 +1228,11 @@ class _TechInterestsMobile extends StatelessWidget {
             return Wrap(
               spacing: 12,
               runSpacing: 14,
-              children: techs.asMap().entries.map((e) {
-                final isLastOdd =
-                    techs.length.isOdd && e.key == techs.length - 1;
+              alignment: WrapAlignment.center,
+              children: techs.map((t) {
                 return SizedBox(
-                  width: isLastOdd ? constraints.maxWidth : cardW,
-                  child: _TechImageCard(tech: e.value),
+                  width: cardW,
+                  child: _TechImageCard(tech: t),
                 );
               }).toList(),
             );

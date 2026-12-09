@@ -266,6 +266,7 @@ class _PortfolioCardsGrid extends StatelessWidget {
           return Wrap(
             spacing: 12,
             runSpacing: 12,
+            alignment: WrapAlignment.center,
             children: projects.map((p) {
               return SizedBox(
                 width: cardW,
