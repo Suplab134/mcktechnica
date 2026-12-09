@@ -6,13 +6,13 @@ import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
 const _kHeroBg       = 'assets/images/Modern Office at Sunset.webp';
-const _kMobileHeroBg = 'assets/images/Sunset Reflections at Modern Headquarters.png';
+const _kMobileHeroBg = 'assets/images/Sunset Reflections at Modern Headquarters.webp';
 const _kClotreeLogo  = 'assets/images/Clotree.webp';
 const _kClotreeStore = 'assets/images/Golden Hour Shopping Bags.webp';
 const _kAssuredLogo  = 'assets/images/Assured.webp';
 const _kAssuredReal  = 'assets/images/Sunlit Modern Residential Boulevard.webp';
 const _kEcosystemBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
-const _kMobileEcosystemBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
+const _kMobileEcosystemBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.webp';
 
 // GlobalKey to scroll to showcase section
 final _showcaseKey = GlobalKey();

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 
@@ -272,60 +271,7 @@ class _BrandColumn extends StatelessWidget {
             height: 1.65,
           ),
         ),
-
-        const SizedBox(height: 24),
-
-        // Social icons — LinkedIn, YouTube, Instagram, X (Twitter)
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            _SocialButton(icon: FontAwesomeIcons.linkedin,  label: 'LinkedIn'),
-            SizedBox(width: 10),
-            _SocialButton(icon: FontAwesomeIcons.facebook,  label: 'Facebook'),
-            SizedBox(width: 10),
-            _SocialButton(icon: FontAwesomeIcons.instagram,  label: 'Instagram'),
-            SizedBox(width: 10),
-            _SocialButton(icon: FontAwesomeIcons.xTwitter,   label: 'X / Twitter'),
-          ],
-        ),
       ],
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Social icon button
-// ─────────────────────────────────────────────────────────────────────────────
-class _SocialButton extends StatefulWidget {
-  const _SocialButton({required this.icon, required this.label});
-  final FaIconData icon;
-  final String   label;
-
-  @override
-  State<_SocialButton> createState() => _SocialButtonState();
-}
-
-class _SocialButtonState extends State<_SocialButton> {
-  bool _hov = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hov = true),
-      onExit:  (_) => setState(() => _hov = false),
-      child: Tooltip(
-        message: widget.label,
-        child: AnimatedOpacity(
-          duration: const Duration(milliseconds: 150),
-          opacity: _hov ? 1.0 : 0.6,
-          child: FaIcon(
-            widget.icon,
-            size: 22,
-            color: _hov ? AppTheme.orange : const Color(0xFF7888A8),
-          ),
-        ),
-      ),
     );
   }
 }

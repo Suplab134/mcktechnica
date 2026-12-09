@@ -5,12 +5,12 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
-const _kHeroBg            = 'assets/images/Connected Earth Global Network.png';
-const _kMobileHeroBg      = 'assets/images/Global Connections Above Earth.png';
+const _kHeroBg            = 'assets/images/Connected Earth Global Network.webp';
+const _kMobileHeroBg      = 'assets/images/Global Connections Above Earth.webp';
 const _kProcessBg       = 'assets/images/India Futuristic Skyline at Sunset.webp';
-const _kMobileProcessBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
+const _kMobileProcessBg = 'assets/images/Neon India Over a Futuristic Skyline.webp';
 const _kBottomCtaBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
-const _kMobileBottomCtaBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
+const _kMobileBottomCtaBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.webp';
 
 // Product visuals for the 8 investment opportunity cards
 const _kImgMckPay     = 'assets/images/MCK Pay Product Visual.webp';

@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
 const _kTechBg = 'assets/images/Futuristic AI Microchip Circuitboard.webp';
-const _kMobileTechBg = 'assets/images/Glowing AI Chip Circuitry.png';
+const _kMobileTechBg = 'assets/images/Glowing AI Chip Circuitry.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation section.

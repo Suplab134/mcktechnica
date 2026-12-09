@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
 const _kHeroBg = 'assets/images/Neon Ribbon Skyline at Night.webp';
-const _kMobileHeroBg = 'assets/images/Futuristic Neon M Cityscape.png';
+const _kMobileHeroBg = 'assets/images/Futuristic Neon M Cityscape.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Full-width hero banner.

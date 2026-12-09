@@ -16,7 +16,6 @@ const _kPhone       = '+91 91270 88888';
 const _kWhatsApp    = '+919127088888'; // digits only for wa.me URL
 const _kMapsUrl     = 'https://maps.app.goo.gl/H7MazsT9qXf2HQtW7';
 const _kDirections  = 'https://maps.app.goo.gl/H7MazsT9qXf2HQtW7';
-const _kCalendlyUrl = 'https://calendly.com/mcktechnica'; // TODO: replace with real Calendly/Tidycal link
 
 // ─── Background images ────────────────────────────────────────────────────────
 // MISSING IMAGE: 'assets/images/MCK Corporate Office Building.png'
@@ -24,9 +23,9 @@ const _kCalendlyUrl = 'https://calendly.com/mcktechnica'; // TODO: replace with 
 // building exterior. Place at assets/images/MCK Corporate Office Building.png
 // Fallback used: 'Modern Glass Office with Metallic Emblem.png' (already present)
 const _kHeroBg       = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
-const _kMobileHeroBg = 'assets/images/Midnight Glass Tower Logo.png';
+const _kMobileHeroBg = 'assets/images/Midnight Glass Tower Logo.webp';
 const _kCtaBg        = 'assets/images/India Futuristic Skyline at Sunset.webp';
-const _kMobileCtaBg  = 'assets/images/Neon India Over a Futuristic Skyline.png';
+const _kMobileCtaBg  = 'assets/images/Neon India Over a Futuristic Skyline.webp';
 
 // ─── Enquiry categories ───────────────────────────────────────────────────────
 enum _EnquiryType {
@@ -114,7 +113,15 @@ class _ContactPageState extends State<ContactPage> {
               }),
             ),
           ),
-          const SliverToBoxAdapter(child: _QuickContactBar()),
+          SliverToBoxAdapter(
+            child: _QuickContactBar(
+              onSchedule: () => _formKey.currentContext?.let((ctx) {
+                Scrollable.ensureVisible(ctx,
+                    duration: const Duration(milliseconds: 500),
+                    curve: Curves.easeOut);
+              }),
+            ),
+          ),
           SliverToBoxAdapter(
             child: _EnquiryCategories(onSelect: _selectEnquiry),
           ),
@@ -124,7 +131,15 @@ class _ContactPageState extends State<ContactPage> {
               selectedEnquiry: _selectedEnquiry,
             ),
           ),
-          const SliverToBoxAdapter(child: _ContactCTA()),
+          SliverToBoxAdapter(
+            child: _ContactCTA(
+              onEnquiry: () => _formKey.currentContext?.let((ctx) {
+                Scrollable.ensureVisible(ctx,
+                    duration: const Duration(milliseconds: 500),
+                    curve: Curves.easeOut);
+              }),
+            ),
+          ),
           const SliverToBoxAdapter(child: AppFooter()),
         ],
       ),
@@ -450,7 +465,8 @@ class _HeroButtonState extends State<_HeroButton> {
 // § B  QUICK CONTACT BAR
 // ─────────────────────────────────────────────────────────────────────────────
 class _QuickContactBar extends StatelessWidget {
-  const _QuickContactBar();
+  const _QuickContactBar({required this.onSchedule});
+  final VoidCallback onSchedule;
 
   @override
   Widget build(BuildContext context) {
@@ -480,7 +496,7 @@ class _QuickContactBar extends StatelessWidget {
         faIcon: FontAwesomeIcons.calendarCheck,
         title: 'Book a Meeting',
         value: 'Schedule a discussion\nwith our team',
-        onTap: () => _launch(_kCalendlyUrl),
+        onTap: onSchedule,
       ),
     ];
 
@@ -1942,7 +1958,8 @@ class _CategoryCardState extends State<_CategoryCard> {
 // § E  CLOSING CTA
 // ─────────────────────────────────────────────────────────────────────────────
 class _ContactCTA extends StatelessWidget {
-  const _ContactCTA();
+  const _ContactCTA({required this.onEnquiry});
+  final VoidCallback onEnquiry;
 
   @override
   Widget build(BuildContext context) {
@@ -1986,8 +2003,8 @@ class _ContactCTA extends StatelessWidget {
                   vertical: isMobile ? 48 : 60,
                 ),
                 child: isMobile
-                    ? _CTAMobile()
-                    : const _CTADesktop(),
+                    ? _CTAMobile(onEnquiry: onEnquiry)
+                    : _CTADesktop(onEnquiry: onEnquiry),
               ),
             ),
           ),
@@ -1998,7 +2015,8 @@ class _ContactCTA extends StatelessWidget {
 }
 
 class _CTADesktop extends StatelessWidget {
-  const _CTADesktop();
+  const _CTADesktop({required this.onEnquiry});
+  final VoidCallback onEnquiry;
 
   @override
   Widget build(BuildContext context) {
@@ -2035,14 +2053,15 @@ class _CTADesktop extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 32),
-        _CTAButton(),
+        _CTAButton(onTap: onEnquiry),
       ],
     );
   }
 }
 
 class _CTAMobile extends StatelessWidget {
-  const _CTAMobile();
+  const _CTAMobile({required this.onEnquiry});
+  final VoidCallback onEnquiry;
 
   @override
   Widget build(BuildContext context) {
@@ -2070,14 +2089,15 @@ class _CTAMobile extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        SizedBox(width: double.infinity, child: _CTAButton()),
+        _CTAButton(onTap: onEnquiry),
       ],
     );
   }
 }
 
 class _CTAButton extends StatefulWidget {
-  const _CTAButton();
+  const _CTAButton({required this.onTap});
+  final VoidCallback onTap;
 
   @override
   State<_CTAButton> createState() => _CTAButtonState();
@@ -2093,7 +2113,7 @@ class _CTAButtonState extends State<_CTAButton> {
       onEnter: (_) => setState(() => _hov = true),
       onExit:  (_) => setState(() => _hov = false),
       child: GestureDetector(
-        onTap: () => context.go('/contact'),
+        onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),

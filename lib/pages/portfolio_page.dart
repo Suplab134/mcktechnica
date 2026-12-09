@@ -5,10 +5,10 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Assets ──────────────────────────────────────────────────────────────────
-const _kGlobeBg       = 'assets/images/Connected Earth Global Network.png';
-const _kMobileGlobeBg = 'assets/images/Global Connections Above Earth.png';
+const _kGlobeBg       = 'assets/images/Connected Earth Global Network.webp';
+const _kMobileGlobeBg = 'assets/images/Global Connections Above Earth.webp';
 const _kAmberBg       = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
-const _kMobileCtaBg   = 'assets/images/Midnight Glass Tower Logo.png';
+const _kMobileCtaBg   = 'assets/images/Midnight Glass Tower Logo.webp';
 
 // ─── Filter tabs ─────────────────────────────────────────────────────────────
 enum _Filter { all, underDev, upcoming, associated }

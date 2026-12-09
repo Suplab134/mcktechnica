@@ -71,7 +71,7 @@ class PortfolioSection extends StatelessWidget {
         Positioned.fill(
           child: Image.asset(
             isMobile
-                ? 'assets/images/Global Connections Above Earth.png'
+                ? 'assets/images/Global Connections Above Earth.webp'
                 : _kPortfolioBg,
             fit: BoxFit.cover,
             alignment: Alignment.center,

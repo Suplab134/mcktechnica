@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset path ─────────────────────────────────────────────────────
 const _kAboutImage = 'assets/images/Modern Office at Sunset.webp';
-const _kMobileAboutImage = 'assets/images/Sunset Reflections at Modern Headquarters.png';
+const _kMobileAboutImage = 'assets/images/Sunset Reflections at Modern Headquarters.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// About MCKTECHNICA section.

@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
 const _kInvestBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
-const _kMobileInvestBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
+const _kMobileInvestBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Investment & Strategic Partnerships CTA section.

@@ -6,9 +6,9 @@ import '../widgets/app_footer.dart';
 
 // ─── Confirmed assets ─────────────────────────────────────────────────────────
 const _kOfficeBg       = 'assets/images/Modern Office at Sunset.webp';
-const _kMobileOfficeBg = 'assets/images/Sunset Reflections at Modern Headquarters.png';
+const _kMobileOfficeBg = 'assets/images/Sunset Reflections at Modern Headquarters.webp';
 const _kBlueWaveBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
-const _kMobileBlueWaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
+const _kMobileBlueWaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.webp';
 const _kLogoCityBg    = 'assets/images/Futuristic Metallic Logo Cityscape.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1318,7 +1318,7 @@ class _GeographicStrategy extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: Image.asset(
-                    "assets/images/Neon India Over a Futuristic Skyline.png",
+                    "assets/images/Neon India Over a Futuristic Skyline.webp",
                     fit: BoxFit.cover,
                     alignment: Alignment.topCenter,
                     errorBuilder: (ctx, err, stack) =>

@@ -5,20 +5,20 @@ import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
 
 // ─── Asset Constants ─────────────────────────────────────────────────────────
-const _kHeroBg = 'assets/images/Rotated MCKTECHNICA Chip Over Asia.png';
-const _kMobileHeroBg = 'assets/images/Neon Microchip Powering a Connected Earth.png';
+const _kHeroBg = 'assets/images/Rotated MCKTECHNICA Chip Over Asia.webp';
+const _kMobileHeroBg = 'assets/images/Neon Microchip Powering a Connected Earth.webp';
 const _kAiChipBg = 'assets/images/Futuristic AI Microchip on Circuit Board.webp';
 const _kBlockchainBg = 'assets/images/Glowing Blockchain Network Cubes.webp';
 const _kQuantumBg = 'assets/images/Futuristic Quantum Computer Chamber.webp';
 const _kCyberBg = 'assets/images/Neon Cybersecurity Shield and Lock.webp';
 const _kFintechBg = 'assets/images/Neon Contactless FinTech Smartphone.webp';
-const _kRdWorkspaceBg = 'assets/images/Refined Holographic Brain Lab Scene.png';
+const _kRdWorkspaceBg = 'assets/images/Refined Holographic Brain Lab Scene.webp';
 const _kLightwaveBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
-const _kMobileLightwaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
+const _kMobileLightwaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.webp';
 const _kRoadmapBg = 'assets/images/Neon Corporate Growth Pathway.webp';
-const _kMobileRoadmapBg = 'assets/images/Neon Innovation Pathway to Success.png';
+const _kMobileRoadmapBg = 'assets/images/Neon Innovation Pathway to Success.webp';
 const _kImpactBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
-const _kMobileImpactBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
+const _kMobileImpactBg = 'assets/images/Neon India Over a Futuristic Skyline.webp';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation Page for MCKTECHNICA.

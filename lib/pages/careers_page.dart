@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/app_footer.dart';
@@ -6,7 +7,7 @@ import '../widgets/app_footer.dart';
 // ─── Background image assets ──────────────────────────────────────────────────
 // PRESENT — used as hero background
 const _kHeroBg       = 'assets/images/Modern Teamwork with MCKTECHNICA Branding.webp';
-const _kMobileHeroBg = 'assets/images/Collaborative Tech Team at Work.png';
+const _kMobileHeroBg = 'assets/images/Collaborative Tech Team at Work.webp';
 // PRESENT — used for culture split-panel image
 const _kCultureImg   = 'assets/images/Modern Corporate Lobby with Metallic Emblem.webp';
 // PRESENT — used for the closing CTA background
@@ -595,33 +596,34 @@ class _PeopleStrengthMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const _PeopleText(),
-        const SizedBox(height: 24),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _HighlightCard(h: highlights[0])),
-              const SizedBox(width: 12),
-              Expanded(child: _HighlightCard(h: highlights[1])),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _HighlightCard(h: highlights[2])),
-              const SizedBox(width: 12),
-              Expanded(child: _HighlightCard(h: highlights[3])),
-            ],
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardW = (constraints.maxWidth - 12) / 2;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const _PeopleText(),
+            const SizedBox(height: 24),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _HighlightCard(h: highlights[0])),
+                  const SizedBox(width: 12),
+                  Expanded(child: _HighlightCard(h: highlights[1])),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Center(
+              child: SizedBox(
+                width: cardW,
+                child: _HighlightCard(h: highlights[2]),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -1448,7 +1450,9 @@ class _DeptCardState extends State<_DeptCard> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hov = true),
       onExit:  (_) => setState(() => _hov = false),
-      child: AnimatedContainer(
+      child: GestureDetector(
+        onTap: () => context.go('/contact'),
+        child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         decoration: BoxDecoration(
           color: _hov ? AppTheme.navyDark : AppTheme.white,
@@ -1549,6 +1553,7 @@ class _DeptCardState extends State<_DeptCard> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
