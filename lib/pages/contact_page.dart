@@ -23,9 +23,10 @@ const _kCalendlyUrl = 'https://calendly.com/mcktechnica'; // TODO: replace with 
 // Recommended: a high-resolution photo of the MCKTECHNICA office/corporate
 // building exterior. Place at assets/images/MCK Corporate Office Building.png
 // Fallback used: 'Modern Glass Office with Metallic Emblem.png' (already present)
-const _kHeroBg   = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
-const _kCtaBg       = 'assets/images/India Futuristic Skyline at Sunset.webp';
-const _kMobileCtaBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
+const _kHeroBg       = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
+const _kMobileHeroBg = 'assets/images/Midnight Glass Tower Logo.png';
+const _kCtaBg        = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kMobileCtaBg  = 'assets/images/Neon India Over a Futuristic Skyline.png';
 
 // ─── Enquiry categories ───────────────────────────────────────────────────────
 enum _EnquiryType {
@@ -159,25 +160,42 @@ class _ContactHero extends StatelessWidget {
     final isMobile = AppTheme.isMobile(context);
 
     if (isMobile) {
-      return Container(
+      final w = MediaQuery.of(context).size.width;
+      final mobileMinH = (w * 1.15).clamp(400.0, 480.0).toDouble();
+      return SizedBox(
         width: double.infinity,
-        color: AppTheme.navyDark,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+        child: Stack(
+          fit: StackFit.loose,
           children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
+            Positioned.fill(
               child: Image.asset(
-                _kHeroBg,
+                _kMobileHeroBg,
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
                 errorBuilder: (ctx, err, stack) =>
                     Container(color: AppTheme.navyDark),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.0, 0.55, 1.0],
+                    colors: [
+                      Color(0xBB060F1E),
+                      Color(0x66060F1E),
+                      Color(0x11060F1E),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              constraints: BoxConstraints(minHeight: mobileMinH),
+              alignment: Alignment.topLeft,
+              padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
               child: _HeroText(onEnquiry: onEnquiry),
             ),
           ],
@@ -305,23 +323,46 @@ class _HeroText extends StatelessWidget {
             height: 1.6,
           ),
         ),
-        const SizedBox(height: 24),
-        Wrap(
-          spacing: isMobile ? 10 : 14,
-          runSpacing: 10,
-          children: [
-            _HeroButton(
-              label: 'Send an Enquiry',
-              filled: true,
-              onTap: onEnquiry,
-            ),
-            _HeroButton(
-              label: 'Explore Partnerships',
-              filled: false,
-              onTap: () => context.go('/investment-partnerships'),
-            ),
-          ],
-        ),
+        const SizedBox(height: 22),
+        if (isMobile)
+          Row(
+            children: [
+              Expanded(
+                child: _HeroButton(
+                  label: 'Send an Enquiry',
+                  filled: true,
+                  expand: true,
+                  onTap: onEnquiry,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _HeroButton(
+                  label: 'Explore Partnerships',
+                  filled: false,
+                  expand: true,
+                  onTap: () => context.go('/investment-partnerships'),
+                ),
+              ),
+            ],
+          )
+        else
+          Wrap(
+            spacing: 14,
+            runSpacing: 10,
+            children: [
+              _HeroButton(
+                label: 'Send an Enquiry',
+                filled: true,
+                onTap: onEnquiry,
+              ),
+              _HeroButton(
+                label: 'Explore Partnerships',
+                filled: false,
+                onTap: () => context.go('/investment-partnerships'),
+              ),
+            ],
+          ),
       ],
     );
   }
@@ -332,10 +373,12 @@ class _HeroButton extends StatefulWidget {
     required this.label,
     required this.filled,
     required this.onTap,
+    this.expand = false,
   });
   final String label;
   final bool filled;
   final VoidCallback onTap;
+  final bool expand;
 
   @override
   State<_HeroButton> createState() => _HeroButtonState();
@@ -357,13 +400,13 @@ class _HeroButtonState extends State<_HeroButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 16 : 24,
-            vertical: isMobile ? 10 : 13,
+            horizontal: widget.expand ? 10 : (isMobile ? 16 : 24),
+            vertical: isMobile ? 10.5 : 13,
           ),
           decoration: BoxDecoration(
             color: widget.filled
                 ? (_hov ? AppTheme.orangeLight : AppTheme.orange)
-                : Colors.transparent,
+                : const Color(0x66060F1E),
             border: Border.all(
               color: widget.filled
                   ? Colors.transparent
@@ -373,21 +416,28 @@ class _HeroButtonState extends State<_HeroButton> {
             borderRadius: BorderRadius.circular(24),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: widget.expand
+                ? MainAxisAlignment.center
+                : MainAxisAlignment.start,
             children: [
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: isMobile ? 13 : 15.5,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.white,
-                  letterSpacing: 0.2,
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: widget.expand ? 12 : (isMobile ? 13 : 15.5),
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.white,
+                    letterSpacing: widget.expand ? 0.1 : 0.2,
+                  ),
                 ),
               ),
-              const SizedBox(width: 6),
+              SizedBox(width: widget.expand ? 5 : 6),
               Icon(Icons.arrow_forward_rounded,
-                  color: AppTheme.white, size: isMobile ? 14 : 15),
+                  color: AppTheme.white, size: widget.expand ? 13 : (isMobile ? 14 : 15)),
             ],
           ),
         ),
@@ -566,16 +616,101 @@ class _QuickBarMobile extends StatelessWidget {
             color: Color(0xFF0A1628),
           ),
         ),
-        const SizedBox(height: 16),
-        ...options.asMap().entries.map((e) {
-          return Padding(
-            padding: EdgeInsets.only(
-              bottom: e.key == options.length - 1 ? 0 : 14,
-            ),
-            child: _QuickTile(option: e.value),
-          );
-        }),
+        const SizedBox(height: 14),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _QuickMobileCard(option: options[0])),
+              const SizedBox(width: 10),
+              Expanded(child: _QuickMobileCard(option: options[1])),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _QuickMobileCard(option: options[2])),
+              const SizedBox(width: 10),
+              Expanded(child: _QuickMobileCard(option: options[3])),
+            ],
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class _QuickMobileCard extends StatelessWidget {
+  const _QuickMobileCard({required this.option});
+  final _QuickOption option;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: option.onTap,
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF8FAFC),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: AppTheme.orange.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Center(
+                child: FaIcon(
+                  option.faIcon,
+                  color: AppTheme.orange,
+                  size: 15,
+                ),
+              ),
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    option.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF0A1628),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    option.value,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 11,
+                      color: Color(0xFF5A6880),
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -1605,11 +1740,15 @@ class _EnquiryCategories extends StatelessWidget {
                 LayoutBuilder(
                   builder: (ctx, constraints) {
                     if (isMobile) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                      final cardW = (constraints.maxWidth - 12) / 2;
+                      return Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        alignment: WrapAlignment.center,
                         children: _EnquiryType.values
-                            .map((t) => Padding(
-                                  padding: const EdgeInsets.only(bottom: 12),
+                            .map((t) => SizedBox(
+                                  width: cardW,
+                                  height: 146,
                                   child: _CategoryCard(
                                     type: t,
                                     onTap: () => onSelect(t),
@@ -1736,7 +1875,7 @@ class _CategoryCardState extends State<_CategoryCard> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
           width: double.infinity,
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.all(AppTheme.isMobile(context) ? 14 : 20),
           decoration: BoxDecoration(
             color: _hov ? AppTheme.orange : AppTheme.white,
             border: Border.all(
@@ -1926,7 +2065,7 @@ class _CTAMobile extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
             fontSize: 14,
-            color: Color(0xFF8898B2),
+            color: Color(0xFFD6E2F0),
             height: 1.6,
           ),
         ),
