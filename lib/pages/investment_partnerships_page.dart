@@ -125,134 +125,130 @@ class _InvestmentHero extends StatelessWidget {
         final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
 
         if (isMobile) {
-          final mobileMinH = (w * 1.44).clamp(510.0, 610.0).toDouble();
-          return ConstrainedBox(
-            constraints: BoxConstraints(minHeight: mobileMinH),
-            child: SizedBox(
-              width: double.infinity,
-              child: Stack(
-                fit: StackFit.loose,
-                children: [
-                  Positioned.fill(
-                    child: Image.asset(
-                      _kMobileHeroBg,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.center,
-                      errorBuilder: (ctx, err, stack) =>
-                          Container(color: const Color(0xFF060F1E)),
-                    ),
+          final mobileMinH = (w * 1.15).clamp(400.0, 480.0).toDouble();
+          return SizedBox(
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.loose,
+              children: [
+                Positioned.fill(
+                  child: Image.asset(
+                    _kMobileHeroBg,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: const Color(0xFF060F1E)),
                   ),
-                  Positioned.fill(
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.0, 0.45, 0.72, 1.0],
-                          colors: [
-                            Color(0xA6060F1E),
-                            Color(0x70060F1E),
-                            Color(0x14060F1E),
-                            Color(0x00060F1E),
-                          ],
-                        ),
+                ),
+                Positioned.fill(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0.0, 0.5, 1.0],
+                        colors: [
+                          Color(0x88060F1E),
+                          Color(0xAA060F1E),
+                          Color(0x88060F1E),
+                        ],
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      18,
-                      30,
-                      18,
-                      (mobileMinH * 0.43).clamp(210.0, 260.0),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 24,
-                              height: 3,
-                              decoration: BoxDecoration(
-                                color: AppTheme.orange,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
+                ),
+                Container(
+                  constraints: BoxConstraints(minHeight: mobileMinH),
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 42,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 24,
+                            height: 3,
+                            decoration: BoxDecoration(
+                              color: AppTheme.orange,
+                              borderRadius: BorderRadius.circular(2),
                             ),
-                            const SizedBox(width: 10),
-                            const Text(
-                              'INVESTMENT & PARTNERSHIPS',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.orange,
-                                letterSpacing: 1.8,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        RichText(
-                          text: const TextSpan(
+                          ),
+                          const SizedBox(width: 10),
+                          const Text(
+                            'INVESTMENT & PARTNERSHIPS',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 29,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.white,
-                              height: 1.15,
-                              letterSpacing: -0.4,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.orange,
+                              letterSpacing: 1.8,
                             ),
-                            children: [
-                              TextSpan(text: 'Invest, Partner and\n'),
-                              TextSpan(
-                                text: 'Build the Next Chapter',
-                                style: TextStyle(color: AppTheme.orange),
-                              ),
-                            ],
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Collaborate with MCKTECHNICA to develop scalable businesses, '
-                          'create long-term value and unlock opportunities across multiple '
-                          'high-growth sectors.',
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      RichText(
+                        text: const TextSpan(
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 14,
-                            color: Color(0xFFD6E2F0),
-                            height: 1.6,
+                            fontSize: 29,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.white,
+                            height: 1.15,
+                            letterSpacing: -0.4,
                           ),
-                        ),
-                        const SizedBox(height: 22),
-                        Row(
                           children: [
-                            Expanded(
-                              child: _HeroActionButton(
-                                label: 'Explore Investment Opportunities',
-                                isPrimary: true,
-                                expand: true,
-                                onTap: onExploreOpportunities,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: _HeroActionButton(
-                                label: 'Become a Strategic Partner',
-                                isPrimary: false,
-                                expand: true,
-                                onTap: onBecomePartner,
-                              ),
+                            TextSpan(text: 'Invest, Partner and\n'),
+                            TextSpan(
+                              text: 'Build the Next Chapter',
+                              style: TextStyle(color: AppTheme.orange),
                             ),
                           ],
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Collaborate with MCKTECHNICA to develop scalable businesses, '
+                        'create long-term value and unlock opportunities across multiple '
+                        'high-growth sectors.',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 14,
+                          color: Color(0xFFE2E8F0),
+                          height: 1.6,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _HeroActionButton(
+                              label: 'Explore Investment Opportunities',
+                              isPrimary: true,
+                              expand: true,
+                              onTap: onExploreOpportunities,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _HeroActionButton(
+                              label: 'Become a Strategic Partner',
+                              isPrimary: false,
+                              expand: true,
+                              onTap: onBecomePartner,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           );
         }
