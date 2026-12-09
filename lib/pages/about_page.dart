@@ -760,29 +760,6 @@ class _StrategyMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rows = <Widget>[];
-    for (int i = 0; i < steps.length; i += 2) {
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _StepCard(step: steps[i])),
-              const SizedBox(width: 12),
-              Expanded(
-                child: i + 1 < steps.length
-                    ? _StepCard(step: steps[i + 1])
-                    : const SizedBox.shrink(),
-              ),
-            ],
-          ),
-        ),
-      );
-      if (i + 2 < steps.length) {
-        rows.add(const SizedBox(height: 12));
-      }
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -798,7 +775,25 @@ class _StrategyMobile extends StatelessWidget {
           style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13.5, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.65),
         ),
         const SizedBox(height: 24),
-        ...rows,
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cardW = (constraints.maxWidth - 12) / 2;
+            final cardH = cardW < 185 ? 196.0 : 184.0;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: steps
+                  .map(
+                    (s) => SizedBox(
+                      width: cardW,
+                      height: cardH,
+                      child: _StepCard(step: s),
+                    ),
+                  )
+                  .toList(),
+            );
+          },
+        ),
       ],
     );
   }
@@ -1015,6 +1010,7 @@ class _FocusMobile extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final cardW = (constraints.maxWidth - 12) / 2;
+            final cardH = cardW < 175 ? 236.0 : 216.0;
             return Wrap(
               spacing: 12,
               runSpacing: 12,
@@ -1023,10 +1019,8 @@ class _FocusMobile extends StatelessWidget {
                   .map(
                     (a) => SizedBox(
                       width: cardW,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: cardW),
-                        child: _AreaCard(area: a),
-                      ),
+                      height: cardH,
+                      child: _AreaCard(area: a),
                     ),
                   )
                   .toList(),
@@ -1049,7 +1043,7 @@ class _AreaCard extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(isMobile ? 16 : 22),
+      padding: EdgeInsets.all(isMobile ? 14 : 22),
       decoration: BoxDecoration(
         color: const Color(0xFF0D1E35),
         borderRadius: BorderRadius.circular(12),
@@ -1059,7 +1053,7 @@ class _AreaCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(area.icon, color: AppTheme.orange, size: 42),
+          Icon(area.icon, color: AppTheme.orange, size: isMobile ? 34 : 42),
           const SizedBox(height: 12),
           Text(
             area.title,

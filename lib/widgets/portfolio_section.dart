@@ -263,6 +263,7 @@ class _PortfolioCardsGrid extends StatelessWidget {
       return LayoutBuilder(
         builder: (context, constraints) {
           final cardW = (constraints.maxWidth - 12) / 2;
+          final cardH = cardW < 185 ? 196.0 : cardW;
           return Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -270,10 +271,8 @@ class _PortfolioCardsGrid extends StatelessWidget {
             children: projects.map((p) {
               return SizedBox(
                 width: cardW,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: cardW),
-                  child: _PortfolioCard(project: p, isMobileGrid: true),
-                ),
+                height: cardH,
+                child: _PortfolioCard(project: p, isMobileGrid: true),
               );
             }).toList(),
           );
