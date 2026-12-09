@@ -24,7 +24,8 @@ const _kCalendlyUrl = 'https://calendly.com/mcktechnica'; // TODO: replace with 
 // building exterior. Place at assets/images/MCK Corporate Office Building.png
 // Fallback used: 'Modern Glass Office with Metallic Emblem.png' (already present)
 const _kHeroBg   = 'assets/images/Modern Glass Office with Metallic Emblem.webp';
-const _kCtaBg    = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kCtaBg       = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kMobileCtaBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
 
 // ─── Enquiry categories ───────────────────────────────────────────────────────
 enum _EnquiryType {
@@ -1814,7 +1815,7 @@ class _ContactCTA extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              _kCtaBg,
+              isMobile ? _kMobileCtaBg : _kCtaBg,
               fit: BoxFit.cover,
               alignment: Alignment.center,
               errorBuilder: (ctx, err, stack) =>

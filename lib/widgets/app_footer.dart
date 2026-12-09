@@ -135,7 +135,7 @@ class _TabletFooter extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile — stacked
+// Mobile — brand on top + balanced 2-column × 3-row navigation grid
 // ─────────────────────────────────────────────────────────────────────────────
 class _MobileFooter extends StatelessWidget {
   const _MobileFooter();
@@ -146,18 +146,33 @@ class _MobileFooter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: const [
         _BrandColumn(),
-        SizedBox(height: 36),
-        _NavColumn(title: 'Company',              links: _companyLinks),
-        SizedBox(height: 28),
-        _NavColumn(title: 'Our Portfolio',        links: _portfolioLinks),
-        SizedBox(height: 28),
-        _NavColumn(title: 'Associated Companies', links: _associatedLinks),
-        SizedBox(height: 28),
-        _NavColumn(title: 'Invest & Partner',     links: _investLinks),
-        SizedBox(height: 28),
-        _NavColumn(title: 'Careers',              links: _careersLinks),
-        SizedBox(height: 28),
-        _NavColumn(title: 'Contact',              links: _contactLinks),
+        SizedBox(height: 32),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: _NavColumn(title: 'Company', links: _companyLinks)),
+            SizedBox(width: 20),
+            Expanded(child: _NavColumn(title: 'Our Portfolio', links: _portfolioLinks)),
+          ],
+        ),
+        SizedBox(height: 24),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: _NavColumn(title: 'Associated Companies', links: _associatedLinks)),
+            SizedBox(width: 20),
+            Expanded(child: _NavColumn(title: 'Invest & Partner', links: _investLinks)),
+          ],
+        ),
+        SizedBox(height: 24),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: _NavColumn(title: 'Careers', links: _careersLinks)),
+            SizedBox(width: 20),
+            Expanded(child: _NavColumn(title: 'Contact', links: _contactLinks)),
+          ],
+        ),
       ],
     );
   }
@@ -427,9 +442,11 @@ class _Copyright extends StatelessWidget {
   const _Copyright();
   @override
   Widget build(BuildContext context) {
-    return const Text(
+    final isMobile = AppTheme.isMobile(context);
+    return Text(
       '© 2025 MCKTECHNICA PRIVATE LIMITED. All Rights Reserved.',
-      style: TextStyle(
+      textAlign: isMobile ? TextAlign.center : TextAlign.left,
+      style: const TextStyle(
         fontFamily: AppTheme.fontFamily,
         fontSize: 13.5,
         color: Color(0xFF8AA0B8),
@@ -452,6 +469,17 @@ class _LegalLinks extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+    if (isMobile) {
+      return Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 14,
+        runSpacing: 8,
+        children: _items.map((label) => _LegalLink(label: label)).toList(),
+      );
+    }
+
     final children = <Widget>[];
     for (int i = 0; i < _items.length; i++) {
       if (i > 0) {

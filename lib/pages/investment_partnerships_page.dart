@@ -6,7 +6,8 @@ import '../widgets/app_footer.dart';
 
 // ─── Image assets ─────────────────────────────────────────────────────────────
 const _kHeroBg       = 'assets/images/Connected Earth Global Network.webp';
-const _kProcessBg    = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kProcessBg       = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kMobileProcessBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
 const _kBottomCtaBg       = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 const _kMobileBottomCtaBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 
@@ -1320,7 +1321,7 @@ class _ProcessSection extends StatelessWidget {
           // Background graphic spanning the full section width
           Positioned.fill(
             child: Image.asset(
-              _kProcessBg,
+              isMobile ? _kMobileProcessBg : _kProcessBg,
               fit: BoxFit.cover,
               alignment: Alignment.centerRight,
               errorBuilder: (ctx, err, stack) =>

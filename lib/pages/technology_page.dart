@@ -16,6 +16,7 @@ const _kLightwaveBg = 'assets/images/Futuristic Amber Lightwave Horizon.webp';
 const _kMobileLightwaveBg = 'assets/images/Luminous Blue and Orange Wave Ribbons.png';
 const _kRoadmapBg = 'assets/images/Neon Corporate Growth Pathway.webp';
 const _kImpactBg = 'assets/images/India Futuristic Skyline at Sunset.webp';
+const _kMobileImpactBg = 'assets/images/Neon India Over a Futuristic Skyline.png';
 
 // ─────────────────────────────────────────────────────────────────────────────
 /// Technology & Innovation Page for MCKTECHNICA.
@@ -1621,7 +1622,7 @@ class _FutureImpactBannerSection extends StatelessWidget {
             AspectRatio(
               aspectRatio: 16 / 9,
               child: Image.asset(
-                _kImpactBg,
+                _kMobileImpactBg,
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
                 errorBuilder: (ctx, err, stack) =>

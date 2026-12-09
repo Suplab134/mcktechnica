@@ -498,27 +498,7 @@ class _AtAGlance extends StatelessWidget {
 
                 // ── Stats strip ─────────────────────────────────────────
                 isMobile
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        child: LayoutBuilder(
-                          builder: (ctx, constraints) {
-                            final w = constraints.maxWidth;
-                            final cols = w >= 320 ? 2 : 1;
-                            final itemW = cols == 2 ? (w - 16) / 2 : w;
-                            return Wrap(
-                              spacing: 16,
-                              runSpacing: 14,
-                              children: _items
-                                  .map((e) => SizedBox(
-                                        width: itemW,
-                                        child: _GlanceCell(
-                                            item: e, isMobile: true),
-                                      ))
-                                  .toList(),
-                            );
-                          },
-                        ),
-                      )
+                    ? _MobileGlanceStrip(items: _items)
                     : Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: () {
@@ -539,26 +519,96 @@ class _AtAGlance extends StatelessWidget {
   }
 }
 
+class _MobileGlanceStrip extends StatelessWidget {
+  const _MobileGlanceStrip({required this.items});
+  final List<_GlanceItem> items;
+
+  bool _isNumeric(String v) =>
+      v.isNotEmpty && v.codeUnitAt(0) >= 48 && v.codeUnitAt(0) <= 57;
+
+  @override
+  Widget build(BuildContext context) {
+    final children = <Widget>[];
+    for (int i = 0; i < items.length; i++) {
+      if (i > 0) {
+        children.add(
+          Container(
+            width: 1,
+            height: 48,
+            color: const Color(0xFF1E3050),
+          ),
+        );
+      }
+      final item = items[i];
+      final numeric = _isNumeric(item.value);
+      children.add(
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(item.icon, color: AppTheme.orange, size: 21),
+                const SizedBox(height: 5),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    item.value,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: numeric ? 13.5 : 10.5,
+                      fontWeight: FontWeight.w800,
+                      color: numeric ? AppTheme.white : AppTheme.orange,
+                      height: 1.15,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  item.label,
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  style: const TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 8.4,
+                    fontWeight: FontWeight.w400,
+                    color: Color(0xFF9DB0C8),
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: children,
+    );
+  }
+}
+
 class _GlanceCell extends StatelessWidget {
-  const _GlanceCell({required this.item, this.isMobile = false});
+  const _GlanceCell({required this.item});
   final _GlanceItem item;
-  final bool isMobile;
 
   @override
   Widget build(BuildContext context) {
     final isNumeric = item.value.isNotEmpty && item.value.codeUnitAt(0) >= 48 && item.value.codeUnitAt(0) <= 57;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: isMobile ? 4 : 14,
-        horizontal: isMobile ? 2 : 6,
+      padding: const EdgeInsets.symmetric(
+        vertical: 14,
+        horizontal: 6,
       ),
       child: Row(
-        mainAxisAlignment:
-            isMobile ? MainAxisAlignment.start : MainAxisAlignment.center,
-        mainAxisSize: isMobile ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(item.icon, color: AppTheme.orange, size: isMobile ? 34 : 42),
+          Icon(item.icon, color: AppTheme.orange, size: 42),
           const SizedBox(width: 10),
           Flexible(
             child: Column(
@@ -567,10 +617,10 @@ class _GlanceCell extends StatelessWidget {
               children: [
                 Text(
                   item.value,
-                  style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isNumeric ? (isMobile ? 20 : 28) : (isMobile ? 15 : 22), fontWeight: FontWeight.w800, color: isNumeric ? AppTheme.white : AppTheme.orange, height: 1.1),
+                  style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isNumeric ? 28 : 22, fontWeight: FontWeight.w800, color: isNumeric ? AppTheme.white : AppTheme.orange, height: 1.1),
                 ),
                 const SizedBox(height: 3),
-                Text(item.label, style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: isMobile ? 12 : 14.5, fontWeight: FontWeight.w400, color: const Color(0xFF8898B2), height: 1.35)),
+                Text(item.label, style: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 14.5, fontWeight: FontWeight.w400, color: Color(0xFF8898B2), height: 1.35)),
               ],
             ),
           ),
@@ -710,6 +760,29 @@ class _StrategyMobile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (int i = 0; i < steps.length; i += 2) {
+      rows.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _StepCard(step: steps[i])),
+              const SizedBox(width: 12),
+              Expanded(
+                child: i + 1 < steps.length
+                    ? _StepCard(step: steps[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (i + 2 < steps.length) {
+        rows.add(const SizedBox(height: 12));
+      }
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -722,13 +795,10 @@ class _StrategyMobile extends StatelessWidget {
         const SizedBox(height: 14),
         const Text(
           'We identify opportunities, build technology platforms, develop businesses and support their growth.',
-          style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.65),
+          style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13.5, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), height: 1.65),
         ),
-        const SizedBox(height: 28),
-        ...steps.map((s) => Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: _StepCard(step: s, fullWidth: true),
-        )),
+        const SizedBox(height: 24),
+        ...rows,
       ],
     );
   }
@@ -736,42 +806,40 @@ class _StrategyMobile extends StatelessWidget {
 
 // ── Step card ─────────────────────────────────────────────────────────────────
 class _StepCard extends StatelessWidget {
-  const _StepCard({required this.step, this.fullWidth = false});
+  const _StepCard({required this.step});
   final _Step step;
-  final bool  fullWidth;
 
   @override
   Widget build(BuildContext context) {
     final isMobile = AppTheme.isMobile(context);
 
     return Container(
-      width: fullWidth ? double.infinity : null,
-      padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 18, vertical: isMobile ? 20 : 24),
+      padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 18, vertical: isMobile ? 16 : 24),
       decoration: BoxDecoration(
         color: const Color(0xFFF8F9FB),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
       ),
       child: Column(
-        crossAxisAlignment: fullWidth ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           // Icon centred in a subtle circle
           Container(
-            width: 56, height: 56,
+            width: isMobile ? 44 : 56, height: isMobile ? 44 : 56,
             decoration: BoxDecoration(
               color: AppTheme.orange.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(step.icon, color: AppTheme.orange, size: 28),
+            child: Icon(step.icon, color: AppTheme.orange, size: isMobile ? 22 : 28),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: isMobile ? 10 : 14),
           Text(
             step.title,
-            textAlign: fullWidth ? TextAlign.left : TextAlign.center,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: isMobile ? 15 : 18,
+              fontSize: isMobile ? 14.5 : 18,
               fontWeight: FontWeight.w700,
               color: const Color(0xFF0A1628),
               height: 1.2,
@@ -780,13 +848,13 @@ class _StepCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             step.desc,
-            textAlign: fullWidth ? TextAlign.left : TextAlign.center,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: isMobile ? 12.5 : 14.5,
+              fontSize: isMobile ? 12 : 14.5,
               fontWeight: FontWeight.w400,
               color: const Color(0xFF4A5568),
-              height: 1.5,
+              height: 1.45,
             ),
           ),
         ],
@@ -927,7 +995,7 @@ class _FocusDesktop extends StatelessWidget {
   }
 }
 
-// ── Mobile — stacked ──────────────────────────────────────────────────────────
+// ── Mobile — 2-column grid ────────────────────────────────────────────────────
 class _FocusMobile extends StatelessWidget {
   const _FocusMobile({required this.areas});
   final List<_Area> areas;
@@ -943,8 +1011,27 @@ class _FocusMobile extends StatelessWidget {
           'A Diversified Business &\nTechnology Ecosystem',
           style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 24, fontWeight: FontWeight.w800, color: AppTheme.white, height: 1.2),
         ),
-        const SizedBox(height: 24),
-        ...areas.map((a) => Padding(padding: const EdgeInsets.only(bottom: 12), child: _AreaCard(area: a))),
+        const SizedBox(height: 22),
+        if (areas.length >= 2)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _AreaCard(area: areas[0])),
+                const SizedBox(width: 12),
+                Expanded(child: _AreaCard(area: areas[1])),
+              ],
+            ),
+          ),
+        if (areas.length > 2) ...[
+          const SizedBox(height: 12),
+          ...areas.skip(2).map(
+                (a) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _AreaCard(area: a),
+                ),
+              ),
+        ],
       ],
     );
   }
@@ -1134,14 +1221,22 @@ class _TechInterestsMobile extends StatelessWidget {
           style: TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 24, fontWeight: FontWeight.w800, color: Color(0xFF0A1628), height: 1.2),
         ),
         const SizedBox(height: 20),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: techs.map((t) => Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: SizedBox(width: 120, child: _TechImageCard(tech: t)),
-            )).toList(),
-          ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cardW = (constraints.maxWidth - 12) / 2;
+            return Wrap(
+              spacing: 12,
+              runSpacing: 14,
+              children: techs.asMap().entries.map((e) {
+                final isLastOdd =
+                    techs.length.isOdd && e.key == techs.length - 1;
+                return SizedBox(
+                  width: isLastOdd ? constraints.maxWidth : cardW,
+                  child: _TechImageCard(tech: e.value),
+                );
+              }).toList(),
+            );
+          },
         ),
       ],
     );
@@ -1219,8 +1314,9 @@ class _GeographicStrategy extends StatelessWidget {
       final isMobile = w < AppTheme.mobileBreakpoint;
       final isTablet = w >= AppTheme.mobileBreakpoint && w < AppTheme.tabletBreakpoint;
       if (isMobile) {
+        final mobileMinH = (w * 1.38).clamp(480.0, 580.0).toDouble();
         return ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 380),
+          constraints: BoxConstraints(minHeight: mobileMinH),
           child: SizedBox(
             width: double.infinity,
             child: Stack(
@@ -1228,9 +1324,9 @@ class _GeographicStrategy extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: Image.asset(
-                    "assets/images/India Futuristic Skyline at Sunset.webp",
+                    "assets/images/Neon India Over a Futuristic Skyline.png",
                     fit: BoxFit.cover,
-                    alignment: Alignment.center,
+                    alignment: Alignment.topCenter,
                     errorBuilder: (ctx, err, stack) =>
                         Container(color: const Color(0xFF060D1A)),
                   ),
@@ -1241,19 +1337,25 @@ class _GeographicStrategy extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        stops: [0.0, 0.45, 1.0],
+                        stops: [0.0, 0.42, 0.72, 1.0],
                         colors: [
+                          Color(0x28060D1A),
                           Color(0x99060D1A),
-                          Color(0xDD060D1A),
-                          Color(0xF5060D1A),
+                          Color(0xD8060D1A),
+                          Color(0xEE060D1A),
                         ],
                       ),
                     ),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(24, 110, 24, 44),
-                  child: _GeoText(),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    (mobileMinH * 0.42).clamp(185.0, 235.0),
+                    20,
+                    36,
+                  ),
+                  child: const _GeoText(),
                 ),
               ],
             ),
