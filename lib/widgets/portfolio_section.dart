@@ -70,7 +70,9 @@ class PortfolioSection extends StatelessWidget {
         // ── 1. Background image ─────────────────────────────────────────
         Positioned.fill(
           child: Image.asset(
-            _kPortfolioBg,
+            isMobile
+                ? 'assets/images/Global Connections Above Earth.png'
+                : _kPortfolioBg,
             fit: BoxFit.cover,
             alignment: Alignment.center,
             errorBuilder: (context, error, stackTrace) =>
@@ -80,7 +82,11 @@ class PortfolioSection extends StatelessWidget {
 
         // ── 2. Dark overlay ─────────────────────────────────────────────
         Positioned.fill(
-          child: Container(color: const Color(0xB8060F1E)),
+          child: Container(
+            color: isMobile
+                ? const Color(0x88060F1E)
+                : const Color(0xB8060F1E),
+          ),
         ),
 
         // ── 3. Content ──────────────────────────────────────────────────
