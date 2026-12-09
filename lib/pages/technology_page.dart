@@ -1197,60 +1197,26 @@ class _ConnectedEcosystemSection extends StatelessWidget {
                 const SizedBox(height: 28),
                 if (isMobile)
                   Container(
-                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
                     decoration: BoxDecoration(
                       color: const Color(0x55061122),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: Colors.white.withValues(alpha: 0.14),
                       ),
                     ),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: _items.asMap().entries.map((e) {
-                          return Expanded(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                border: Border(
-                                  left: BorderSide(
-                                    color: e.key == 0
-                                        ? Colors.transparent
-                                        : Colors.white.withValues(alpha: 0.16),
-                                    width: 1,
-                                  ),
-                                ),
-                              ),
-                              padding: const EdgeInsets.symmetric(horizontal: 2),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    e.value.icon,
-                                    color: AppTheme.white,
-                                    size: 16,
-                                  ),
-                                  const SizedBox(height: 5),
-                                  Text(
-                                    e.value.label.replaceAll('Cloud & Scalable\nInfrastructure', 'Cloud &\nInfra'),
-                                    textAlign: TextAlign.center,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontFamily: AppTheme.fontFamily,
-                                      fontSize: 8.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color(0xFFE2E8F0),
-                                      height: 1.2,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        }).toList(),
-                      ),
+                    child: Column(
+                      children: [
+                        _buildMobileEcoStripRow(_items.sublist(0, 4)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Container(
+                            height: 1,
+                            color: Colors.white.withValues(alpha: 0.12),
+                          ),
+                        ),
+                        _buildMobileEcoStripRow(_items.sublist(4, 7)),
+                      ],
                     ),
                   )
                 else if (isTablet)
@@ -1339,6 +1305,55 @@ class _ConnectedEcosystemSection extends StatelessWidget {
       ),
     );
   }
+  Widget _buildMobileEcoStripRow(List<_EcosystemNode> rowItems) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: rowItems.asMap().entries.map((e) {
+          return Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  left: BorderSide(
+                    color: e.key == 0
+                        ? Colors.transparent
+                        : Colors.white.withValues(alpha: 0.16),
+                    width: 1,
+                  ),
+                ),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    e.value.icon,
+                    color: AppTheme.white,
+                    size: 22,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    e.value.label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFE2E8F0),
+                      height: 1.25,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
 }
 
 class _EcosystemNode {
@@ -1405,7 +1420,7 @@ class _TechnologyRoadmapSection extends StatelessWidget {
           Positioned.fill(
             child: Image.asset(
               isMobile ? _kMobileRoadmapBg : _kRoadmapBg,
-              fit: BoxFit.cover,
+              fit: isMobile ? BoxFit.fill : BoxFit.cover,
               alignment: isMobile ? Alignment.center : Alignment.centerLeft,
               errorBuilder: (ctx, err, stack) =>
                   Container(color: const Color(0xFF060F1E)),
@@ -1439,7 +1454,7 @@ class _TechnologyRoadmapSection extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(
               horizontal: isMobile ? 20 : (isTablet ? 32 : 40),
-              vertical: isMobile ? 48 : 68,
+              vertical: isMobile ? 32 : 68,
             ),
             child: isMobile || isTablet
                 ? _buildRoadmapContent(
@@ -1493,14 +1508,14 @@ class _TechnologyRoadmapSection extends StatelessWidget {
             height: 1.55,
           ),
         ),
-        const SizedBox(height: 32),
+        SizedBox(height: isMobile ? 20 : 32),
         if (stackPhases)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: _phases.asMap().entries.map((e) {
               return Padding(
                 padding: EdgeInsets.only(
-                  bottom: e.key == _phases.length - 1 ? 0 : 24,
+                  bottom: e.key == _phases.length - 1 ? 0 : (isMobile ? 16 : 24),
                 ),
                 child: _RoadmapPhaseColumn(phase: e.value, isMobile: isMobile),
               );
