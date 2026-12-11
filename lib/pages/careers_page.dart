@@ -1308,7 +1308,7 @@ class _DepartmentCards extends StatelessWidget {
                     ? LayoutBuilder(
                         builder: (ctx, constraints) {
                           final cardW = (constraints.maxWidth - 12) / 2;
-                          final cardH = cardW < 180 ? 278.0 : 266.0;
+                          final cardH = cardW < 180 ? 222.0 : 212.0;
                           return Wrap(
                             spacing: 12,
                             runSpacing: 12,
@@ -1480,7 +1480,7 @@ class _DeptCardState extends State<_DeptCard> {
           children: [
             // Image — landscape ratio so cards stay compact in one row
             AspectRatio(
-              aspectRatio: AppTheme.isMobile(context) ? 16 / 9 : 1.4,
+              aspectRatio: AppTheme.isMobile(context) ? 2.2 : 1.4,
               child: widget.dept.image != null
                   ? Image.asset(
                       widget.dept.image!,
@@ -1496,7 +1496,7 @@ class _DeptCardState extends State<_DeptCard> {
             Expanded(
               flex: AppTheme.isMobile(context) ? 1 : 0,
               child: Padding(
-                padding: EdgeInsets.all(AppTheme.isMobile(context) ? 10 : 12),
+                padding: EdgeInsets.all(AppTheme.isMobile(context) ? 9 : 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: AppTheme.isMobile(context)
@@ -1509,22 +1509,22 @@ class _DeptCardState extends State<_DeptCard> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: AppTheme.isMobile(context) ? 13 : 16.5,
+                        fontSize: AppTheme.isMobile(context) ? 12.5 : 16.5,
                         fontWeight: FontWeight.w700,
                         color: _hov ? AppTheme.white : const Color(0xFF0A1628),
-                        height: 1.25,
+                        height: 1.2,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    SizedBox(height: AppTheme.isMobile(context) ? 4 : 5),
                     Text(
                       widget.dept.desc,
-                      maxLines: AppTheme.isMobile(context) ? 3 : 5,
+                      maxLines: AppTheme.isMobile(context) ? 2 : 5,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: AppTheme.isMobile(context) ? 11.5 : 14,
+                        fontSize: AppTheme.isMobile(context) ? 11 : 14,
                         color: _hov ? const Color(0xFF8898B2) : const Color(0xFF5A6880),
-                        height: 1.4,
+                        height: 1.35,
                       ),
                     ),
                     if (AppTheme.isMobile(context))

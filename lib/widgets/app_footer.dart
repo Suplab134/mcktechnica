@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 
 // ─── Confirmed asset ──────────────────────────────────────────────────────────
@@ -271,7 +273,79 @@ class _BrandColumn extends StatelessWidget {
             height: 1.65,
           ),
         ),
+
+        const SizedBox(height: 20),
+
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: const [
+            _SocialButton(
+              icon: FontAwesomeIcons.linkedin,
+              label: 'LinkedIn',
+              url: 'https://www.linkedin.com/company/mcktechnica/',
+            ),
+            SizedBox(width: 12),
+            _SocialButton(
+              icon: FontAwesomeIcons.facebook,
+              label: 'Facebook',
+              url: 'https://www.facebook.com/share/1FcRzwD14i/',
+            ),
+            SizedBox(width: 12),
+            _SocialButton(
+              icon: FontAwesomeIcons.instagram,
+              label: 'Instagram',
+              url: 'https://www.instagram.com/mcktechnica?gwpx=MW5oa2FxZ21kdXlwdA==',
+            ),
+          ],
+        ),
       ],
+    );
+  }
+}
+
+class _SocialButton extends StatefulWidget {
+  const _SocialButton({
+    required this.icon,
+    required this.label,
+    required this.url,
+  });
+  final FaIconData icon;
+  final String label;
+  final String url;
+
+  @override
+  State<_SocialButton> createState() => _SocialButtonState();
+}
+
+class _SocialButtonState extends State<_SocialButton> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hov = true),
+      onExit: (_) => setState(() => _hov = false),
+      child: GestureDetector(
+        onTap: () async {
+          final uri = Uri.parse(widget.url);
+          if (await canLaunchUrl(uri)) {
+            await launchUrl(uri, mode: LaunchMode.externalApplication);
+          }
+        },
+        child: Tooltip(
+          message: widget.label,
+          child: AnimatedOpacity(
+            duration: const Duration(milliseconds: 150),
+            opacity: _hov ? 1.0 : 0.72,
+            child: FaIcon(
+              widget.icon,
+              size: 22,
+              color: _hov ? AppTheme.orange : const Color(0xFF94A3B8),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
