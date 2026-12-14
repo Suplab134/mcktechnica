@@ -727,7 +727,7 @@ class _ProjectOverview extends StatelessWidget {
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
     return Container(
-      color: const Color(0xFF091424),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 56,
         vertical: isMobile ? 48 : 64,
@@ -785,7 +785,7 @@ class _ProjectOverview extends StatelessWidget {
             fontFamily: AppTheme.fontFamily,
             fontSize: 38,
             fontWeight: FontWeight.w800,
-            color: AppTheme.white,
+            color: Color(0xFF0A1628),
             letterSpacing: -0.3,
           ),
         ),
@@ -795,7 +795,7 @@ class _ProjectOverview extends StatelessWidget {
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
             fontSize: 18,
-            color: Color(0xFFBAC7D5),
+            color: Color(0xFF4A5568),
             height: 1.65,
           ),
         ),
@@ -805,7 +805,7 @@ class _ProjectOverview extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(18),
             decoration: const BoxDecoration(
-              color: Color(0xFF0F1E33),
+              color: Color(0xFFF8FAFC),
               border: Border(
                 left: BorderSide(color: AppTheme.orange, width: 3.5),
               ),
@@ -819,7 +819,7 @@ class _ProjectOverview extends StatelessWidget {
                     fontFamily: AppTheme.fontFamily,
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.white,
+                    color: Color(0xFF0A1628),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -828,7 +828,7 @@ class _ProjectOverview extends StatelessWidget {
                   style: const TextStyle(
                     fontFamily: AppTheme.fontFamily,
                     fontSize: 15.5,
-                    color: Color(0xFF8FA0B8),
+                    color: Color(0xFF5A6880),
                     height: 1.6,
                   ),
                 ),
@@ -844,9 +844,12 @@ class _ProjectOverview extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF0D1E35),
+        color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF1E324F), width: 1),
+        border: Border.all(
+          color: AppTheme.orange.withValues(alpha: 0.32),
+          width: 1.0,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -857,7 +860,7 @@ class _ProjectOverview extends StatelessWidget {
               fontFamily: AppTheme.fontFamily,
               fontSize: 19,
               fontWeight: FontWeight.w800,
-              color: AppTheme.white,
+              color: Color(0xFF0A1628),
             ),
           ),
           const SizedBox(height: 18),
@@ -877,7 +880,7 @@ class _ProjectOverview extends StatelessWidget {
               fontFamily: AppTheme.fontFamily,
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF8FA0B8),
+              color: Color(0xFF4A5568),
               letterSpacing: 0.5,
             ),
           ),
@@ -890,9 +893,9 @@ class _ProjectOverview extends StatelessWidget {
                   (tech) => Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF142742),
+                      color: AppTheme.white,
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: const Color(0xFF223E63), width: 0.8),
+                      border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
                     ),
                     child: Text(
                       tech,
@@ -900,7 +903,7 @@ class _ProjectOverview extends StatelessWidget {
                         fontFamily: AppTheme.fontFamily,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFFBAC7D5),
+                        color: Color(0xFF0A1628),
                       ),
                     ),
                   ),
@@ -925,7 +928,7 @@ class _ProjectOverview extends StatelessWidget {
               style: const TextStyle(
                 fontFamily: AppTheme.fontFamily,
                 fontSize: 12.5,
-                color: Color(0xFF7B8DA6),
+                color: Color(0xFF5A6880),
               ),
             ),
           ),
@@ -936,7 +939,7 @@ class _ProjectOverview extends StatelessWidget {
                 fontFamily: AppTheme.fontFamily,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: statusColor ?? AppTheme.white,
+                color: statusColor ?? const Color(0xFF0A1628),
               ),
             ),
           ),
@@ -947,7 +950,7 @@ class _ProjectOverview extends StatelessWidget {
 
   Widget _divider() => Container(
         height: 1,
-        color: const Color(0xFF162A45),
+        color: const Color(0xFFE2E8F0),
         margin: const EdgeInsets.symmetric(vertical: 4),
       );
 }
@@ -1010,16 +1013,41 @@ class _ProjectPillars extends StatelessWidget {
               LayoutBuilder(
                 builder: (context, constraints) {
                   if (isMobile) {
+                    final rows = <Widget>[];
+                    for (int i = 0; i < profile.pillars.length; i += 2) {
+                      rows.add(
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: _PillarCard(
+                                  pillar: profile.pillars[i],
+                                  flexibleHeight: true,
+                                  compact: true,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: i + 1 < profile.pillars.length
+                                    ? _PillarCard(
+                                        pillar: profile.pillars[i + 1],
+                                        flexibleHeight: true,
+                                        compact: true,
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                      if (i + 2 < profile.pillars.length) {
+                        rows.add(const SizedBox(height: 12));
+                      }
+                    }
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: profile.pillars.asMap().entries.map((e) {
-                        return Padding(
-                          padding: EdgeInsets.only(
-                              bottom: e.key == profile.pillars.length - 1 ? 0 : 14),
-                          child: _PillarCard(
-                              pillar: e.value, flexibleHeight: true),
-                        );
-                      }).toList(),
+                      children: rows,
                     );
                   }
                   if (isTablet) {
@@ -1056,17 +1084,23 @@ class _ProjectPillars extends StatelessWidget {
                       children: rows,
                     );
                   }
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: profile.pillars.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 16,
-                      mainAxisSpacing: 16,
-                      childAspectRatio: 0.88,
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: profile.pillars.asMap().entries.map((e) {
+                        return Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              right: e.key < profile.pillars.length - 1 ? 16 : 0,
+                            ),
+                            child: _PillarCard(
+                              pillar: e.value,
+                              flexibleHeight: true,
+                            ),
+                          ),
+                        );
+                      }).toList(),
                     ),
-                    itemBuilder: (ctx, i) => _PillarCard(pillar: profile.pillars[i]),
                   );
                 },
               ),
@@ -1079,9 +1113,14 @@ class _ProjectPillars extends StatelessWidget {
 }
 
 class _PillarCard extends StatefulWidget {
-  const _PillarCard({required this.pillar, this.flexibleHeight = false});
+  const _PillarCard({
+    required this.pillar,
+    this.flexibleHeight = false,
+    this.compact = false,
+  });
   final ProjectPillar pillar;
   final bool flexibleHeight;
+  final bool compact;
 
   @override
   State<_PillarCard> createState() => _PillarCardState();
@@ -1097,7 +1136,7 @@ class _PillarCardState extends State<_PillarCard> {
       onExit:  (_) => setState(() => _hov = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.all(22),
+        padding: EdgeInsets.all(widget.compact ? 14 : 22),
         decoration: BoxDecoration(
           color: const Color(0xFF0D1B2D),
           borderRadius: BorderRadius.circular(14),
@@ -1126,34 +1165,38 @@ class _PillarCardState extends State<_PillarCard> {
           mainAxisSize: widget.flexibleHeight ? MainAxisSize.min : MainAxisSize.max,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: widget.compact ? 36 : 44,
+              height: widget.compact ? 36 : 44,
               decoration: BoxDecoration(
                 color: AppTheme.orange.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(widget.pillar.icon, color: AppTheme.orange, size: 22),
+              child: Icon(
+                widget.pillar.icon,
+                color: AppTheme.orange,
+                size: widget.compact ? 18 : 22,
+              ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: widget.compact ? 10 : 16),
             Text(
               widget.pillar.title,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: widget.flexibleHeight ? 15 : 18,
+                fontSize: widget.compact ? 13.5 : (widget.flexibleHeight ? 15.5 : 18),
                 fontWeight: FontWeight.w700,
                 color: AppTheme.white,
                 height: 1.25,
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: widget.compact ? 6 : 10),
             if (widget.flexibleHeight)
               Text(
                 widget.pillar.desc,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
-                  color: Color(0xFF8FA0B8),
-                  height: 1.55,
+                  fontSize: widget.compact ? 11.5 : 13.5,
+                  color: const Color(0xFF8FA0B8),
+                  height: widget.compact ? 1.45 : 1.55,
                 ),
               )
             else
@@ -1189,7 +1232,7 @@ class _ProjectDisclosureSection extends StatelessWidget {
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
     return Container(
-      color: const Color(0xFF081220),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 56,
         vertical: 36,
@@ -1200,9 +1243,9 @@ class _ProjectDisclosureSection extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFF0C192B),
+              color: const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFF1D3554), width: 1),
+              border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1223,7 +1266,7 @@ class _ProjectDisclosureSection extends StatelessWidget {
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 16.5,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.white,
+                          color: Color(0xFF0A1628),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -1232,7 +1275,7 @@ class _ProjectDisclosureSection extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 14.5,
-                          color: Color(0xFF8B9CB5),
+                          color: Color(0xFF4A5568),
                           height: 1.6,
                         ),
                       ),
@@ -1285,22 +1328,24 @@ class _RelatedProjectsSection extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Explore Other Initiatives',
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                      color: AppTheme.white,
+                  Expanded(
+                    child: Text(
+                      'Explore Other Initiatives',
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: isMobile ? 22 : 32,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.white,
+                      ),
                     ),
                   ),
                   TextButton.icon(
                     onPressed: () => context.go('/portfolio'),
-                    icon: const Text(
+                    icon: Text(
                       'View All Portfolio',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 15,
+                        fontSize: isMobile ? 13 : 15,
                         fontWeight: FontWeight.w600,
                         color: AppTheme.orange,
                       ),
@@ -1311,25 +1356,47 @@ class _RelatedProjectsSection extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               isMobile
-                  ? Column(
-                      children: relatedList
-                          .map((p) => Padding(
-                                padding: const EdgeInsets.only(bottom: 16),
-                                child: _RelatedCard(profile: p),
-                              ))
-                          .toList(),
+                  ? LayoutBuilder(
+                      builder: (ctx, constraints) {
+                        final cardW = (constraints.maxWidth - 12) / 2;
+                        return Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          alignment: WrapAlignment.center,
+                          children: relatedList
+                              .map((p) => SizedBox(
+                                    width: cardW,
+                                    height: 186,
+                                    child: _RelatedCard(profile: p),
+                                  ))
+                              .toList(),
+                        );
+                      },
                     )
-                  : Row(
-                      children: relatedList
-                          .map(
-                            (p) => Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                                child: _RelatedCard(profile: p),
-                              ),
-                            ),
-                          )
-                          .toList(),
+                  : Align(
+                      alignment: Alignment.centerLeft,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 880),
+                        child: IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: relatedList
+                                .asMap()
+                                .entries
+                                .map(
+                                  (e) => Expanded(
+                                    child: Padding(
+                                      padding: EdgeInsets.only(
+                                        right: e.key < relatedList.length - 1 ? 16 : 0,
+                                      ),
+                                      child: _RelatedCard(profile: e.value),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                        ),
+                      ),
                     ),
             ],
           ),
@@ -1388,9 +1455,11 @@ class _RelatedCardState extends State<_RelatedCard> {
                   children: [
                     Text(
                       widget.profile.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 14,
+                        fontSize: 13.5,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.white,
                       ),
@@ -1398,6 +1467,8 @@ class _RelatedCardState extends State<_RelatedCard> {
                     const SizedBox(height: 4),
                     Text(
                       widget.profile.category,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
                         fontSize: 11,
@@ -1429,55 +1500,54 @@ class _ClosingCta extends StatelessWidget {
     final screenW = MediaQuery.of(context).size.width;
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
-      color: const Color(0xFF050D19),
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 56,
-        vertical: isMobile ? 44 : 56,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: isMobile
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Interested in ${profile.title}?',
-                      style: const TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.white,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Explore strategic partnership, enterprise collaboration or investment discussions with MCKTECHNICA.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 13.5,
-                        color: Color(0xFFBAC7D5),
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    _ctaButton(context),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              isMobile
+                  ? 'assets/images/Luminous Blue and Orange Wave Ribbons.webp'
+                  : 'assets/images/Futuristic Amber Lightwave Horizon.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              errorBuilder: (ctx, err, stack) =>
+                  Container(color: const Color(0xFF050D19)),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  stops: [0.0, 0.5, 1.0],
+                  colors: [
+                    Color(0xD8050D19),
+                    Color(0xB8050D19),
+                    Color(0x88050D19),
                   ],
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : 56,
+              vertical: isMobile ? 44 : 56,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: isMobile
+                    ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Interested in ${profile.title}?',
                             style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 36,
+                              fontSize: 24,
                               fontWeight: FontWeight.w800,
                               color: AppTheme.white,
                             ),
@@ -1487,19 +1557,52 @@ class _ClosingCta extends StatelessWidget {
                             'Explore strategic partnership, enterprise collaboration or investment discussions with MCKTECHNICA.',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 18,
-                              color: Color(0xFFBAC7D5),
-                              height: 1.55,
+                              fontSize: 13.5,
+                              color: Color(0xFFD6E2F0),
+                              height: 1.5,
                             ),
                           ),
+                          const SizedBox(height: 20),
+                          _ctaButton(context),
+                        ],
+                      )
+                    : Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Interested in ${profile.title}?',
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 36,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppTheme.white,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Explore strategic partnership, enterprise collaboration or investment discussions with MCKTECHNICA.',
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 18,
+                                    color: Color(0xFFD6E2F0),
+                                    height: 1.55,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 32),
+                          _ctaButton(context),
                         ],
                       ),
-                    ),
-                    const SizedBox(width: 32),
-                    _ctaButton(context),
-                  ],
-                ),
-        ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
