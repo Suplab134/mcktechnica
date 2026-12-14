@@ -356,58 +356,6 @@ class _CompanyHero extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-                    // Breadcrumbs
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        GestureDetector(
-                          onTap: () => context.go('/'),
-                          child: const MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: Text(
-                              'Home',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 12.5,
-                                color: Color(0xFF8FA0B8),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded,
-                            color: Color(0xFF4A5D78), size: 16),
-                        GestureDetector(
-                          onTap: () => context.go('/associated-companies'),
-                          child: const MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: Text(
-                              'Associated Companies',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 12.5,
-                                color: Color(0xFF8FA0B8),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded,
-                            color: Color(0xFF4A5D78), size: 16),
-                        Text(
-                          profile.brandName,
-                          style: const TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppTheme.orange,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 20),
-
                     // Eyebrow + Sector Badge
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
@@ -542,7 +490,7 @@ class _CompanyOverview extends StatelessWidget {
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
     return Container(
-      color: const Color(0xFF091424),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 56,
         vertical: isMobile ? 48 : 64,
@@ -600,7 +548,7 @@ class _CompanyOverview extends StatelessWidget {
             fontFamily: AppTheme.fontFamily,
             fontSize: 38,
             fontWeight: FontWeight.w800,
-            color: AppTheme.white,
+            color: Color(0xFF0A1628),
             letterSpacing: -0.3,
           ),
         ),
@@ -610,7 +558,7 @@ class _CompanyOverview extends StatelessWidget {
           style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
             fontSize: 18,
-            color: Color(0xFFBAC7D5),
+            color: Color(0xFF4A5568),
             height: 1.65,
           ),
         ),
@@ -618,7 +566,7 @@ class _CompanyOverview extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: const Color(0xFF0F1E33),
+            color: const Color(0xFFF8FAFC),
             borderRadius: BorderRadius.circular(12),
             border: const Border(
               left: BorderSide(color: AppTheme.orange, width: 3.5),
@@ -633,7 +581,7 @@ class _CompanyOverview extends StatelessWidget {
                   fontFamily: AppTheme.fontFamily,
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.white,
+                  color: Color(0xFF0A1628),
                 ),
               ),
               const SizedBox(height: 8),
@@ -641,8 +589,8 @@ class _CompanyOverview extends StatelessWidget {
                 profile.businessModelDesc,
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
-                  color: Color(0xFF8FA0B8),
+                  fontSize: 13.5,
+                  color: Color(0xFF5A6880),
                   height: 1.6,
                 ),
               ),
@@ -657,9 +605,9 @@ class _CompanyOverview extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF0D1E35),
+        color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF1E324F), width: 1),
+        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -672,10 +620,11 @@ class _CompanyOverview extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppTheme.white,
               borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x18000000),
-                  blurRadius: 16,
+                  color: Color(0x10000000),
+                  blurRadius: 14,
                   offset: Offset(0, 4),
                 ),
               ],
@@ -699,7 +648,7 @@ class _CompanyOverview extends StatelessWidget {
               fontFamily: AppTheme.fontFamily,
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: AppTheme.white,
+              color: Color(0xFF0A1628),
               letterSpacing: 0.5,
             ),
           ),
@@ -721,17 +670,17 @@ class _CompanyOverview extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF142742),
+              color: const Color(0xFFEDF2F7),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(
+            child: const Text(
               'Relationship: Independent Associated Entity',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
                 fontSize: 11.5,
-                fontWeight: FontWeight.w500,
-                color: Color(0xFF8FA0B8),
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF4A5568),
               ),
             ),
           ),
@@ -870,18 +819,23 @@ class _CompanyCapabilities extends StatelessWidget {
                       children: rows,
                     );
                   }
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: profile.capabilities.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 16,
-                      mainAxisSpacing: 16,
-                      childAspectRatio: 0.88,
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: profile.capabilities.asMap().entries.map((e) {
+                        return Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              right: e.key < profile.capabilities.length - 1 ? 16 : 0,
+                            ),
+                            child: _CapabilityCard(
+                              cap: e.value,
+                              flexibleHeight: true,
+                            ),
+                          ),
+                        );
+                      }).toList(),
                     ),
-                    itemBuilder: (ctx, i) =>
-                        _CapabilityCard(cap: profile.capabilities[i]),
                   );
                 },
               ),
@@ -1321,55 +1275,54 @@ class _ClosingCta extends StatelessWidget {
     final screenW = MediaQuery.of(context).size.width;
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
-      color: const Color(0xFF050D19),
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 56,
-        vertical: isMobile ? 44 : 56,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-          child: isMobile
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Connect with ${profile.brandName}',
-                      style: const TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.white,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'For partnership, commercial retail inquiries or enterprise engagement, reach out to corporate communications.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 13.5,
-                        color: Color(0xFFBAC7D5),
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    _ctaButton(context),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              isMobile
+                  ? 'assets/images/Luminous Blue and Orange Wave Ribbons.webp'
+                  : 'assets/images/Futuristic Amber Lightwave Horizon.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              errorBuilder: (ctx, err, stack) =>
+                  Container(color: const Color(0xFF050D19)),
+            ),
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  stops: [0.0, 0.5, 1.0],
+                  colors: [
+                    Color(0xD8050D19),
+                    Color(0xB8050D19),
+                    Color(0x88050D19),
                   ],
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Column(
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? 20 : 56,
+              vertical: isMobile ? 44 : 56,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: isMobile
+                    ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Connect with ${profile.brandName}',
                             style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 36,
+                              fontSize: 24,
                               fontWeight: FontWeight.w800,
                               color: AppTheme.white,
                             ),
@@ -1379,19 +1332,52 @@ class _ClosingCta extends StatelessWidget {
                             'For partnership, commercial retail inquiries or enterprise engagement, reach out to corporate communications.',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 18,
-                              color: Color(0xFFBAC7D5),
-                              height: 1.55,
+                              fontSize: 13.5,
+                              color: Color(0xFFD6E2F0),
+                              height: 1.5,
                             ),
                           ),
+                          const SizedBox(height: 20),
+                          _ctaButton(context),
+                        ],
+                      )
+                    : Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Connect with ${profile.brandName}',
+                                  style: const TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 36,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppTheme.white,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'For partnership, commercial retail inquiries or enterprise engagement, reach out to corporate communications.',
+                                  style: TextStyle(
+                                    fontFamily: AppTheme.fontFamily,
+                                    fontSize: 18,
+                                    color: Color(0xFFD6E2F0),
+                                    height: 1.55,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 32),
+                          _ctaButton(context),
                         ],
                       ),
-                    ),
-                    const SizedBox(width: 32),
-                    _ctaButton(context),
-                  ],
-                ),
-        ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

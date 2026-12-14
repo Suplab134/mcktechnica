@@ -50,3 +50,11 @@ app.*.map.json
 /blueprint
 /docx
 *.zip
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
