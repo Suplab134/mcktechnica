@@ -1366,7 +1366,7 @@ class _RelatedProjectsSection extends StatelessWidget {
                           children: relatedList
                               .map((p) => SizedBox(
                                     width: cardW,
-                                    height: 186,
+                                    height: 218,
                                     child: _RelatedCard(profile: p),
                                   ))
                               .toList(),
@@ -1467,7 +1467,7 @@ class _RelatedCardState extends State<_RelatedCard> {
                     const SizedBox(height: 4),
                     Text(
                       widget.profile.category,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
