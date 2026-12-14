@@ -32,6 +32,7 @@ class AssociatedCompanyProfile {
     required this.tagline,
     required this.logoAsset,
     required this.heroImageAsset,
+    this.mobileHeroImageAsset,
     required this.icon,
     required this.overview,
     required this.businessModelTitle,
@@ -54,6 +55,7 @@ class AssociatedCompanyProfile {
   final String tagline;
   final String logoAsset;
   final String heroImageAsset;
+  final String? mobileHeroImageAsset;
   final IconData icon;
   final String overview;
   final String businessModelTitle;
@@ -77,7 +79,8 @@ const Map<String, AssociatedCompanyProfile> kAssociatedCompanyRegistry = {
     badgeColor: Color(0xFF1A56DB),
     tagline: 'PREMIUM FASHION. TIMELESS YOU.',
     logoAsset: 'assets/images/Clotree.webp',
-    heroImageAsset: 'assets/images/Golden Hour Shopping Bags.webp',
+    heroImageAsset: 'assets/images/Smiling Woman in a Cream Saree.webp',
+    mobileHeroImageAsset: 'assets/images/Graceful Saree Portrait with Warm Bokeh.webp',
     icon: Icons.checkroom_outlined,
     overview:
         'CLOTREE Private Limited is an independent associated commercial retail business specializing in contemporary fashion, lifestyle apparel, and premium personal accessories. Built with a commitment to design excellence, customer trust, and seamless digital commerce, CLOTREE delivers carefully curated wardrobe collections tailored for the modern consumer.',
@@ -245,7 +248,51 @@ class _CompanyHero extends StatelessWidget {
     final screenW = MediaQuery.of(context).size.width;
     final isMobile = screenW < AppTheme.mobileBreakpoint;
     final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < AppTheme.tabletBreakpoint;
-    final heroHeight = isMobile ? 480.0 : 500.0;
+
+    if (isMobile) {
+      final mobileMinH = (screenW * 1.15).clamp(400.0, 480.0).toDouble();
+      return SizedBox(
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.loose,
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                profile.mobileHeroImageAsset ?? profile.heroImageAsset,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF071426)),
+              ),
+            ),
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.0, 0.55, 1.0],
+                    colors: [
+                      Color(0xBB060F1E),
+                      Color(0x66060F1E),
+                      Color(0x11060F1E),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              constraints: BoxConstraints(minHeight: mobileMinH),
+              alignment: Alignment.topLeft,
+              padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
+              child: _buildHeroContent(context, isMobile: true),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final heroHeight = 500.0;
 
     return SizedBox(
       width: double.infinity,
@@ -257,25 +304,58 @@ class _CompanyHero extends StatelessWidget {
           Image.asset(
             profile.heroImageAsset,
             fit: BoxFit.cover,
-            alignment: Alignment.center,
+            alignment: Alignment.centerRight,
             errorBuilder: (ctx, err, stack) =>
                 Container(color: const Color(0xFF071426)),
           ),
 
-          // Content
+          // Left-to-right scrim so left-aligned hero text stays crisp
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                stops: [0.0, 0.42, 0.72, 1.0],
+                colors: [
+                  Color(0xCC060F1E),
+                  Color(0x99060F1E),
+                  Color(0x22060F1E),
+                  Color(0x00060F1E),
+                ],
+              ),
+            ),
+          ),
+
+          // Content aligned to left inside maxContentWidth
           Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-              vertical: isMobile ? 32 : 48,
+              horizontal: isTablet ? 32 : 56,
+              vertical: 48,
             ),
             child: Center(
               child: ConstrainedBox(
                 constraints:
                     const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 660),
+                    child: _buildHeroContent(context, isMobile: false),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeroContent(BuildContext context, {required bool isMobile}) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
                     // Breadcrumbs
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
@@ -443,13 +523,7 @@ class _CompanyHero extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -725,17 +799,41 @@ class _CompanyCapabilities extends StatelessWidget {
               LayoutBuilder(
                 builder: (context, constraints) {
                   if (isMobile) {
+                    final rows = <Widget>[];
+                    for (int i = 0; i < profile.capabilities.length; i += 2) {
+                      rows.add(
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: _CapabilityCard(
+                                  cap: profile.capabilities[i],
+                                  flexibleHeight: true,
+                                  compact: true,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: i + 1 < profile.capabilities.length
+                                    ? _CapabilityCard(
+                                        cap: profile.capabilities[i + 1],
+                                        flexibleHeight: true,
+                                        compact: true,
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                      if (i + 2 < profile.capabilities.length) {
+                        rows.add(const SizedBox(height: 12));
+                      }
+                    }
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: profile.capabilities.asMap().entries.map((e) {
-                        return Padding(
-                          padding: EdgeInsets.only(
-                              bottom:
-                                  e.key == profile.capabilities.length - 1 ? 0 : 14),
-                          child: _CapabilityCard(
-                              cap: e.value, flexibleHeight: true),
-                        );
-                      }).toList(),
+                      children: rows,
                     );
                   }
                   if (isTablet) {
@@ -796,9 +894,14 @@ class _CompanyCapabilities extends StatelessWidget {
 }
 
 class _CapabilityCard extends StatefulWidget {
-  const _CapabilityCard({required this.cap, this.flexibleHeight = false});
+  const _CapabilityCard({
+    required this.cap,
+    this.flexibleHeight = false,
+    this.compact = false,
+  });
   final CompanyCapability cap;
   final bool flexibleHeight;
+  final bool compact;
 
   @override
   State<_CapabilityCard> createState() => _CapabilityCardState();
@@ -814,7 +917,7 @@ class _CapabilityCardState extends State<_CapabilityCard> {
       onExit:  (_) => setState(() => _hov = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.all(22),
+        padding: EdgeInsets.all(widget.compact ? 14 : 22),
         decoration: BoxDecoration(
           color: const Color(0xFF0D1B2D),
           borderRadius: BorderRadius.circular(14),
@@ -843,34 +946,38 @@ class _CapabilityCardState extends State<_CapabilityCard> {
           mainAxisSize: widget.flexibleHeight ? MainAxisSize.min : MainAxisSize.max,
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: widget.compact ? 36 : 44,
+              height: widget.compact ? 36 : 44,
               decoration: BoxDecoration(
                 color: AppTheme.orange.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(widget.cap.icon, color: AppTheme.orange, size: 22),
+              child: Icon(
+                widget.cap.icon,
+                color: AppTheme.orange,
+                size: widget.compact ? 18 : 22,
+              ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: widget.compact ? 10 : 16),
             Text(
               widget.cap.title,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: widget.flexibleHeight ? 15 : 18,
+                fontSize: widget.compact ? 13.5 : (widget.flexibleHeight ? 15 : 18),
                 fontWeight: FontWeight.w700,
                 color: AppTheme.white,
                 height: 1.25,
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: widget.compact ? 6 : 10),
             if (widget.flexibleHeight)
               Text(
                 widget.cap.desc,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
-                  color: Color(0xFF8FA0B8),
-                  height: 1.55,
+                  fontSize: widget.compact ? 11.5 : 13,
+                  color: const Color(0xFF8FA0B8),
+                  height: widget.compact ? 1.45 : 1.55,
                 ),
               )
             else
