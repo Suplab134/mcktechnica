@@ -1239,31 +1239,63 @@ class _RelatedCompanySection extends StatelessWidget {
   }
 
   Widget _crossButton(BuildContext context, AssociatedCompanyProfile other) {
+    return _CrossProfileButton(
+      label: 'View ${other.brandName} Profile',
+      onTap: () => context.go('/associated-companies/${other.key}'),
+    );
+  }
+}
+
+class _CrossProfileButton extends StatefulWidget {
+  const _CrossProfileButton({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  State<_CrossProfileButton> createState() => _CrossProfileButtonState();
+}
+
+class _CrossProfileButtonState extends State<_CrossProfileButton> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hov = true),
+      onExit: (_) => setState(() => _hov = false),
       child: GestureDetector(
-        onTap: () => context.go('/associated-companies/${other.key}'),
-        child: Container(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          transform: Matrix4.translationValues(0, _hov ? -1.5 : 0, 0),
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFF142742),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.orange.withValues(alpha: 0.6), width: 1.2),
+            color: _hov ? AppTheme.orangeLight : AppTheme.orange,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: AppTheme.orange.withValues(alpha: _hov ? 0.45 : 0.28),
+                blurRadius: _hov ? 18 : 12,
+                offset: Offset(0, _hov ? 6 : 3),
+              ),
+            ],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'View ${other.brandName} Profile',
+                widget.label,
                 style: const TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
+                  fontSize: 13.5,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.orange,
+                  color: AppTheme.white,
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(Icons.arrow_forward_rounded, color: AppTheme.orange, size: 16),
+              const Icon(Icons.arrow_forward_rounded,
+                  color: AppTheme.white, size: 16),
             ],
           ),
         ),
