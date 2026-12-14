@@ -607,34 +607,20 @@ class _CompanyOverview extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.5),
+        border: Border.all(color: AppTheme.orange, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Logo container
-          Container(
-            width: 140,
-            height: 140,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppTheme.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x10000000),
-                  blurRadius: 14,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
+          SizedBox(
+            width: 200,
+            height: 200,
             child: Image.asset(
               profile.logoAsset,
               fit: BoxFit.contain,
               errorBuilder: (ctx, err, stack) => Icon(
                 profile.icon,
-                size: 64,
+                size: 80,
                 color: AppTheme.orange,
               ),
             ),
@@ -967,7 +953,7 @@ class _DigitalInfrastructureSection extends StatelessWidget {
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
     return Container(
-      color: const Color(0xFF091424),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 56,
         vertical: isMobile ? 44 : 56,
@@ -984,7 +970,7 @@ class _DigitalInfrastructureSection extends StatelessWidget {
                   fontFamily: AppTheme.fontFamily,
                   fontSize: isMobile ? 22 : 34,
                   fontWeight: FontWeight.w800,
-                  color: AppTheme.white,
+                  color: const Color(0xFF0A1628),
                 ),
               ),
               const SizedBox(height: 8),
@@ -993,7 +979,7 @@ class _DigitalInfrastructureSection extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
                   fontSize: isMobile ? 13.5 : 17,
-                  color: const Color(0xFF8FA0B8),
+                  color: const Color(0xFF4A5568),
                 ),
               ),
               const SizedBox(height: 24),
@@ -1005,10 +991,10 @@ class _DigitalInfrastructureSection extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0F1E33),
+                      color: const Color(0xFFF8FAFC),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                          color: const Color(0xFF1E3554), width: 1),
+                          color: const Color(0xFFE2E8F0), width: 1.2),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1025,7 +1011,7 @@ class _DigitalInfrastructureSection extends StatelessWidget {
                             fontFamily: AppTheme.fontFamily,
                             fontSize: isMobile ? 13 : 15.5,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xFFBAC7D5),
+                            color: const Color(0xFF0A1628),
                           ),
                         ),
                       ],
@@ -1141,74 +1127,108 @@ class _RelatedCompanySection extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
           child: Container(
-            padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: const Color(0xFF0D1E35),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: const Color(0xFF1E324F), width: 1),
             ),
-            child: isMobile
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Also Explore: ${otherProfile.brandName}',
-                        style: const TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.white,
-                        ),
+            clipBehavior: Clip.antiAlias,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Image.asset(
+                    isMobile
+                        ? (otherProfile.mobileHeroImageAsset ??
+                            otherProfile.heroImageAsset)
+                        : otherProfile.heroImageAsset,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    errorBuilder: (ctx, err, stack) =>
+                        Container(color: const Color(0xFF0D1E35)),
+                  ),
+                ),
+                Positioned.fill(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        stops: [0.0, 0.55, 1.0],
+                        colors: [
+                          Color(0xE0060F1E),
+                          Color(0xBC060F1E),
+                          Color(0x88060F1E),
+                        ],
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        otherProfile.overview,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: 13,
-                          color: Color(0xFF8FA0B8),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      _crossButton(context, otherProfile),
-                    ],
-                  )
-                : Row(
-                    children: [
-                      Expanded(
-                        child: Column(
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(28),
+                  child: isMobile
+                      ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Also Explore: ${otherProfile.fullName}',
+                              'Also Explore: ${otherProfile.brandName}',
                               style: const TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 26,
+                                fontSize: 20,
                                 fontWeight: FontWeight.w800,
                                 color: AppTheme.white,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
                             Text(
                               otherProfile.overview,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 16,
-                                color: Color(0xFF8FA0B8),
-                                height: 1.5,
+                                fontSize: 13,
+                                color: Color(0xFFD6E2F0),
                               ),
                             ),
+                            const SizedBox(height: 16),
+                            _crossButton(context, otherProfile),
+                          ],
+                        )
+                      : Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Also Explore: ${otherProfile.fullName}',
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 26,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppTheme.white,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    otherProfile.overview,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontFamily: AppTheme.fontFamily,
+                                      fontSize: 16,
+                                      color: Color(0xFFD6E2F0),
+                                      height: 1.5,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 32),
+                            _crossButton(context, otherProfile),
                           ],
                         ),
-                      ),
-                      const SizedBox(width: 32),
-                      _crossButton(context, otherProfile),
-                    ],
-                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
