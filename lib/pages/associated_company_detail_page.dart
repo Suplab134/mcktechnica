@@ -607,7 +607,10 @@ class _CompanyOverview extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.orange, width: 1.5),
+        border: Border.all(
+          color: AppTheme.orange.withValues(alpha: 0.32),
+          width: 1.0,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
