@@ -1041,7 +1041,7 @@ class _CompanyGovernanceSection extends StatelessWidget {
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
     return Container(
-      color: const Color(0xFF081220),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 56,
         vertical: 36,
@@ -1052,9 +1052,9 @@ class _CompanyGovernanceSection extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              color: const Color(0xFF0C192B),
+              color: const Color(0xFFF8FAFC),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFF1D3554), width: 1),
+              border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1075,7 +1075,7 @@ class _CompanyGovernanceSection extends StatelessWidget {
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 16.5,
                           fontWeight: FontWeight.w700,
-                          color: AppTheme.white,
+                          color: Color(0xFF0A1628),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -1084,7 +1084,7 @@ class _CompanyGovernanceSection extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 14.5,
-                          color: Color(0xFF8B9CB5),
+                          color: Color(0xFF4A5568),
                           height: 1.6,
                         ),
                       ),
@@ -1118,7 +1118,7 @@ class _RelatedCompanySection extends StatelessWidget {
     final isMobile = screenW < AppTheme.tabletBreakpoint;
 
     return Container(
-      color: const Color(0xFF060F1E),
+      color: AppTheme.white,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 56,
         vertical: isMobile ? 40 : 56,
