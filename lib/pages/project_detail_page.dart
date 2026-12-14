@@ -111,6 +111,8 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     statusColor: Color(0xFF1A56DB),
     tagline: 'Intelligent Service Coordination & Appointment Marketplace',
     image: 'assets/images/MAVION Product Visual.webp',
+    heroImage: 'assets/images/Connected Home Services Team.webp',
+    mobileHeroImage: 'assets/images/Connected Services, Smiling Team.webp',
     icon: Icons.rocket_launch_outlined,
     overview:
         'MAVION is an enterprise digital platform designed to optimize service delivery, intelligent scheduling, and customer-provider interactions. By leveraging cloud architecture and algorithmic dispatch, MAVION provides businesses and professionals with an automated ecosystem for appointment booking, workflow orchestration, and service execution.',
@@ -276,6 +278,8 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     statusColor: Color(0xFF7C3AED),
     tagline: 'Next-Generation Digital Consumer Experience & Smart Utility',
     image: 'assets/images/Futuristic Nevilo Neon Tech Logo.webp',
+    heroImage: 'assets/images/Neon Orbital Brain Profile.webp',
+    mobileHeroImage: 'assets/images/Neon Neural Network Portrait.webp',
     icon: Icons.electric_bolt_outlined,
     overview:
         'NEVILO represents an approved upcoming consumer technology venture planned within the MCKTECHNICA digital portfolio. Positioned at the intersection of everyday convenience and smart digital utility, NEVILO explores innovative ways to simplify modern lifestyles through mobile-first technology and connected services.',
