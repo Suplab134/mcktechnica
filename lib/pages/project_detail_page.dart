@@ -30,6 +30,8 @@ class ProjectProfile {
     required this.overview,
     required this.purpose,
     required this.image,
+    this.heroImage,
+    this.mobileHeroImage,
     required this.icon,
     required this.pillars,
     required this.disclosureNotice,
@@ -47,6 +49,8 @@ class ProjectProfile {
   final String overview;
   final String purpose;
   final String image;
+  final String? heroImage;
+  final String? mobileHeroImage;
   final IconData icon;
   final List<ProjectPillar> pillars;
   final String disclosureNotice;
@@ -64,6 +68,8 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     statusColor: Color(0xFF1A56DB),
     tagline: 'Digital Payment Platform & Unified Financial Infrastructure',
     image: 'assets/images/MCK Pay Product Visual.webp',
+    heroImage: 'assets/images/Futuristic Mobile Payment Cityscape.webp',
+    mobileHeroImage: 'assets/images/Futuristic Mobile Payment Cityscape (1).webp',
     icon: Icons.payment_outlined,
     overview:
         'MCK Pay is a proprietary digital financial technology initiative engineered to deliver seamless transaction experiences, scalable payment infrastructure, and modern business financial connectivity. Built with a focus on high-throughput performance, security, and developer-first integration, MCK Pay aims to bridge emerging digital economies with enterprise-grade payment rails.',
@@ -352,6 +358,8 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     statusColor: Color(0xFF7C3AED),
     tagline: 'Smart Fleet Telematics, EV Swapping Infrastructure & Logistics',
     image: 'assets/images/Futuristic Truck at Golden Highway Dawn.webp',
+    heroImage: 'assets/images/Sunset City Roadway with Modern Vehicles.webp',
+    mobileHeroImage: 'assets/images/Sunset City Traffic Glow.webp',
     icon: Icons.local_shipping_outlined,
     overview:
         'An approved future-phase initiative targeting the transformation of commercial transportation and sustainable urban logistics. The platform explores connected fleet management, electric vehicle (EV) battery rental/swapping operations, and route optimization algorithms.',
@@ -493,87 +501,111 @@ class _ProjectHero extends StatelessWidget {
     final screenW = MediaQuery.of(context).size.width;
     final isMobile = screenW < AppTheme.mobileBreakpoint;
     final isTablet = screenW >= AppTheme.mobileBreakpoint && screenW < AppTheme.tabletBreakpoint;
-    final heroHeight = isMobile ? 440.0 : 480.0;
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: heroHeight),
-      child: SizedBox(
+    if (isMobile) {
+      final mobileMinH = (screenW * 1.15).clamp(400.0, 480.0).toDouble();
+      return SizedBox(
         width: double.infinity,
         child: Stack(
           fit: StackFit.loose,
           children: [
-            // Background visual
             Positioned.fill(
               child: Image.asset(
-                profile.image,
+                profile.mobileHeroImage ?? profile.heroImage ?? profile.image,
                 fit: BoxFit.cover,
                 alignment: Alignment.center,
-                errorBuilder: (ctx, err, stack) => Container(color: const Color(0xFF071426)),
+                errorBuilder: (ctx, err, stack) =>
+                    Container(color: const Color(0xFF071426)),
               ),
             ),
-
-            // Hero Content
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 20 : (isTablet ? 32 : 56),
-                vertical: isMobile ? 44 : 56,
+            Positioned.fill(
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.0, 0.55, 1.0],
+                    colors: [
+                      Color(0xBB060F1E),
+                      Color(0x66060F1E),
+                      Color(0x11060F1E),
+                    ],
+                  ),
+                ),
               ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                    // Breadcrumbs
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        GestureDetector(
-                          onTap: () => context.go('/'),
-                          child: const MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: Text(
-                              'Home',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 12.5,
-                                color: Color(0xFF8FA0B8),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded, color: Color(0xFF4A5D78), size: 16),
-                        GestureDetector(
-                          onTap: () => context.go('/portfolio'),
-                          child: const MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: Text(
-                              'Our Portfolio',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 12.5,
-                                color: Color(0xFF8FA0B8),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const Icon(Icons.chevron_right_rounded, color: Color(0xFF4A5D78), size: 16),
-                        Text(
-                          profile.title,
-                          style: const TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppTheme.orange,
-                          ),
-                        ),
-                      ],
-                    ),
+            ),
+            Container(
+              constraints: BoxConstraints(minHeight: mobileMinH),
+              alignment: Alignment.topLeft,
+              padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
+              child: _buildHeroCopy(isMobile: true),
+            ),
+          ],
+        ),
+      );
+    }
 
-                    const SizedBox(height: 20),
+    return SizedBox(
+      width: double.infinity,
+      height: 480.0,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Background visual
+          Image.asset(
+            profile.heroImage ?? profile.image,
+            fit: BoxFit.cover,
+            alignment: Alignment.centerRight,
+            errorBuilder: (ctx, err, stack) =>
+                Container(color: const Color(0xFF071426)),
+          ),
+
+          // Left-to-right scrim for crisp left-aligned text
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                stops: [0.0, 0.42, 0.72, 1.0],
+                colors: [
+                  Color(0xCC060F1E),
+                  Color(0x99060F1E),
+                  Color(0x22060F1E),
+                  Color(0x00060F1E),
+                ],
+              ),
+            ),
+          ),
+
+          // Hero Content aligned to left
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isTablet ? 32 : 56,
+              vertical: 56,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: AppTheme.maxContentWidth),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 660),
+                    child: _buildHeroCopy(isMobile: false),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeroCopy({required bool isMobile}) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
 
                     // Eyebrow + Badges
                     Wrap(
@@ -676,14 +708,7 @@ class _ProjectHero extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
+      ],
     );
   }
 }
