@@ -1305,8 +1305,14 @@ class _RelatedProjectsSection extends StatelessWidget {
     final relatedList = current.relatedSlugs
         .map((s) => kProjectRegistry[s])
         .whereType<ProjectProfile>()
-        .take(3)
         .toList();
+    for (final entry in kProjectRegistry.entries) {
+      if (relatedList.length >= 4) break;
+      if (entry.key != current.slug &&
+          !relatedList.any((p) => p.slug == entry.key)) {
+        relatedList.add(entry.value);
+      }
+    }
 
     if (relatedList.isEmpty) return const SizedBox.shrink();
 
@@ -1373,29 +1379,23 @@ class _RelatedProjectsSection extends StatelessWidget {
                         );
                       },
                     )
-                  : Align(
-                      alignment: Alignment.centerLeft,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 880),
-                        child: IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: relatedList
-                                .asMap()
-                                .entries
-                                .map(
-                                  (e) => Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.only(
-                                        right: e.key < relatedList.length - 1 ? 16 : 0,
-                                      ),
-                                      child: _RelatedCard(profile: e.value),
-                                    ),
+                  : IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: relatedList
+                            .asMap()
+                            .entries
+                            .map(
+                              (e) => Expanded(
+                                child: Padding(
+                                  padding: EdgeInsets.only(
+                                    right: e.key < relatedList.length - 1 ? 16 : 0,
                                   ),
-                                )
-                                .toList(),
-                          ),
-                        ),
+                                  child: _RelatedCard(profile: e.value),
+                                ),
+                              ),
+                            )
+                            .toList(),
                       ),
                     ),
             ],
