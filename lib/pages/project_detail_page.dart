@@ -196,6 +196,8 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     statusColor: Color(0xFF1A56DB),
     tagline: 'Connected Regional Tourism & Experiential Discovery Platform',
     image: 'assets/images/Lone Hiker at Sunrise Over Misty Mountains.webp',
+    heroImage: 'assets/images/Sunset Mountains and River Valley (1).webp',
+    mobileHeroImage: 'assets/images/Sunset River Valley Wanderer.webp',
     icon: Icons.travel_explore_outlined,
     overview:
         'The Travel & Tourism Ecosystem is a regional and national tourism infrastructure initiative designed to digitally empower tour operators, boutique homestays, transport providers, and travelers. By unifying itinerary planning, local artisan discovery, and transparent booking, the platform elevates emerging travel destinations while preserving sustainable tourism practices.',
@@ -237,6 +239,8 @@ const Map<String, ProjectProfile> kProjectRegistry = {
     statusColor: Color(0xFF1A56DB),
     tagline: 'Transparent Governance, Donor Engagement & Impact Telemetry',
     image: 'assets/images/Nurturing a Greener Future.webp',
+    heroImage: 'assets/images/Community Outreach Under the Iconic Arc.webp',
+    mobileHeroImage: 'assets/images/Community Outreach in Action.webp',
     icon: Icons.volunteer_activism_outlined,
     overview:
         'The NGO Digital Ecosystem is a purpose-engineered technology platform designed to transform non-profit accountability, donor transparency, and field project execution. By introducing immutable reporting, verifiable milestone tracking, and streamlined donation disbursement, the platform restores donor trust and maximizes ground-level impact.',
