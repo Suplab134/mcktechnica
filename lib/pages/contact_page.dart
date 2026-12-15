@@ -1135,8 +1135,11 @@ class _EnquiryFormState extends State<_EnquiryForm> {
   bool _submitting = false;
   bool _submitted  = false;
   String? _errorMsg;
+  final List<_AttachedPdf> _attachments = [];
 
   static const int _msgMax = 1000;
+  static const int _maxFileBytes = 10 * 1024 * 1024; // 10 MB
+  static const int _maxFiles = 5;
 
   @override
   void initState() {
@@ -1164,6 +1167,57 @@ class _EnquiryFormState extends State<_EnquiryForm> {
     _subjectCtrl.dispose();
     _msgCtrl.dispose();
     super.dispose();
+  }
+
+  void _pickPdfFiles() {
+    if (!kIsWeb) return;
+    final input = web.HTMLInputElement()
+      ..type = 'file'
+      ..accept = '.pdf,application/pdf'
+      ..multiple = true;
+
+    input.onChange.listen((_) {
+      final files = input.files;
+      if (files == null || files.length == 0) return;
+
+      String? validationError;
+      final added = <_AttachedPdf>[];
+
+      for (int i = 0; i < files.length; i++) {
+        final f = files.item(i);
+        if (f == null) continue;
+        final isPdf = f.name.toLowerCase().endsWith('.pdf') ||
+            f.type == 'application/pdf';
+        if (!isPdf) {
+          validationError = 'Only PDF files are supported.';
+          continue;
+        }
+        if (f.size > _maxFileBytes) {
+          validationError = '${f.name} exceeds the 10 MB limit.';
+          continue;
+        }
+        if (_attachments.length + added.length >= _maxFiles) {
+          validationError = 'You can attach up to $_maxFiles PDF files.';
+          break;
+        }
+        final alreadyAdded = _attachments.any(
+              (a) => a.name == f.name && a.sizeBytes == f.size,
+            ) ||
+            added.any((a) => a.name == f.name && a.sizeBytes == f.size);
+        if (!alreadyAdded) {
+          added.add(_AttachedPdf(name: f.name, sizeBytes: f.size));
+        }
+      }
+
+      if (mounted) {
+        setState(() {
+          _attachments.addAll(added);
+          _errorMsg = validationError;
+        });
+      }
+    });
+
+    input.click();
   }
 
   Future<void> _submit() async {
@@ -1237,10 +1291,12 @@ class _EnquiryFormState extends State<_EnquiryForm> {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Thank you for reaching out. Our team will review your enquiry and get back to you within 1–2 business days.',
+        Text(
+          _attachments.isEmpty
+              ? 'Thank you for reaching out. Our team will review your enquiry and get back to you within 1–2 business days.'
+              : 'Thank you for reaching out with ${_attachments.length} attached PDF${_attachments.length == 1 ? '' : 's'}. Our team will review your enquiry and get back to you within 1–2 business days.',
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontFamily: AppTheme.fontFamily,
             fontSize: 14,
             color: Color(0xFF8898B2),
@@ -1259,6 +1315,7 @@ class _EnquiryFormState extends State<_EnquiryForm> {
             _subjectCtrl.clear();
             _msgCtrl.clear();
             _enquiryType = null;
+            _attachments.clear();
           }),
         ),
         const SizedBox(height: 24),
@@ -1392,6 +1449,18 @@ class _EnquiryFormState extends State<_EnquiryForm> {
             controller: _msgCtrl,
             length: _msgLen,
             max: _msgMax,
+          ),
+
+          const SizedBox(height: 14),
+
+          // Attachments — resume / required PDFs
+          _AttachmentField(
+            attachments: _attachments,
+            onAdd: _pickPdfFiles,
+            onRemove: (idx) => setState(() {
+              _attachments.removeAt(idx);
+              _errorMsg = null;
+            }),
           ),
 
           const SizedBox(height: 20),
@@ -1631,6 +1700,211 @@ InputDecoration _inputDeco(String hint, IconData icon, bool required, {bool mult
       color: Color(0xFFFF6B6B),
     ),
   );
+}
+
+class _AttachedPdf {
+  const _AttachedPdf({required this.name, required this.sizeBytes});
+  final String name;
+  final int sizeBytes;
+
+  String get formattedSize {
+    if (sizeBytes < 1024) return '$sizeBytes B';
+    if (sizeBytes < 1024 * 1024) {
+      return '${(sizeBytes / 1024).toStringAsFixed(0)} KB';
+    }
+    return '${(sizeBytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+}
+
+class _AttachmentField extends StatefulWidget {
+  const _AttachmentField({
+    required this.attachments,
+    required this.onAdd,
+    required this.onRemove,
+  });
+
+  final List<_AttachedPdf> attachments;
+  final VoidCallback onAdd;
+  final ValueChanged<int> onRemove;
+
+  @override
+  State<_AttachmentField> createState() => _AttachmentFieldState();
+}
+
+class _AttachmentFieldState extends State<_AttachmentField> {
+  bool _hov = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = AppTheme.isMobile(context);
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(isMobile ? 12 : 14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF10203A),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: _hov
+              ? AppTheme.orange.withValues(alpha: 0.65)
+              : const Color(0xFF1E3554),
+          width: 1.2,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Attach Resume / Required PDFs',
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: isMobile ? 13 : 14,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.white,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Optional • PDF only, max 10 MB each (up to 5 files)',
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: isMobile ? 11 : 12,
+                        color: const Color(0xFF8898B2),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              MouseRegion(
+                cursor: SystemMouseCursors.click,
+                onEnter: (_) => setState(() => _hov = true),
+                onExit: (_) => setState(() => _hov = false),
+                child: GestureDetector(
+                  onTap: widget.onAdd,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 12 : 14,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _hov
+                          ? AppTheme.orange
+                          : AppTheme.orange.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: AppTheme.orange.withValues(alpha: 0.7),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.attach_file_rounded,
+                          size: 15,
+                          color: _hov ? AppTheme.white : AppTheme.orange,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Add PDF',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: _hov ? AppTheme.white : AppTheme.orange,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (widget.attachments.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: widget.attachments.asMap().entries.map((e) {
+                final file = e.value;
+                return Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0A1628),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: const Color(0xFF233B5E),
+                      width: 1,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.picture_as_pdf_outlined,
+                        color: AppTheme.orange,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 7),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: isMobile ? 160 : 220,
+                        ),
+                        child: Text(
+                          file.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        file.formattedSize,
+                        style: const TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: 11,
+                          color: Color(0xFF8898B2),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      GestureDetector(
+                        onTap: () => widget.onRemove(e.key),
+                        child: const MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 15,
+                            color: Color(0xFF94A3B8),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 class _SubmitButton extends StatefulWidget {
